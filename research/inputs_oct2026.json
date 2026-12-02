@@ -1,0 +1,54 @@
+{
+  "rf": {
+    "value_pct": 4.55,
+    "tenor": "15Y",
+    "date": "last auction session of 08/2026 (exact day not stated)",
+    "source": "HNX G-bond auction winning yield, last 15Y winning session before 01/10/2026 (15Y had no winning volume in any September 2026 session, incl. 16/09, 22-26/09 and 30/09). Reported by Bao Dau Thau, published 17/09/2026.",
+    "url": "https://baodauthau.vn/huy-dong-hon-27756-ty-dong-trai-phieu-chinh-phu-qua-dau-thau-trong-thang-8-post207553.html",
+    "note": "Same article: late-Aug winning yields 5Y 4.25%, 10Y 4.41%, 30Y 4.60%."
+  },
+  "rf_alt": [
+    {
+      "value_pct": 4.43,
+      "tenor": "10Y",
+      "date": "30/09/2026",
+      "source": "HNX auction, last session of September 2026 (5Y 4.27%, 10Y 4.43%, 30Y 4.62%; 15Y offered 1,000bn VND but no winning bid). Bao Dau Thau, published 10/10/2026; session date 30/09/2026 confirmed by Thi truong Tai chinh Tien te (published 08/10/2026).",
+      "url": "https://baodauthau.vn/huy-dong-hon-70139-ty-dong-trai-phieu-chinh-phu-qua-dau-thau-trong-thang-9-post209610.html",
+      "url_2": "https://thitruongtaichinhtiente.vn/thi-truong-trai-phieu-duy-tri-thanh-khoan-loi-suat-trai-phieu-chinh-phu-di-ngang-86146.html"
+    },
+    {
+      "value_pct": 4.727,
+      "tenor": "15Y",
+      "date": "21/09/2026",
+      "source": "Cbonds Vietnam 15Y government yield (secondary). UNVERIFIED: seen only in a search-result snippet; page returned HTTP 403 when fetched. Same snippet showed 10Y 4.58% on 22/09/2026.",
+      "url": "https://cbonds.com/indexes/195781/"
+    },
+    {
+      "value_pct": 3.297,
+      "tenor": "15Y",
+      "date": "unknown",
+      "source": "Investing.com Vietnam 15Y quote seen only in a search snippet; page could not be fetched; likely stale - do not use.",
+      "url": "https://uk.investing.com/rates-bonds/vietnam-15-year"
+    }
+  ],
+  "damodaran": {
+    "crp_pct": 3.90,
+    "total_erp_pct": 8.13,
+    "mature_erp_pct": 4.23,
+    "moodys_rating": "Ba2",
+    "default_spread_pct": 2.56,
+    "update": "Jan 2026 (page header: Last updated January 5, 2026)",
+    "note": "Lecturer's 3.9% = the 'Country Risk Premium' column for Vietnam (not the Total ERP 8.13%). Mature ERP 4.23% inferred from Aaa countries (CRP 0) on the same page. No July 2026 update was found on the page.",
+    "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+  },
+  "vn30": {
+    "tickers": ["FPT", "HPG", "VIC", "MWG", "MSN", "VHM", "TCB", "LPB", "VPB", "MCH", "VNM", "ACB", "STB", "MBB", "HDB", "VJC", "VCB", "SHB", "SSI", "CTG", "VIB", "VRE", "SSB", "VPL", "GAS", "BSR", "BID", "TCX", "SAB", "GVR"],
+    "effective": "03/08/2026",
+    "added": ["MCH", "TCX"],
+    "removed": ["TPB", "PLX"],
+    "reserve_list": ["VCK", "BCM", "GEE", "VPX", "PLX"],
+    "source": "HOSE announcement of 15/07/2026 (July 2026 review) as reported by Tap chi Kinh te Tai chinh (published 15/07/2026) for adds/removals/effective date. The 30-ticker list is from the ACBS ETF Portfolio Forecast VN30 Q3 2026 (dated 02/07/2026): previous 30 constituents minus TPB/PLX plus MCH/TCX, which matches the official changes exactly.",
+    "url": "https://tapchikinhtetaichinh.vn/hose-cong-bo-danh-muc-vn30-ky-thang-7-2026-bo-sung-mch-va-tcx-161885.html",
+    "url_list": "https://acbs.com.vn/acbsmedia/2026/07/ETF-Forecast-report-VN30_2026Q3.pdf"
+  }
+}

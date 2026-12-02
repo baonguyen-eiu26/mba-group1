@@ -4,19 +4,23 @@ import sys, os, numpy as np, pandas as pd
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = os.path.join(B, "data"); O = os.path.join(B, "analysis")
 PD, FD, TAG = sys.argv[1:4]
 u = pd.read_csv(os.path.join(D, "universe_top200.csv")).set_index("code")
-u = u[u[f"top200_{PD[:4]}"]] if f"top200_{PD[:4]}" in u else u
+x = pd.read_csv(os.path.join(D, "ratios_hose_long.csv"))
+_new = os.path.join(D, "ratios_oct2026_long.csv")
+if os.path.exists(_new): x = pd.concat([x, pd.read_csv(_new)], ignore_index=True)
+_mc = x[(x.date == PD) & (x.code == "MARKETCAP")].groupby("ticker")["value"].first().reindex(u.index)
+u = u[u.index.isin(_mc.sort_values(ascending=False).index[:200])]  # top 200 by market cap on the decision date
 MERGE = {"Oil & Gas Producers": "Oil & Gas", "Oil Equipment, Services & Distribution": "Oil & Gas",
          "Health Care Equipment & Services": "Health care", "Pharmaceuticals & Biotechnology": "Health care",
          "Fixed Line Telecommunications": "Technology & telecom", "Technology Hardware & Equipmen": "Technology & telecom", "Software & Computer Services": "Technology & telecom",
          "General Industrials": "Other industrials", "Support Services": "Other industrials", "Media": "Other industrials", "Mining": "Other industrials",
          "Electronic & Electrical Equipment": "Other industrials"}
 u["sector"] = u.L3.map(lambda s: MERGE.get(s, s)).fillna("Other industrials")
-x = pd.read_csv(os.path.join(D, "ratios_hose_long.csv"))
 d = x[x.date == PD].pivot_table(index="ticker", columns="code", values="value", aggfunc="first").reindex(u.index)
 q = x[x.date == FD].pivot_table(index="ticker", columns="code", values="value", aggfunc="first").reindex(u.index)
 prev = str(int(FD[:4]) - 1) + FD[4:]
 qp = x[(x.date == prev) & (x.code == "EPS_TR")].set_index("ticker")["value"].reindex(u.index)
-p = pd.read_csv(os.path.join(D, "prices_top200.csv"), index_col=0, parse_dates=True).loc[:PD]
+_pp = os.path.join(D, "prices_oct2026.csv")
+p = pd.read_csv(_pp if os.path.exists(_pp) else os.path.join(D, "prices_top200.csv"), index_col=0, parse_dates=True).loc[:PD]
 end = p.index[-1]
 r6 = p.iloc[-1] / p.loc[:end - pd.DateOffset(months=6)].iloc[-1] - 1
 r12 = p.iloc[-1] / p.loc[:end - pd.DateOffset(months=12)].iloc[-1] - 1

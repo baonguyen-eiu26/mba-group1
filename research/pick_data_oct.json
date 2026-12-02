@@ -1,0 +1,1724 @@
+{
+ "intro": "Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>đầu tư từ 01/10/2026 đến 30/11/2026</b> (mục tiêu của khách là 2 tháng), chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.",
+ "steps": [
+  [
+   "Bước 1 · Khách hàng",
+   "nhóm tự phỏng vấn, tóm tắt 1–2 đoạn: mục tiêu lợi nhuận, rủi ro, ràng buộc"
+  ],
+  [
+   "Bước 2 · Ngành",
+   "3–5 yếu tố vĩ mô và thị trường tài chính đến 30/9/2026 → ngành hưởng lợi trực tiếp; quét top 200 mã HOSE theo ngành ICB"
+  ],
+  [
+   "Bước 3a · Cổ phiếu",
+   "trong mỗi ngành: chỉ số kế toán + P/E; P/E = chi trả × (1+g)/(k−g); g phải có dự án thật; loại mã có cờ đỏ; tối đa 5 mã"
+  ],
+  [
+   "Bước 3b · Danh mục",
+   "giá 3 năm đến 30/9/2026, 3.500 danh mục RAND như file Excel Week 5, chọn danh mục Sharpe cao nhất trên đường biên"
+  ],
+  [
+   "Bước 4 · Đánh giá",
+   "rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen (Rf 4,55%, Rm−Rf 3,9% Damodaran), IR; mỗi mã so với chỉ số của nhóm (VN30 hoặc VN-Index)"
+  ]
+ ],
+ "dates": [
+  {
+   "id": "o1",
+   "short": "Bước 2 · 30/09/2026",
+   "t": "Bước 2 · Yếu tố vĩ mô → ngành (thông tin đến 30/9/2026)",
+   "info": "Top 200 mã HOSE theo vốn hóa ngày 30/9/2026 · 22 ngành ICB",
+   "macro": [
+    {
+     "x": "<b>Thông số đầu vào:</b> Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất, tháng 8/2026); Rm − Rf = 3,9% (Damodaran, Country Risk Premium Việt Nam, cập nhật 01/2026, theo hướng dẫn của thầy). Rổ VN30 hiệu lực từ 03/8/2026.",
+     "src": [
+      [
+       "Báo Đấu thầu 17/09/2026",
+       "https://baodauthau.vn/huy-dong-hon-27756-ty-dong-trai-phieu-chinh-phu-qua-dau-thau-trong-thang-8-post207553.html"
+      ],
+      [
+       "Damodaran ctryprem",
+       "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+      ]
+     ]
+    }
+   ],
+   "sectors": [
+    {
+     "id": "oil",
+     "n": "Dầu khí (lọc dầu)",
+     "dec": "Tăng tỷ trọng",
+     "ev": [
+      [
+       "12 tháng",
+       73.2,
+       "%"
+      ],
+      [
+       "EPS trung vị",
+       46.2,
+       "%"
+      ],
+      [
+       "P/E",
+       14.1,
+       ""
+      ],
+      [
+       "P/E so với TB 5 năm",
+       0.5,
+       "×"
+      ],
+      [
+       "Điểm ngành",
+       0.81,
+       ""
+      ]
+     ],
+     "f": {
+      "pol": "<b>Yếu tố: giá dầu tăng mạnh</b> do xung đột Iran từ cuối tháng 2/2026 và rủi ro eo Hormuz.",
+      "news": "Biên lọc dầu (crack spread) cao kỷ lục; BSR lãi 6 tháng đầu năm gấp 12,6 lần.",
+      "trend": "Ngành tăng 73% trong 12 tháng.",
+      "earn": "EPS trung vị +46%.",
+      "val": "P/E 14,1 nhưng chỉ bằng 0,5 lần trung bình 5 năm.",
+      "risk": "Lợi nhuận ở đỉnh chu kỳ; nếu căng thẳng hạ nhiệt, giá dầu và biên lọc dầu giảm nhanh. <b>Ý kiến trái chiều (tháng 9/2026):</b> nhiều công ty chứng khoán khuyên thận trọng với các mã lọc dầu như BSR vì giá dầu biến động mạnh. Nhóm vẫn chọn vì BSR qua được kiểm tra định giá (P/E chỉ bằng 0,5 lần lịch sử), nhưng cần nêu rủi ro này khi thuyết trình."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "30/09/2026",
+       "fact": "Chính phủ ban hành Nghị quyết 43/2026/NQ-CP kéo dài ưu đãi thuế nhập khẩu, thuế BVMT (0 đồng/lít) và VAT với xăng dầu, nhiên liệu bay từ 1/10 đến hết 31/12/2026.",
+       "source": "Chinhphu.vn",
+       "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/43_2026_nq-cp_30092026_1-signed.signed.pdf"
+      },
+      {
+       "date": "29/09/2026",
+       "fact": "Brent ở mức 105,3 USD/thùng, WTI 93,17 USD; giá trần trong nước kỳ 24/9: E5RON92 26.397 đồng/lít, RON95 27.087, dầu diesel 30.497; dòng dầu qua Hormuz khoảng 7,4 triệu thùng/ngày, vẫn thấp hơn trước xung đột.",
+       "source": "VTC News",
+       "url": "https://vtcnews.vn/gia-xang-dau-hom-nay-29-9-quay-dau-giam-nhe-ar1042374.html"
+      },
+      {
+       "date": "11/09/2026",
+       "fact": "Brent vượt 100 USD/thùng ngày 10/9 sau đợt tăng từ đầu tháng 8; giá xăng E10RON95 lên 24.239 đồng/lít (+1.258) dù đã chi Quỹ bình ổn 500 đồng/lít; doanh nghiệp lo rủi ro tồn kho khi giá đảo chiều.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/dau-vuot-100-usd-thung-uu-dai-thue-sap-het-gia-xang-se-ra-sao-188260911094259088.chn"
+      },
+      {
+       "date": "04/09/2026",
+       "fact": "Giá dầu Brent ở mức 95,52 USD/thùng trong bối cảnh căng thẳng Mỹ–Iran quanh eo biển Hormuz tái leo thang.",
+       "source": "VOV",
+       "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-49-gia-dau-brent-o-muc-9552-usdthung-post1329645.vov"
+      },
+      {
+       "date": "09/07/2026",
+       "fact": "KBSV dự báo Brent bình quân nửa cuối 2026 chỉ 70–75 USD/thùng, dư địa tái định giá cổ phiếu dầu khí không còn nhiều; vẫn lạc quan với dịch vụ thượng nguồn (Lô B, Sư Tử Trắng 2B) và crack spread lọc dầu ở mức cao.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/du-dia-tai-dinh-gia-co-phieu-dau-khi-khong-con-nhieu.htm"
+      },
+      {
+       "date": "03/06/2026",
+       "fact": "Sau xung đột Iran bùng phát cuối tháng 2/2026, Brent vượt 100 USD rồi còn khoảng 97 USD đầu tháng 6; cổ phiếu dầu khí phân hóa, BSR hưởng lợi từ biên lọc dầu.",
+       "source": "Investify",
+       "url": "https://investify.vn/blog/2026-06-03-brent-97-usd-dau-khi-phan-hoa"
+      },
+      {
+       "date": "03/06/2026",
+       "fact": "Ngay cả khi giá dầu hạ nhiệt, thượng nguồn (PVS, PVD) vẫn tích cực và ở hạ nguồn BSR vẫn hưởng lợi.",
+       "source": "Elibook",
+       "url": "https://elibook.vn/2026/06/03/neu-gia-dau-ha-nhiet-trien-vong-nhom-thuong-nguon-nhu-pvs-va-pvd-van-tich-cuc-o-ha-nguon-bsr-van-huong-loi/"
+      }
+     ]
+    },
+    {
+     "id": "steel",
+     "n": "Thép",
+     "dec": "Tăng tỷ trọng",
+     "ev": [
+      [
+       "12 tháng",
+       -20.9,
+       "%"
+      ],
+      [
+       "EPS trung vị",
+       8.4,
+       "%"
+      ],
+      [
+       "P/E",
+       12.3,
+       ""
+      ],
+      [
+       "P/E so với TB 5 năm",
+       0.28,
+       "×"
+      ],
+      [
+       "Điểm ngành",
+       0.42,
+       ""
+      ]
+     ],
+     "f": {
+      "pol": "<b>Yếu tố: đầu tư công</b>: kế hoạch trung hạn 2026–2030 là 8,22 triệu tỷ (Quốc hội thông qua 24/4/2026); thuế chống bán phá giá 27,83% với thép cán nóng Trung Quốc từ 17/4/2026.",
+      "news": "Hòa Phát Dung Quất 2 nâng sản lượng thép thô 6 tháng đầu năm lên khoảng 7 triệu tấn (+36%).",
+      "trend": "Giá cổ phiếu ngành giảm 21% trong 12 tháng, chưa phản ánh lợi nhuận.",
+      "val": "P/E so với trung bình 5 năm chỉ 0,3 lần.",
+      "risk": "HSG, NKG có ROE dưới 10% nên trượt vòng lọc; chỉ còn HPG."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "25/09/2026",
+       "fact": "Tháng 8/2026 Hòa Phát Dung Quất lần đầu đạt 1 triệu tấn gang lỏng/tháng (+65%); MBS dự báo lãi quý III khoảng 5.600 tỷ, giảm 12% so với quý II do giá HRC hạ, than mỡ tăng 26,8% lên 276 USD/tấn.",
+       "source": "VCCI",
+       "url": "https://vcci.com.vn/tin-tuc/hoa-phat-tiep-tuc-tang-san-luong-loi-nhuan-co-the-giam-trong-quy-iii"
+      },
+      {
+       "date": "12/09/2026",
+       "fact": "Giá thép Hòa Phát: CB240 14.920 đồng/kg, D10 CB300 14.210 đồng/kg; thép cây SHFE giảm 0,84% còn 3.054 NDT/tấn, quặng sắt SGX 96,6 USD/tấn.",
+       "source": "Thương hiệu & Công luận",
+       "url": "https://thuonghieucongluan.com.vn/gia-thep-hom-nay-12-9-quang-sat-va-thep-thanh-dong-loat-mat-gia-a333919.html"
+      },
+      {
+       "date": "03/08/2026",
+       "fact": "VSA: nửa đầu 2026 thép xây dựng tăng giá 4–6 lần (tổng 1.200–1.450 đồng/kg, +10–13%), tiêu thụ thép xây dựng tăng gần 19%, HRC sản lượng +42%; tôn mạ giảm 14,4%, xuất khẩu giảm 4,6%.",
+       "source": "Người Quan sát",
+       "url": "https://nguoiquansat.vn/dau-tu-cong-keo-nhu-cau-di-len-gia-ban-dong-loat-tang-diem-danh-cac-doanh-nghiep-thep-huong-loi-lon-308041.html"
+      },
+      {
+       "date": "23/07/2026",
+       "fact": "6 tháng 2026: sản xuất thép thành phẩm 18,21 triệu tấn (+15,1%), HRC 5,397 triệu tấn (+41,9%); EU siết hạn ngạch còn khoảng 1,6 triệu tấn/năm, Mỹ áp thuế CBPG sơ bộ thép cây 121,97–130,77%.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/san-xuat-va-tieu-thu-thep-tang-truong-hai-con-so-xuat-khau-doi-mat-voi-rao-can-thuong-mai.htm"
+      },
+      {
+       "date": "24/04/2026",
+       "fact": "Quốc hội thông qua kế hoạch đầu tư công trung hạn 2026–2030 với tổng vốn 8,22 triệu tỷ đồng (Nghị quyết 27/2026/QH16).",
+       "source": "Tuổi Trẻ",
+       "url": "https://tuoitre.vn/quoc-hoi-dong-y-phan-bo-8-22-trieu-ti-dong-von-dau-tu-cong-trung-han-20260424114621296.htm"
+      }
+     ]
+    },
+    {
+     "id": "retail",
+     "n": "Bán lẻ",
+     "dec": "Tăng tỷ trọng",
+     "ev": [
+      [
+       "12 tháng",
+       3.4,
+       "%"
+      ],
+      [
+       "EPS trung vị",
+       66.0,
+       "%"
+      ],
+      [
+       "P/E",
+       11.4,
+       ""
+      ],
+      [
+       "P/E so với TB 5 năm",
+       0.45,
+       "×"
+      ],
+      [
+       "Điểm ngành",
+       0.82,
+       ""
+      ]
+     ],
+     "f": {
+      "pol": "<b>Yếu tố: tiêu dùng nội địa tăng</b>; bỏ thuế khoán hộ kinh doanh từ 2026 có lợi cho chuỗi bán lẻ chính thức; mùa mua sắm cuối năm.",
+      "news": "MWG lãi 6 tháng +91%, Bách Hóa Xanh mở 632 cửa hàng trong 6 tháng; Điện Máy Xanh niêm yết HOSE 06/8/2026.",
+      "earn": "EPS trung vị +66%, ROE trung vị 20%.",
+      "val": "P/E so với trung bình 5 năm 0,5 lần.",
+      "risk": "PNJ có cờ đỏ (vụ kim cương P-Lab, 02/7/2026); FRT có D/E 2,2."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "03/09/2026",
+       "fact": "Tổng mức bán lẻ và doanh thu dịch vụ 8 tháng đạt 5.235,5 nghìn tỷ đồng, tăng 13,3% (loại trừ giá còn 7,6%); lưu trú, ăn uống tăng 16,4%, du lịch lữ hành tăng 17,1%; riêng tháng 8 tăng 14,9%.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/8-thang-nguoi-viet-chi-hon-52-trieu-ty-dong-cho-mua-sam-dich-vu-post1329619.vov"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "Khách quốc tế 8 tháng 2026 đạt 15,9 triệu lượt, tăng 14,4%, cao nhất nhiều năm; riêng tháng 8 gần 1,99 triệu lượt, tăng 18,4% so với cùng kỳ.",
+       "source": "VTC News",
+       "url": "https://vtcnews.vn/von-dau-tu-nuoc-ngoai-du-khach-quoc-te-vao-viet-nam-cao-nhat-nhieu-nam-ar1037720.html"
+      },
+      {
+       "date": "27/08/2026",
+       "fact": "Nghị quyết giảm 30% thuế TNCN, TNDN phải nộp năm 2026–2027 cho hộ kinh doanh, doanh nghiệp có doanh thu không quá 10 tỷ đồng có hiệu lực từ 24/8/2026 (480/481 đại biểu tán thành); Maybank kỳ vọng hỗ trợ tiêu dùng.",
+       "source": "VietnamPlus",
+       "url": "https://www.vietnamplus.vn/giam-thue-30-de-tiep-them-nguon-luc-cho-ho-kinh-doanh-va-ho-tro-tieu-dung-post1132714.vnp"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "Cổ phiếu DMX (Điện Máy Xanh, công ty con của MWG) chính thức niêm yết HOSE, vốn hóa hơn 101.000 tỷ đồng.",
+       "source": "TTTC-TT",
+       "url": "https://thitruongtaichinhtiente.vn/co-phieu-dmx-chinh-thuc-niem-yet-hose-von-hoa-dat-hon-101-000-ty-dong-84734.html"
+      },
+      {
+       "date": "03/08/2026",
+       "fact": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 7 tháng 2026 đạt 4.555,8 nghìn tỷ đồng, tăng 13,1% theo giá hiện hành.",
+       "source": "VnBusiness",
+       "url": "https://vnbusiness.vn/kinh-te-7-thang-2026-fdi-lap-dinh-5-nam-cong-nghiep-tang-manh-nhap-sieu-2052-ty-usd.html"
+      }
+     ]
+    },
+    {
+     "id": "power",
+     "n": "Điện",
+     "dec": "Trung lập",
+     "ev": [
+      [
+       "12 tháng",
+       4.2,
+       "%"
+      ],
+      [
+       "EPS trung vị",
+       5.1,
+       "%"
+      ],
+      [
+       "P/E",
+       9.2,
+       ""
+      ],
+      [
+       "P/E so với TB 5 năm",
+       0.68,
+       "×"
+      ],
+      [
+       "Điểm ngành",
+       0.51,
+       ""
+      ]
+     ],
+     "f": {
+      "pol": "<b>Yếu tố: nhu cầu điện tăng theo GDP</b>; EVN có lãi trở lại.",
+      "news": "NT2 lãi 6 tháng +60%, đã vượt kế hoạch cả năm.",
+      "val": "NT2: P/E 5,1, trung bình 5 năm 19,7.",
+      "risk": "Không có công suất mới; lợi nhuận tăng do hết khấu hao (một lần). Chọn NT2 làm mã phòng thủ (β 0,76). POW loại vì nhiệt điện than (ESG)."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "16/09/2026",
+       "fact": "Sản lượng điện sản xuất và nhập khẩu 8 tháng đạt 235,82 tỷ kWh (+9,3%), tháng 8 đạt 32,26 tỷ kWh (+8,7%); thủy điện 58,62 tỷ kWh, chiếm 24,9%; công suất cực đại tháng 9 dự báo 52.473 MW.",
+       "source": "Đại biểu Nhân dân",
+       "url": "https://daibieunhandan.vn/evn-day-nhanh-du-an-trong-diem-bao-dam-cung-ung-dien-10430744.html"
+      },
+      {
+       "date": "11/09/2026",
+       "fact": "Công ty mẹ EVN lãi sau thuế 8.631 tỷ đồng nửa đầu 2026 (+26%), xóa hết lỗ lũy kế 5.611,8 tỷ; doanh thu bán điện 294.993 tỷ (+14,3%) nhưng lợi nhuận gộp giảm khoảng 30%.",
+       "source": "Vietbao",
+       "url": "https://vietbao.vn/evn-lai-hon-8600-ty-dong-trong-6-thang-xoa-sach-lo-luy-ke-606863.html"
+      },
+      {
+       "date": "20/07/2026",
+       "fact": "Sản lượng điện 6 tháng đạt 171,54 tỷ kWh (+9,85%); phụ tải đỉnh 57.537 MW ngày 24/6; dự báo cả năm 2026 đạt 358,6 tỷ kWh, tăng khoảng 11,1%.",
+       "source": "Đại biểu Nhân dân",
+       "url": "https://daibieunhandan.vn/evn-cung-ung-dien-an-toan-on-dinh-trong-6-thang-dau-nam-2026-10424204.html"
+      },
+      {
+       "date": "14/07/2026",
+       "fact": "Theo Nghị định 72/2025 sửa đổi bởi Nghị định 278/2026, giá điện bình quân giảm từ 2% phải điều chỉnh giảm; tăng 2–5% phải có ý kiến Bộ Công Thương; nước về hồ thủy điện dồi dào giúp tăng nguồn điện giá rẻ.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/gia-xang-giam-thuy-dien-doi-dao-vi-sao-evn-chua-giam-gia-dien-post1315155.vov"
+      },
+      {
+       "date": "09/05/2026",
+       "fact": "NT2 đặt kế hoạch lãi 2026 khoảng 430 tỷ (−62%) do giá khí đầu vào tăng; ban lãnh đạo cho biết 2025 có khoản bù chênh lệch tỷ giá.",
+       "source": "Stockbiz",
+       "url": "https://stockbiz.vn/tin-tuc/nt2-gia-khi-tang-dat-ke-hoach-nam-2026-di-lui/39857341"
+      },
+      {
+       "date": "21/04/2026",
+       "fact": "NT2 lãi quý 1/2026 gấp gần 5 lần cùng kỳ, doanh thu +53%.",
+       "source": "Stockbiz",
+       "url": "https://stockbiz.vn/tin-tuc/nt2-mot-cong-ty-phat-dien-but-toc-loi-nhuan-gap-gan-5-lan-trong-quy-1/39599364"
+      }
+     ]
+    },
+    {
+     "id": "bank",
+     "n": "Ngân hàng",
+     "dec": "Trung lập",
+     "ev": [
+      [
+       "12 tháng",
+       -3.1,
+       "%"
+      ],
+      [
+       "EPS trung vị",
+       -4.7,
+       "%"
+      ],
+      [
+       "P/E",
+       7.8,
+       ""
+      ],
+      [
+       "P/E so với TB 5 năm",
+       0.91,
+       "×"
+      ],
+      [
+       "Điểm ngành",
+       0.31,
+       ""
+      ]
+     ],
+     "f": {
+      "pol": "<b>Yếu tố: tín dụng và lãi suất</b>: tín dụng tăng nhưng tín dụng BĐS bị giới hạn; lãi suất huy động tăng.",
+      "news": "CTG lãi trước thuế 6 tháng +36,7%.",
+      "val": "P/E trung vị 7,8; ngành rẻ nhưng nợ xấu tăng.",
+      "risk": "Chỉ chọn ngân hàng có ROE cao, nợ xấu thấp, ít dính BĐS: CTG. Loại SHB (34% dư nợ BĐS), STB (nợ xấu 7%)."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "17/09/2026",
+       "fact": "Công văn 8509/NHNN-CSTT (16/9) cho loại dư nợ tăng thêm vào nhà hàng, khách sạn, khu du lịch, nghỉ dưỡng khỏi room tín dụng BĐS 2026; dư nợ BĐS cuối tháng 6 đạt 5,14 triệu tỷ (+8,3%), tín dụng đến 28/8 tăng 10,24%, mục tiêu năm 15%.",
+       "source": "BBW",
+       "url": "https://bbw.vn/nhnn-mo-them-du-dia-tin-dung-cho-khach-san-nghi-duong-60356.html"
+      },
+      {
+       "date": "13/09/2026",
+       "fact": "Thống đốc NHNN: đến 28/8/2026 dư nợ toàn hệ thống khoảng 20,5 triệu tỷ đồng, tăng 10,24% so với cuối 2025; tín dụng ngân hàng không nên là nguồn vốn duy nhất cho các dự án lớn.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/thong-doc-pham-duc-an-cap-nhat-so-lieu-tang-truong-tin-dung-moi-nhat-188260913155049047.chn"
+      },
+      {
+       "date": "05/09/2026",
+       "fact": "Nợ xấu nội bảng toàn hệ thống cuối tháng 6/2026 là 3,31% (cuối 2025: 3,44%); nhưng tại 27 ngân hàng niêm yết, nợ nhóm 3–5 vượt 310.000 tỷ (+18%), tỷ lệ nợ xấu bình quân tăng từ 1,85% lên 2,01%, bao phủ giảm còn khoảng 83%.",
+       "source": "Thanh tra",
+       "url": "https://thanhtra.com.vn/tai-chinh-701717FFD/no-xau-ngan-hang-tang-manh-bo-dem-du-phong-thu-hep-4c9101b95.html"
+      },
+      {
+       "date": "03/07/2026",
+       "fact": "Tín dụng BĐS chiếm 25,73% dư nợ nền kinh tế (cuối tháng 5), nợ xấu BĐS 2,3%; tín dụng toàn hệ thống đến 29/6 tăng 7,73%, đạt 20,03 triệu tỷ đồng.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/tin-dung-bat-dong-san-chiem-2573-du-no-nen-kinh-te.htm"
+      },
+      {
+       "date": "12/01/2026",
+       "fact": "NHNN không cấm cho vay bất động sản năm 2026 nhưng yêu cầu tín dụng BĐS của mỗi ngân hàng không tăng nhanh hơn tín dụng chung; mục tiêu tín dụng toàn hệ thống khoảng 15%.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/ngan-hang-nha-nuoc-khong-siet-cho-vay-bat-dong-san-nam-2026-18826011216044825.chn"
+      }
+     ]
+    },
+    {
+     "id": "avoid",
+     "n": "Ngành tránh",
+     "dec": "Tránh",
+     "ev": [],
+     "f": {
+      "pol": "<b>Xuất khẩu</b> (dệt may, thủy sản, gỗ): Mỹ áp thuế Section 301 (MFN + 12,5%) từ 24/7/2026. <b>BĐS</b>: tín dụng bị giới hạn, IPS loại BĐS dân cư.",
+      "news": "<b>Xây dựng</b>: lãnh đạo PC1 bị khởi tố (16/5/2026), cựu chủ tịch VCG bị bắt (3/2026). <b>Chứng khoán</b>: lợi nhuận tự doanh giảm mạnh, khối ngoại bán ròng.",
+      "risk": "<b>CNTT</b>: FPT giảm mạnh vì AI làm thay đổi ngành gia công phần mềm. <b>Phân bón</b>: giá urê đã giảm 45–60% từ đỉnh tháng 5 trong khi giá khí đầu vào giảm chậm."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "17/09/2026",
+       "fact": "Một tháng sau thuế Mục 301 (12,5%, cao nhất nhóm), xuất khẩu cá tra sang Mỹ giảm 50% trong tháng 8; khu vực trong nước nhập siêu hơn 30,6 tỷ USD trong 8 tháng, khối FDI vẫn xuất siêu trên 10 tỷ USD.",
+       "source": "The Leader",
+       "url": "https://theleader.vn/thue-301-gay-ap-luc-len-cau-truc-nganh-san-xuat-d47674.html"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "FDI đăng ký 8 tháng 2026 đạt 40,63 tỷ USD (+55,4%), cấp mới 21,72 tỷ USD; vốn thực hiện 17,25 tỷ USD (+12%), cao nhất 5 năm; chế biến chế tạo chiếm 55,9% vốn cấp mới.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/dong-von-ngoai-do-manh-vao-viet-nam-fdi-dat-4063-ty-usd-sau-8-thang-post1329596.vov"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "Xuất khẩu 8 tháng đạt 374,84 tỷ USD (+22,4%), Mỹ là thị trường lớn nhất với 122 tỷ USD; nhập khẩu tăng 35,3% khiến cán cân chuyển sang nhập siêu 20,46 tỷ USD.",
+       "source": "VnBusiness",
+       "url": "https://vnbusiness.vn/kinh-te-8-thang-nhap-sieu-2046-ty-usd-lam-phat-co-ban-tang-424.html"
+      },
+      {
+       "date": "27/07/2026",
+       "fact": "KBSV: Mỹ áp thuế Mục 301 từ 24/7/2026, hàng Việt Nam chịu MFN + 12,5%; khoảng 45–50% kim ngạch sang Mỹ (điện tử, bán dẫn) được miễn; dệt may, gỗ, cao su chịu áp lực nhưng triển vọng xuất khẩu và FDI 2026 không đổi.",
+       "source": "CafeLand",
+       "url": "https://cafeland.vn/tin-tuc/kbsv-thue-section-301-cua-my-chua-lam-thay-doi-trien-vong-xuat-khau-va-fdi-vao-viet-nam-153603.html"
+      },
+      {
+       "date": "27/07/2026",
+       "fact": "Mirae Asset: dệt may (Mỹ chiếm 40–50% doanh thu xuất khẩu), thủy sản, đồ gỗ (đã chịu thuế 232 từ 25–50%) và da giày chịu tác động lớn nhất; 17 nền kinh tế như Indonesia, Bangladesh chỉ chịu 10%.",
+       "source": "The Leader",
+       "url": "https://theleader.vn/thue-301-cua-my-nganh-nao-se-gap-kho-d47020.html"
+      },
+      {
+       "date": "26/07/2026",
+       "fact": "Mỹ áp mức thuế mới 12,5% với hàng Việt Nam (Section 301); nhiều doanh nghiệp nói tác động chưa lớn nhưng dệt may, thủy sản, gỗ chịu áp lực.",
+       "source": "Tuổi Trẻ",
+       "url": "https://tuoitre.vn/my-ap-muc-thue-moi-125-nhieu-doanh-nghiep-noi-tac-dong-khong-lon-100260726182437649.htm"
+      },
+      {
+       "date": "16/05/2026",
+       "fact": "Khởi tố, bắt tạm giam chủ tịch, tổng giám đốc Tập đoàn PC1 cùng nhiều cá nhân.",
+       "source": "Tuổi Trẻ",
+       "url": "https://tuoitre.vn/khoi-to-bat-tam-giam-chu-tich-tong-giam-doc-tap-doan-pc1-cung-nhieu-ca-nhan-khac-20260516220522039.htm"
+      },
+      {
+       "date": "17/03/2026",
+       "fact": "Khởi tố chủ tịch Tập đoàn Hóa chất Đức Giang (DGC) Đào Hữu Huyền và 13 người khác.",
+       "source": "Tuổi Trẻ",
+       "url": "https://tuoitre.vn/khoi-to-chu-tich-tap-doan-hoa-chat-duc-giang-dao-huu-huyen-va-13-nguoi-khac-20260317142243201.htm"
+      },
+      {
+       "date": "07/03/2026",
+       "fact": "Vinaconex (VCG) thông báo cựu chủ tịch HĐQT và phó tổng giám đốc bị bắt.",
+       "source": "Tuổi Trẻ",
+       "url": "https://tuoitre.vn/vinaconex-thong-bao-cuu-chu-tich-hdqt-va-pho-tong-giam-doc-bi-bat-2026030718450656.htm"
+      }
+     ]
+    }
+   ],
+   "macroRecent": [
+    {
+     "t": "Tin 06–09/2026 · Tăng trưởng",
+     "items": [
+      {
+       "date": "23/09/2026",
+       "fact": "ADB nâng dự báo tăng trưởng GDP Việt Nam 2026 lên 7,8% (từ 7,2% hồi tháng 7) và 2027 lên 7,6%; dự báo lạm phát 4,3% năm 2026, sau khi GDP nửa đầu năm tăng 8,2%.",
+       "source": "Tạp chí Công Thương",
+       "url": "https://tapchicongthuong.vn/adb-nang-du-bao-tang-truong-kinh-te-cua-viet-nam-552292.htm"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "8 tháng 2026: IIP tăng 11,9%, bán lẻ tăng 13,3%, xuất khẩu 374,84 tỷ USD (+22,4%), nhập khẩu 395,3 tỷ USD (+35,3%), nhập siêu 20,46 tỷ USD; FDI thực hiện 17,25 tỷ USD (+12%).",
+       "source": "VnBusiness (Cục Thống kê)",
+       "url": "https://vnbusiness.vn/kinh-te-8-thang-nhap-sieu-2046-ty-usd-lam-phat-co-ban-tang-424.html"
+      },
+      {
+       "date": "03/08/2026",
+       "fact": "7 tháng 2026: IIP tăng 11,4%; bán lẻ 4.555,8 nghìn tỷ đồng (+13,1%); xuất khẩu 319,53 tỷ USD (+21,7%), nhập khẩu tăng 34,8%, nhập siêu 20,52 tỷ USD; FDI đăng ký 38,06 tỷ USD (+58%).",
+       "source": "VnBusiness (Cục Thống kê)",
+       "url": "https://vnbusiness.vn/kinh-te-7-thang-2026-fdi-lap-dinh-5-nam-cong-nghiep-tang-manh-nhap-sieu-2052-ty-usd.html"
+      },
+      {
+       "date": "03/07/2026",
+       "fact": "GDP quý II/2026 tăng 8,39%, 6 tháng tăng 8,18% (cùng kỳ 2025: 7,63%); công nghiệp–xây dựng tăng 9,81%, dịch vụ 8,09%, nông nghiệp 3,87% trong nửa đầu năm.",
+       "source": "Báo Đầu tư",
+       "url": "https://baodautu.vn/gdp-tang-truong-kha-quy-ii2026-dat-839-6-thang-vuot-8-d633828.html"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Lạm phát & lãi suất",
+     "items": [
+      {
+       "date": "21/09/2026",
+       "fact": "Theo NHNN, lãi suất cho vay bình quân tháng 8/2026 ở mức 8,4–10,7%/năm, tăng 0,2 điểm % so với tháng trước; lãi suất huy động kỳ hạn 6–12 tháng 6,5–8,0%/năm, cũng tăng 0,2 điểm %.",
+       "source": "VietnamFinance",
+       "url": "https://vietnamfinance.vn/lai-suat-cho-vay-trung-binh-len-107-nam-thuc-te-khach-vay-cham-dinh-18-d150849.html"
+      },
+      {
+       "date": "15/09/2026",
+       "fact": "Phiên 14/9 NHNN bơm OMO 7.256 tỷ đồng (lãi suất 4,5%, kỳ hạn đến 91 ngày) nhưng hút ròng 24.884 tỷ đồng; lãi suất liên ngân hàng qua đêm lên 5,2%, kỳ hạn 1 tháng 6,0%.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/nhnn-bom-thanh-khoan-vnd-dai-han-hon-188260915103255251.chn"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "CPI tháng 8/2026 tăng 0,47% so với tháng trước, tăng 4,89% so với cùng kỳ; CPI bình quân 8 tháng tăng 4,45%, lạm phát cơ bản bình quân 4,24% — sát trần mục tiêu khoảng 4,5%.",
+       "source": "VnBusiness (Cục Thống kê)",
+       "url": "https://vnbusiness.vn/kinh-te-8-thang-nhap-sieu-2046-ty-usd-lam-phat-co-ban-tang-424.html"
+      },
+      {
+       "date": "02/09/2026",
+       "fact": "Lãi suất chứng chỉ tiền gửi tăng mạnh: VPBank trả tới 9%/năm, MSB 8,8%/năm, BVBank 8,2%/năm, ACB 6,5–7,2%/năm cho kỳ hạn ngắn — cho thấy áp lực huy động vốn của ngân hàng.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/lai-suat-cao-lan-nhanh-sang-chung-chi-tien-gui-188260902153402548.chn"
+      },
+      {
+       "date": "03/08/2026",
+       "fact": "CPI tháng 7/2026 giảm 0,12% so với tháng trước nhờ giá xăng dầu giảm, tăng 4,45% so với cùng kỳ; CPI bình quân 7 tháng tăng 4,39%, lạm phát cơ bản 4,19%.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/xang-dau-keo-cpi-thang-7-giam-nhung-lam-phat-7-thang-van-tang-439-post1320692.vov"
+      },
+      {
+       "date": "03/07/2026",
+       "fact": "CPI tháng 6/2026 giảm 0,39% so với tháng 5, tăng 4,69% so với cùng kỳ; CPI bình quân quý II tăng 5,25%, bình quân 6 tháng tăng 4,38% (cùng kỳ 2025: 3,27%).",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/gia-xang-dau-keo-cpi-thang-6-ha-nhiet-lam-phat-6-thang-tang-438-post1312012.vov"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Tỷ giá",
+     "items": [
+      {
+       "date": "30/09/2026",
+       "fact": "Tỷ giá trung tâm giảm từ 25.641 đồng/USD (25/9) xuống 25.630 (29/9); USD tự do bình quân khoảng 25.969 đồng, giảm khoảng 0,4% so với đầu tháng 9.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/ty-gia-ha-nhiet-truoc-ap-luc-tu-chinh-sach-tien-te-toan-cau-188260930071014606.chn"
+      },
+      {
+       "date": "21/09/2026",
+       "fact": "Tỷ giá trung tâm 25.637 đồng/USD (trần 26.919); Vietcombank niêm yết 25.790–26.200; DXY 100,29 sau khi Fed tăng lãi suất và phát tín hiệu thêm ít nhất một lần tăng trong năm.",
+       "source": "Thị trường Tài chính Tiền tệ",
+       "url": "https://thitruongtaichinhtiente.vn/ngay-21-9-ty-gia-trung-tam-di-ngang-85701.html"
+      },
+      {
+       "date": "15/09/2026",
+       "fact": "NHNN đặt tỷ giá trung tâm ở mức kỷ lục 25.617 đồng/USD (trần 26.898, sàn 24.336) trong bối cảnh thị trường kỳ vọng Fed tăng lãi suất 25 điểm cơ bản, lần đầu kể từ 2023.",
+       "source": "VnExpress International",
+       "url": "https://e.vnexpress.net/news/business/markets/vietnam-central-bank-sets-record-exchange-rate-against-dollar-5120533.html"
+      },
+      {
+       "date": "15/09/2026",
+       "fact": "Tỷ giá USD/VND liên ngân hàng phiên 14/9 ở mức 25.990 đồng, tăng 40 đồng so với 11/9, cùng lúc lãi suất liên ngân hàng kỳ hạn ngắn tăng 0,5–1,9 điểm %.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/nhnn-bom-thanh-khoan-vnd-dai-han-hon-188260915103255251.chn"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Tín dụng & BĐS",
+     "items": [
+      {
+       "date": "17/09/2026",
+       "fact": "Công văn 8509/NHNN-CSTT (16/9) cho loại dư nợ tăng thêm vào nhà hàng, khách sạn, khu du lịch, nghỉ dưỡng khỏi room tín dụng BĐS 2026; dư nợ BĐS cuối tháng 6 đạt 5,14 triệu tỷ (+8,3%), tín dụng đến 28/8 tăng 10,24%, mục tiêu năm 15%.",
+       "source": "BBW",
+       "url": "https://bbw.vn/nhnn-mo-them-du-dia-tin-dung-cho-khach-san-nghi-duong-60356.html"
+      },
+      {
+       "date": "13/09/2026",
+       "fact": "Thống đốc NHNN: đến 28/8/2026 dư nợ toàn hệ thống khoảng 20,5 triệu tỷ đồng, tăng 10,24% so với cuối 2025; tín dụng ngân hàng không nên là nguồn vốn duy nhất cho các dự án lớn.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/thong-doc-pham-duc-an-cap-nhat-so-lieu-tang-truong-tin-dung-moi-nhat-188260913155049047.chn"
+      },
+      {
+       "date": "05/09/2026",
+       "fact": "Nợ xấu nội bảng toàn hệ thống cuối tháng 6/2026 là 3,31% (cuối 2025: 3,44%); nhưng tại 27 ngân hàng niêm yết, nợ nhóm 3–5 vượt 310.000 tỷ (+18%), tỷ lệ nợ xấu bình quân tăng từ 1,85% lên 2,01%, bao phủ giảm còn khoảng 83%.",
+       "source": "Thanh tra",
+       "url": "https://thanhtra.com.vn/tai-chinh-701717FFD/no-xau-ngan-hang-tang-manh-bo-dem-du-phong-thu-hep-4c9101b95.html"
+      },
+      {
+       "date": "03/07/2026",
+       "fact": "Tín dụng BĐS chiếm 25,73% dư nợ nền kinh tế (cuối tháng 5), nợ xấu BĐS 2,3%; tín dụng toàn hệ thống đến 29/6 tăng 7,73%, đạt 20,03 triệu tỷ đồng.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/tin-dung-bat-dong-san-chiem-2573-du-no-nen-kinh-te.htm"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Đầu tư công",
+     "items": [
+      {
+       "date": "29/09/2026",
+       "fact": "Lũy kế đến 17/9/2026, cả nước giải ngân 540.597,2 tỷ đồng vốn đầu tư công, đạt 52,9% kế hoạch Thủ tướng giao (1.022.607 tỷ đồng).",
+       "source": "Thời báo Tài chính VN",
+       "url": "https://thoibaotaichinhvietnam.vn/infographics-giai-ngan-von-dau-tu-cong-dat-52-9-ke-hoach-thu-tuong-giao-204528.html"
+      },
+      {
+       "date": "07/09/2026",
+       "fact": "Đến hết 31/8/2026, giải ngân đầu tư công đạt 509.557,5 tỷ đồng, tương đương 49,8% kế hoạch Thủ tướng giao.",
+       "source": "Thời báo Tài chính VN",
+       "url": "https://thoibaotaichinhvietnam.vn/infographics-8-thang-giai-ngan-von-dau-tu-cong-ca-nuoc-dat-509-557-5-ty-dong-203370.html"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "Theo Cục Thống kê, vốn đầu tư từ ngân sách 8 tháng 2026 đạt 50,5% kế hoạch, tăng 18,5% so với cùng kỳ.",
+       "source": "VnBusiness",
+       "url": "https://vnbusiness.vn/kinh-te-8-thang-nhap-sieu-2046-ty-usd-lam-phat-co-ban-tang-424.html"
+      },
+      {
+       "date": "02/08/2026",
+       "fact": "Sân bay Long Thành dự kiến vận hành thử 3 đợt từ tháng 9 đến tháng 11/2026, mục tiêu khai thác thương mại từ 1/12/2026; nhà ga hành khách hoàn thành khoảng 80% phần xây dựng.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/se-co-3-dot-van-hanh-thu-nghiem-san-bay-long-thanh-188260802095847225.chn"
+      },
+      {
+       "date": "12/07/2026",
+       "fact": "6 tháng 2026 hoàn thành thêm 395 km cao tốc, nâng tổng chiều dài cao tốc khai thác lên 3.345 km; nối thông cao tốc Bắc–Nam phía Đông.",
+       "source": "VOV",
+       "url": "https://vov.vn/xa-hoi/them-395km-cao-toc-hoan-thanh-ca-nuoc-co-3345km-duoc-dua-vao-khai-thac-post1314491.vov"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Xuất khẩu & thuế Mỹ",
+     "items": [
+      {
+       "date": "17/09/2026",
+       "fact": "Một tháng sau thuế Mục 301 (12,5%, cao nhất nhóm), xuất khẩu cá tra sang Mỹ giảm 50% trong tháng 8; khu vực trong nước nhập siêu hơn 30,6 tỷ USD trong 8 tháng, khối FDI vẫn xuất siêu trên 10 tỷ USD.",
+       "source": "The Leader",
+       "url": "https://theleader.vn/thue-301-gay-ap-luc-len-cau-truc-nganh-san-xuat-d47674.html"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "FDI đăng ký 8 tháng 2026 đạt 40,63 tỷ USD (+55,4%), cấp mới 21,72 tỷ USD; vốn thực hiện 17,25 tỷ USD (+12%), cao nhất 5 năm; chế biến chế tạo chiếm 55,9% vốn cấp mới.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/dong-von-ngoai-do-manh-vao-viet-nam-fdi-dat-4063-ty-usd-sau-8-thang-post1329596.vov"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "Xuất khẩu 8 tháng đạt 374,84 tỷ USD (+22,4%), Mỹ là thị trường lớn nhất với 122 tỷ USD; nhập khẩu tăng 35,3% khiến cán cân chuyển sang nhập siêu 20,46 tỷ USD.",
+       "source": "VnBusiness",
+       "url": "https://vnbusiness.vn/kinh-te-8-thang-nhap-sieu-2046-ty-usd-lam-phat-co-ban-tang-424.html"
+      },
+      {
+       "date": "27/07/2026",
+       "fact": "KBSV: Mỹ áp thuế Mục 301 từ 24/7/2026, hàng Việt Nam chịu MFN + 12,5%; khoảng 45–50% kim ngạch sang Mỹ (điện tử, bán dẫn) được miễn; dệt may, gỗ, cao su chịu áp lực nhưng triển vọng xuất khẩu và FDI 2026 không đổi.",
+       "source": "CafeLand",
+       "url": "https://cafeland.vn/tin-tuc/kbsv-thue-section-301-cua-my-chua-lam-thay-doi-trien-vong-xuat-khau-va-fdi-vao-viet-nam-153603.html"
+      },
+      {
+       "date": "27/07/2026",
+       "fact": "Mirae Asset: dệt may (Mỹ chiếm 40–50% doanh thu xuất khẩu), thủy sản, đồ gỗ (đã chịu thuế 232 từ 25–50%) và da giày chịu tác động lớn nhất; 17 nền kinh tế như Indonesia, Bangladesh chỉ chịu 10%.",
+       "source": "The Leader",
+       "url": "https://theleader.vn/thue-301-cua-my-nganh-nao-se-gap-kho-d47020.html"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Giá dầu",
+     "items": [
+      {
+       "date": "30/09/2026",
+       "fact": "Chính phủ ban hành Nghị quyết 43/2026/NQ-CP kéo dài ưu đãi thuế nhập khẩu, thuế BVMT (0 đồng/lít) và VAT với xăng dầu, nhiên liệu bay từ 1/10 đến hết 31/12/2026.",
+       "source": "Chinhphu.vn",
+       "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/43_2026_nq-cp_30092026_1-signed.signed.pdf"
+      },
+      {
+       "date": "29/09/2026",
+       "fact": "Brent ở mức 105,3 USD/thùng, WTI 93,17 USD; giá trần trong nước kỳ 24/9: E5RON92 26.397 đồng/lít, RON95 27.087, dầu diesel 30.497; dòng dầu qua Hormuz khoảng 7,4 triệu thùng/ngày, vẫn thấp hơn trước xung đột.",
+       "source": "VTC News",
+       "url": "https://vtcnews.vn/gia-xang-dau-hom-nay-29-9-quay-dau-giam-nhe-ar1042374.html"
+      },
+      {
+       "date": "11/09/2026",
+       "fact": "Brent vượt 100 USD/thùng ngày 10/9 sau đợt tăng từ đầu tháng 8; giá xăng E10RON95 lên 24.239 đồng/lít (+1.258) dù đã chi Quỹ bình ổn 500 đồng/lít; doanh nghiệp lo rủi ro tồn kho khi giá đảo chiều.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/dau-vuot-100-usd-thung-uu-dai-thue-sap-het-gia-xang-se-ra-sao-188260911094259088.chn"
+      },
+      {
+       "date": "04/09/2026",
+       "fact": "Giá dầu Brent ở mức 95,52 USD/thùng trong bối cảnh căng thẳng Mỹ–Iran quanh eo biển Hormuz tái leo thang.",
+       "source": "VOV",
+       "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-49-gia-dau-brent-o-muc-9552-usdthung-post1329645.vov"
+      },
+      {
+       "date": "09/07/2026",
+       "fact": "KBSV dự báo Brent bình quân nửa cuối 2026 chỉ 70–75 USD/thùng, dư địa tái định giá cổ phiếu dầu khí không còn nhiều; vẫn lạc quan với dịch vụ thượng nguồn (Lô B, Sư Tử Trắng 2B) và crack spread lọc dầu ở mức cao.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/du-dia-tai-dinh-gia-co-phieu-dau-khi-khong-con-nhieu.htm"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Tiêu dùng",
+     "items": [
+      {
+       "date": "03/09/2026",
+       "fact": "Tổng mức bán lẻ và doanh thu dịch vụ 8 tháng đạt 5.235,5 nghìn tỷ đồng, tăng 13,3% (loại trừ giá còn 7,6%); lưu trú, ăn uống tăng 16,4%, du lịch lữ hành tăng 17,1%; riêng tháng 8 tăng 14,9%.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/8-thang-nguoi-viet-chi-hon-52-trieu-ty-dong-cho-mua-sam-dich-vu-post1329619.vov"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "Khách quốc tế 8 tháng 2026 đạt 15,9 triệu lượt, tăng 14,4%, cao nhất nhiều năm; riêng tháng 8 gần 1,99 triệu lượt, tăng 18,4% so với cùng kỳ.",
+       "source": "VTC News",
+       "url": "https://vtcnews.vn/von-dau-tu-nuoc-ngoai-du-khach-quoc-te-vao-viet-nam-cao-nhat-nhieu-nam-ar1037720.html"
+      },
+      {
+       "date": "27/08/2026",
+       "fact": "Nghị quyết giảm 30% thuế TNCN, TNDN phải nộp năm 2026–2027 cho hộ kinh doanh, doanh nghiệp có doanh thu không quá 10 tỷ đồng có hiệu lực từ 24/8/2026 (480/481 đại biểu tán thành); Maybank kỳ vọng hỗ trợ tiêu dùng.",
+       "source": "VietnamPlus",
+       "url": "https://www.vietnamplus.vn/giam-thue-30-de-tiep-them-nguon-luc-cho-ho-kinh-doanh-va-ho-tro-tieu-dung-post1132714.vnp"
+      },
+      {
+       "date": "03/08/2026",
+       "fact": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng 7 tháng 2026 đạt 4.555,8 nghìn tỷ đồng, tăng 13,1% theo giá hiện hành.",
+       "source": "VnBusiness",
+       "url": "https://vnbusiness.vn/kinh-te-7-thang-2026-fdi-lap-dinh-5-nam-cong-nghiep-tang-manh-nhap-sieu-2052-ty-usd.html"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Điện",
+     "items": [
+      {
+       "date": "16/09/2026",
+       "fact": "Sản lượng điện sản xuất và nhập khẩu 8 tháng đạt 235,82 tỷ kWh (+9,3%), tháng 8 đạt 32,26 tỷ kWh (+8,7%); thủy điện 58,62 tỷ kWh, chiếm 24,9%; công suất cực đại tháng 9 dự báo 52.473 MW.",
+       "source": "Đại biểu Nhân dân",
+       "url": "https://daibieunhandan.vn/evn-day-nhanh-du-an-trong-diem-bao-dam-cung-ung-dien-10430744.html"
+      },
+      {
+       "date": "11/09/2026",
+       "fact": "Công ty mẹ EVN lãi sau thuế 8.631 tỷ đồng nửa đầu 2026 (+26%), xóa hết lỗ lũy kế 5.611,8 tỷ; doanh thu bán điện 294.993 tỷ (+14,3%) nhưng lợi nhuận gộp giảm khoảng 30%.",
+       "source": "Vietbao",
+       "url": "https://vietbao.vn/evn-lai-hon-8600-ty-dong-trong-6-thang-xoa-sach-lo-luy-ke-606863.html"
+      },
+      {
+       "date": "20/07/2026",
+       "fact": "Sản lượng điện 6 tháng đạt 171,54 tỷ kWh (+9,85%); phụ tải đỉnh 57.537 MW ngày 24/6; dự báo cả năm 2026 đạt 358,6 tỷ kWh, tăng khoảng 11,1%.",
+       "source": "Đại biểu Nhân dân",
+       "url": "https://daibieunhandan.vn/evn-cung-ung-dien-an-toan-on-dinh-trong-6-thang-dau-nam-2026-10424204.html"
+      },
+      {
+       "date": "14/07/2026",
+       "fact": "Theo Nghị định 72/2025 sửa đổi bởi Nghị định 278/2026, giá điện bình quân giảm từ 2% phải điều chỉnh giảm; tăng 2–5% phải có ý kiến Bộ Công Thương; nước về hồ thủy điện dồi dào giúp tăng nguồn điện giá rẻ.",
+       "source": "VOV",
+       "url": "https://vov.vn/kinh-te/gia-xang-giam-thuy-dien-doi-dao-vi-sao-evn-chua-giam-gia-dien-post1315155.vov"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Thép",
+     "items": [
+      {
+       "date": "25/09/2026",
+       "fact": "Tháng 8/2026 Hòa Phát Dung Quất lần đầu đạt 1 triệu tấn gang lỏng/tháng (+65%); MBS dự báo lãi quý III khoảng 5.600 tỷ, giảm 12% so với quý II do giá HRC hạ, than mỡ tăng 26,8% lên 276 USD/tấn.",
+       "source": "VCCI",
+       "url": "https://vcci.com.vn/tin-tuc/hoa-phat-tiep-tuc-tang-san-luong-loi-nhuan-co-the-giam-trong-quy-iii"
+      },
+      {
+       "date": "12/09/2026",
+       "fact": "Giá thép Hòa Phát: CB240 14.920 đồng/kg, D10 CB300 14.210 đồng/kg; thép cây SHFE giảm 0,84% còn 3.054 NDT/tấn, quặng sắt SGX 96,6 USD/tấn.",
+       "source": "Thương hiệu & Công luận",
+       "url": "https://thuonghieucongluan.com.vn/gia-thep-hom-nay-12-9-quang-sat-va-thep-thanh-dong-loat-mat-gia-a333919.html"
+      },
+      {
+       "date": "03/08/2026",
+       "fact": "VSA: nửa đầu 2026 thép xây dựng tăng giá 4–6 lần (tổng 1.200–1.450 đồng/kg, +10–13%), tiêu thụ thép xây dựng tăng gần 19%, HRC sản lượng +42%; tôn mạ giảm 14,4%, xuất khẩu giảm 4,6%.",
+       "source": "Người Quan sát",
+       "url": "https://nguoiquansat.vn/dau-tu-cong-keo-nhu-cau-di-len-gia-ban-dong-loat-tang-diem-danh-cac-doanh-nghiep-thep-huong-loi-lon-308041.html"
+      },
+      {
+       "date": "23/07/2026",
+       "fact": "6 tháng 2026: sản xuất thép thành phẩm 18,21 triệu tấn (+15,1%), HRC 5,397 triệu tấn (+41,9%); EU siết hạn ngạch còn khoảng 1,6 triệu tấn/năm, Mỹ áp thuế CBPG sơ bộ thép cây 121,97–130,77%.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/san-xuat-va-tieu-thu-thep-tang-truong-hai-con-so-xuat-khau-doi-mat-voi-rao-can-thuong-mai.htm"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Thị trường chứng khoán",
+     "items": [
+      {
+       "date": "30/09/2026",
+       "fact": "VN-Index phiên 30/9 giảm 9,11 điểm còn 1.768,62 điểm; giá trị giao dịch HOSE khoảng 15.230 tỷ đồng; khối ngoại bán ròng hơn 910 tỷ đồng toàn thị trường.",
+       "source": "Nhân Dân",
+       "url": "https://nhandan.vn/post-991982.html"
+      },
+      {
+       "date": "21/09/2026",
+       "fact": "Ngày nâng hạng FTSE có hiệu lực, VN-Index giảm 15,99 điểm (-0,88%) xuống 1.799,67 điểm; VHM, VIC lấy đi gần 15 điểm; giá trị giao dịch 17.317 tỷ đồng, giảm 33,2%.",
+       "source": "Thị trường Tài chính Tiền tệ",
+       "url": "https://thitruongtaichinhtiente.vn/ap-luc-chot-loi-ap-dao-trong-ngay-nang-hang-thi-truong-vn-index-mat-moc-1-800-diem-85716.html"
+      },
+      {
+       "date": "29/08/2026",
+       "fact": "VN-Index tăng khoảng 5,55% trong tháng 8 (từ 1.735,78 điểm cuối tháng 7 lên khoảng 1.832 điểm); khối ngoại bán ròng khoảng 1.643 tỷ đồng trong tháng, lũy kế từ đầu năm khoảng 93.050 tỷ đồng.",
+       "source": "Thời báo Tài chính VN",
+       "url": "https://thoibaotaichinhvietnam.vn/vn-index-but-pha-trong-thang-8-khoi-ngoai-giam-manh-ban-rong-203061.html"
+      },
+      {
+       "date": "23/07/2026",
+       "fact": "Dư nợ cho vay của CTCK cuối quý II/2026 đạt kỷ lục 445.000 tỷ đồng (margin 435.000 tỷ), tăng 13 quý liên tiếp; thanh khoản khớp lệnh HOSE chỉ 13.000–14.000 tỷ/phiên, tiền gửi nhà đầu tư giảm còn 86.600 tỷ.",
+       "source": "VnBusiness",
+       "url": "https://vnbusiness.vn/margin-lap-dinh-thi-truong-lai-thap-thom-noi-lo-call-margin.html"
+      }
+     ]
+    },
+    {
+     "t": "Tin 06–09/2026 · Khuyến nghị ngành của CTCK",
+     "items": [
+      {
+       "date": "13/09/2026",
+       "fact": "SSI kịch bản cơ sở (70%) VN-Index giữ trên 1.800, hướng 1.850–1.900, mua khi điều chỉnh; VNDirect khuyên chốt lời, giảm cổ phiếu beta cao, ưu tiên phòng thủ; VDSC lưu ý lợi suất trung vị 12 tháng sau nâng hạng là -10,5%.",
+       "source": "An ninh Thủ đô",
+       "url": "https://anninhthudo.vn/vn-index-mat-moc-1800-diem-chung-khoan-se-ra-sao-trong-thang-9-post668099.antd"
+      },
+      {
+       "date": "10/09/2026",
+       "fact": "SHS khuyến nghị nhóm chứng khoán (hưởng lợi nâng hạng), ngân hàng (LNTT quý II +24%, P/B ~1,4 lần), công nghệ, cao su và thép (hưởng lợi đầu tư công, thuế CBPG HRC Trung Quốc); thận trọng giải ngân ở vùng giá cao.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/co-hoi-nao-tren-thi-truong-chung-khoan-trong-thang-9.htm"
+      },
+      {
+       "date": "09/09/2026",
+       "fact": "SSI Research: tháng 9 có thể chịu áp lực bán, dòng tiền luân chuyển giữa các nhóm ngành; tích cực hơn cho quý IV đến đầu 2027 nhờ vốn FTSE và lợi nhuận phục hồi; P/E dự phóng 2026 khoảng 12,9 lần.",
+       "source": "Doanh nhân (Báo Pháp luật)",
+       "url": "https://doanhnhan.baophapluat.vn/ssi-research-chung-khoan-thang-9-co-the-chiu-ap-luc-ban-dong-tien-tiep-tuc-phan-hoa.html"
+      },
+      {
+       "date": "10/07/2026",
+       "fact": "SSI Research chọn 8 cổ phiếu nửa cuối 2026: HPG (lãi dự báo +67,7% nhờ Dung Quất 2, thuế CBPG HRC), MBB, HDB, FPT, MSN (hưởng lợi khi hộ kinh doanh chuyển sang kê khai thuế), DPR, HAH, TNG.",
+       "source": "Doanh nhân (Báo Pháp luật)",
+       "url": "https://doanhnhan.baophapluat.vn/ssi-research-goi-ten-8-co-phieu-tiem-nang-cho-nua-cuoi-nam-2026.html"
+      },
+      {
+       "date": "08/07/2026",
+       "fact": "SSI Research ưu tiên 3 nhóm: KCN, logistics, nhà thầu hạ tầng và VLXD hưởng lợi đầu tư công; nhóm hưởng lợi thị trường vốn (ngân hàng huy động tốt, chứng khoán); doanh nghiệp hưởng lợi chương trình Value Up.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/diem-danh-ba-nhom-nganh-tiem-nang-nhat-tu-dong-luc-tang-truong-cuoi-nam.htm"
+      },
+      {
+       "date": "05/07/2026",
+       "fact": "VNDirect dự báo VN-Index cuối 2026 đạt 2.014 điểm; ưu tiên ngân hàng (TCB, HDB, VCB), chứng khoán, BĐS nhà ở/KCN, bán lẻ, dịch vụ dầu khí (PVS, PVD), cảng biển, thép HPG, điện POW; lưu ý sức mua ngắn hạn yếu và áp lực biên lợi nhuận phân bón.",
+       "source": "Doanh nhân (Báo Pháp luật)",
+       "url": "https://doanhnhan.baophapluat.vn/vndirect-du-bao-vn-index-huong-toi-moc-2-014-diem-lo-dien-cac-nhom-nganh-dan-song-nua-cuoi-nam-2026.html"
+      }
+     ]
+    }
+   ],
+   "newsTitle": "Tin 2026 trước ngày đầu tư (sự kiện khởi phát + tin 06–09)"
+  },
+  {
+   "id": "o2",
+   "short": "Bước 3 · 01/10/2026",
+   "t": "Bước 3 · Chọn cổ phiếu và danh mục ngày 01/10/2026",
+   "info": "Giá 3 năm 10/2023–9/2026 · BCTC quý 2/2026 · tin đến 30/9/2026",
+   "stockTitle": "5 mã được chọn (mỗi ngành 1 mã có chênh lệch tăng trưởng lớn nhất)",
+   "stockNote": "3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng 2215): lợi nhuận kỳ vọng 36,5%, σ 30,0%, Sharpe 1,06. <b>Tỷ trọng:</b> BSR 59,5%, HPG 1,8%, MWG 9,5%, NT2 3,3%, CTG 25,9%. β danh mục (trước 01/10) = 1,01; lợi nhuận kỳ vọng theo CAPM = 4,55% + 1,01 × 3,9% = 8,51%. BSR chiếm tỷ trọng lớn vì lợi nhuận lịch sử 3 năm cao nhất (47,8%/năm); nhóm không đặt giới hạn tỷ trọng, theo đúng file Excel.",
+   "stocks": [
+    {
+     "t": "BSR",
+     "sec": "Dầu khí · VN30",
+     "dec": "Chọn",
+     "m": {
+      "pe": 7.9,
+      "pe5": 15.8,
+      "pb": 2.15,
+      "roe": 30.5,
+      "eps": null,
+      "npl": null,
+      "de": 0.17,
+      "liq": 409.0,
+      "beta": 1.0,
+      "k": 8.4,
+      "gp": 7.7,
+      "gs": 28.9,
+      "w": 59.5
+     },
+     "r": {
+      "val": "BSR có biên lọc dầu ở đỉnh, nhưng P/E 7,9 chỉ bằng nửa trung bình 5 năm (15,8). k = 4,55% + β 1,00 × 3,9% = 8,4%. Với P/E 7,9 và tỷ lệ chi trả 5%, thị trường đang định giá mức tăng trưởng g ≈ 7,7%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 28,9%). P/E chỉ bằng 0,50 lần trung bình 5 năm.",
+      "qual": "ROE 30%, gần như không vay (D/E 0,17).",
+      "growth": "Dự án nâng cấp, mở rộng nhà máy Dung Quất (EPC ký 09/7/2026, khoảng 36.400 tỷ, nâng công suất từ 148.000 lên 171.000 thùng/ngày) chạy từ 2028.",
+      "risk": "<b>Thận trọng:</b> lợi nhuận 2026 là đỉnh chu kỳ nên g bền vững thực tế thấp hơn mức tính từ ROE 30%."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "07/09/2026",
+       "fact": "BSC khuyến nghị MUA (giá 33.800 đồng, upside 30%); nâng dự báo 2026 doanh thu 201.139 tỷ (+42%), LNST-CĐTS 23.717 tỷ (+357%) do crack spread duy trì cao nửa cuối 2026.",
+       "source": "BSC",
+       "url": "https://www.bsc.com.vn/bao-cao/15862-x-stock-bsr-33800-vnd-30-q2-2026-business-results-update-crack-spreads-remain-elevated-in-2h2026"
+      },
+      {
+       "date": "07/09/2026",
+       "fact": "Lợi nhuận phụ thuộc crack spread do xung đột Iran/Hormuz; biên gộp diesel giảm từ 29,4% (Q1) còn 21,0% (Q2) – lợi nhuận 2026 mang tính chu kỳ, khó lặp lại.",
+       "source": "BSC",
+       "url": "https://www.bsc.com.vn/bao-cao/15862-x-stock-bsr-33800-vnd-30-q2-2026-business-results-update-crack-spreads-remain-elevated-in-2h2026"
+      },
+      {
+       "date": "30/07/2026",
+       "fact": "Quý 2/2026 doanh thu 58.716 tỷ (+60%), LNST 7.461 tỷ (+780%); 6 tháng doanh thu 104.636 tỷ (+52%), LNST 15.726 tỷ (gấp 12,6 lần), gấp ~7 lần kế hoạch năm 2.162 tỷ.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/bsr-bao-lai-quy-2-tang-780-mang-47000-ty-dong-gui-ngan-hang-lai-58-ty-dong-moi-ngay-188260730220718201.chn"
+      },
+      {
+       "date": "30/07/2026",
+       "fact": "Brent bình quân quý 2 đạt 104,52 USD/thùng (+36,7 USD so cùng kỳ); tiền gửi + tiền mặt khoảng 53.776 tỷ (51% tổng tài sản), lãi tiền gửi 6 tháng hơn 1.055 tỷ.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/bsr-bao-lai-quy-2-tang-780-mang-47000-ty-dong-gui-ngan-hang-lai-58-ty-dong-moi-ngay-188260730220718201.chn"
+      },
+      {
+       "date": "09/07/2026",
+       "fact": "Ký hợp đồng EPC (liên danh Chengda–BPE) và PMC (Foster Wheeler/WOOD) dự án nâng cấp mở rộng NMLD Dung Quất: tổng vốn khoảng 36.397 tỷ đồng (1,489 tỷ USD), 37 tháng, vận hành năm 2028.",
+       "source": "Tiền Phong",
+       "url": "https://tienphong.vn/dau-moc-phat-trien-nganh-loc-hoa-dau-viet-nam-post1858308.tpo"
+      },
+      {
+       "date": "08/07/2026",
+       "fact": "Dự án nâng công suất từ 148.000 lên 171.000 thùng dầu thô/ngày (+15,5%); vốn vay ECA do HSBC điều phối, PVcomBank tư vấn thu xếp vốn.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/dong-luc-moi-cho-bsr-trien-khai-hop-dong-epc-du-an-nang-cap-mo-rong-nmld-dung-quat.htm"
+      },
+      {
+       "date": "08/07/2026",
+       "fact": "Dự án nâng cấp cần vay khoảng 600 triệu USD, còn đang thu xếp; đấu nối thực hiện trong đợt bảo dưỡng tổng thể nên có rủi ro dừng máy 2027.",
+       "source": "VnEconomy",
+       "url": "https://vneconomy.vn/dong-luc-moi-cho-bsr-trien-khai-hop-dong-epc-du-an-nang-cap-mo-rong-nmld-dung-quat.htm"
+      }
+     ]
+    },
+    {
+     "t": "HPG",
+     "sec": "Thép · VN30",
+     "dec": "Chọn",
+     "m": {
+      "pe": 7.3,
+      "pe5": 26.3,
+      "pb": 1.21,
+      "roe": 17.2,
+      "eps": 57.1,
+      "npl": null,
+      "de": 0.7,
+      "liq": 372.0,
+      "beta": 0.97,
+      "k": 8.3,
+      "gp": 5.9,
+      "gs": 14.4,
+      "w": 1.8
+     },
+     "r": {
+      "val": "P/E 7,3 so với trung bình 5 năm 26,3. k = 4,55% + β 0,97 × 3,9% = 8,3%. Với P/E 7,3 và tỷ lệ chi trả 16%, thị trường đang định giá mức tăng trưởng g ≈ 5,9%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 14,4%). P/E chỉ bằng 0,28 lần trung bình 5 năm.",
+      "qual": "ROE 17%; dẫn đầu thị phần thép.",
+      "growth": "Dung Quất 2 đã chạy; nhà máy thép ray 700.000 tấn/năm xây hơn 50%, cấp hàng từ quý 2/2027. VDSC dự báo lợi nhuận 2026 +68%.",
+      "risk": "Nợ vay kỷ lục khoảng 98.500 tỷ (73% ngắn hạn); thuế chống bán phá giá của Mexico."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "25/09/2026",
+       "fact": "VDSC giữ MUA, giá mục tiêu 31.100 đồng (tổng sinh lời +51%); dự báo 2026 doanh thu 197.000 tỷ (+26%), LNST-CĐTS 25.900 tỷ (+68%), Dung Quất 2 chạy 90% công suất HRC.",
+       "source": "24hMoney (VDSC)",
+       "url": "https://24hmoney.vn/bao-cao-phan-tich/hpg-khuyen-nghi-mua-voi-gia-muc-tieu-31-100-dong-co-phieu-rpid6074.html"
+      },
+      {
+       "date": "03/09/2026",
+       "fact": "Mexico áp thuế chống bán phá giá HRC 285,5 USD/tấn với Hòa Phát Dung Quất – rủi ro xuất khẩu.",
+       "source": "VBSE (CK VietinBank)",
+       "url": "https://www.vbse.vn/wp-content/uploads/2026/09/Bao-cao-phan-tich-su-kien-Mexico-ap-thue-chong-ban-pha-gia-HRC-voi-Hoa-Phat-va-Formosa-1.pdf"
+      },
+      {
+       "date": "31/07/2026",
+       "fact": "Lưu ý chênh lệch số liệu: VnExpress ghi LNST 6 tháng khoảng 10.539 tỷ (+51%, 67% kế hoạch); cần đối chiếu BCTC.",
+       "source": "VnExpress",
+       "url": "https://vnexpress.net/hoa-phat-vay-no-ky-luc-5103785.html"
+      },
+      {
+       "date": "31/07/2026",
+       "fact": "Nợ vay kỷ lục 98.530 tỷ tại 30/6/2026 (+9%), 73% ngắn hạn; chi phí lãi vay quý 2 kỷ lục 1.519 tỷ do Dung Quất 2 thôi vốn hóa lãi vay.",
+       "source": "VnExpress",
+       "url": "https://vnexpress.net/hoa-phat-vay-no-ky-luc-5103785.html"
+      },
+      {
+       "date": "31/07/2026",
+       "fact": "Tháng 7/2026 góp 8.000 tỷ mua 20% Tương lai Sông Hồng – khoản đầu tư ngoài ngành thép.",
+       "source": "VnExpress",
+       "url": "https://vnexpress.net/hoa-phat-vay-no-ky-luc-5103785.html"
+      },
+      {
+       "date": "29/07/2026",
+       "fact": "Sản lượng thép thô 6 tháng gần 7 triệu tấn (+36%), quý 2 trên 3,6 triệu tấn (+48%); bán HRC gần 3,4 triệu tấn (+57%) nhờ Dung Quất 2.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/hoa-phat-lai-15480-ty-dong-sau-6-thang-tang-103-so-voi-cung-ky-188260729112659325.chn"
+      },
+      {
+       "date": "29/07/2026",
+       "fact": "Nhà máy ray và thép đặc biệt Dung Quất 700.000 tấn/năm hoàn thành hơn 50% sau 7 tháng thi công, dự kiến cung cấp ray từ quý II/2027; thêm nhà máy tủ lạnh Phú Mỹ 50 triệu USD.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/hoa-phat-lai-15480-ty-dong-sau-6-thang-tang-103-so-voi-cung-ky-188260729112659325.chn"
+      },
+      {
+       "date": "29/07/2026",
+       "fact": "Quý 2/2026 doanh thu 55.557 tỷ (+53%), LNST 6.424 tỷ (+51%); 6 tháng doanh thu 108.870 tỷ (+47%), LNST 15.480 tỷ (+103%), đạt 70% kế hoạch lợi nhuận.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/hoa-phat-lai-15480-ty-dong-sau-6-thang-tang-103-so-voi-cung-ky-188260729112659325.chn"
+      },
+      {
+       "date": "24/04/2026",
+       "fact": "Kế hoạch ĐHĐCĐ 2026: doanh thu 210.000 tỷ, LNST 22.000 tỷ đồng.",
+       "source": "ACBS",
+       "url": "https://acbs.com.vn/acbsmedia/2026/04/HPG_Cap-nhat-nhanh-AGM-24042026.pdf"
+      }
+     ]
+    },
+    {
+     "t": "MWG",
+     "sec": "Bán lẻ · VN30",
+     "dec": "Chọn",
+     "m": {
+      "pe": 10.8,
+      "pe5": 46.2,
+      "pb": 3.12,
+      "roe": 28.7,
+      "eps": 105.0,
+      "npl": null,
+      "de": 0.8,
+      "liq": 176.0,
+      "beta": 1.2,
+      "k": 9.2,
+      "gp": 7.7,
+      "gs": 24.4,
+      "w": 9.5
+     },
+     "r": {
+      "val": "P/E 10,8 so với trung bình 5 năm 46,2. k = 4,55% + β 1,20 × 3,9% = 9,2%. Với P/E 10,8 và tỷ lệ chi trả 15%, thị trường đang định giá mức tăng trưởng g ≈ 7,7%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 24,4%). P/E chỉ bằng 0,23 lần trung bình 5 năm.",
+      "qual": "ROE 29%.",
+      "growth": "Bách Hóa Xanh 3.400 cửa hàng (05/8), mục tiêu mở thêm hơn 1.000 cửa hàng trong 2026; Điện Máy Xanh niêm yết với vốn hóa khoảng 101.000 tỷ.",
+      "risk": "ACBS hạ giá mục tiêu do chi phí vốn tăng; β 1,2, cao nhất trong 5 mã."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "14/08/2026",
+       "fact": "ACBS hạ giá mục tiêu cuối 2026 xuống 94.000 đồng/cp (-14% so với lần trước) do chi phí vốn tăng.",
+       "source": "ACBS",
+       "url": "https://acbs.com.vn/acbsmedia/2026/08/MWG_by_ACBS_Update-VN-_14.08.2026.pdf"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "Bách Hóa Xanh mở mới 632 cửa hàng trong 6 tháng, đạt 3.400 cửa hàng (5/8/2026); ban lãnh đạo dự kiến mở mới vượt 1.000 cửa hàng năm 2026.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/ga-de-trung-vang-cua-mwg-co-the-mo-hon-1000-cua-hang-trong-nam-nay-loi-nhuan-nhieu-kha-nang-vuot-ke-hoach-188260805223100252.chn"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "BHX lãi khoảng 910 tỷ trong 6 tháng, dự kiến sớm vượt mục tiêu 1.800 tỷ năm 2026; còn lỗ lũy kế khoảng 7.000 tỷ, kỳ vọng xóa trong 2–3 năm rồi IPO, niêm yết.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/ga-de-trung-vang-cua-mwg-co-the-mo-hon-1000-cua-hang-trong-nam-nay-loi-nhuan-nhieu-kha-nang-vuot-ke-hoach-188260805223100252.chn"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "Điện Máy Xanh (DMX) niêm yết HOSE ngày 06/08/2026, giá tham chiếu 80.000 đồng, khoảng 1,27 tỷ cổ phiếu, vốn hóa khoảng 101.000 tỷ đồng.",
+       "source": "Thị trường Tài chính Tiền tệ",
+       "url": "https://thitruongtaichinhtiente.vn/co-phieu-dmx-chinh-thuc-niem-yet-hose-von-hoa-dat-hon-101-000-ty-dong-84734.html"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "BHX còn khoảng 7.000 tỷ lỗ lũy kế; tốc độ mở >1.000 cửa hàng/năm tạo rủi ro ăn mòn biên nếu sức mua chững lại.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/ga-de-trung-vang-cua-mwg-co-the-mo-hon-1000-cua-hang-trong-nam-nay-loi-nhuan-nhieu-kha-nang-vuot-ke-hoach-188260805223100252.chn"
+      },
+      {
+       "date": "30/07/2026",
+       "fact": "Quý 2/2026 doanh thu 48.751 tỷ (+30%), LNST cổ đông mẹ khoảng 3.303 tỷ (gấp đôi); 6 tháng doanh thu 95.213 tỷ (+29%), LNST 6.112 tỷ (+91%), khoảng 66% kế hoạch 9.200 tỷ.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/tin-vui-cho-co-dong-mwg-lai-quy-2-hon-4000-ty-dong-cao-gap-doi-cung-ky-188260730142602176.chn"
+      },
+      {
+       "date": "30/07/2026",
+       "fact": "Một phần lợi nhuận đến từ thu nhập tài chính (lãi tiền gửi, đầu tư) chứ không chỉ bán lẻ cốt lõi; số LNST 6 tháng giữa các nguồn chênh (6.017 vs 6.112 tỷ).",
+       "source": "24hMoney",
+       "url": "https://24hmoney.vn/news/mwg-bien-loi-nhuan-mo-rong-tro-thanh-diem-sang-trong-quy-2-2026-c30a2816635.html"
+      }
+     ]
+    },
+    {
+     "t": "NT2",
+     "sec": "Điện · không thuộc VN30",
+     "dec": "Chọn",
+     "m": {
+      "pe": 5.1,
+      "pe5": 19.7,
+      "pb": 1.27,
+      "roe": 25.9,
+      "eps": 160.3,
+      "npl": null,
+      "de": 0.33,
+      "liq": 11.0,
+      "beta": 0.76,
+      "k": 7.4,
+      "gp": 4.2,
+      "gs": 21.7,
+      "w": 3.3
+     },
+     "r": {
+      "val": "P/E 5,1 so với trung bình 5 năm 19,7; cổ tức đều. k = 4,55% + β 0,76 × 3,9% = 7,4%. Với P/E 5,1 và tỷ lệ chi trả 16%, thị trường đang định giá mức tăng trưởng g ≈ 4,2%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 21,7%). P/E chỉ bằng 0,26 lần trung bình 5 năm.",
+      "qual": "ROE 26%; hợp đồng bán điện với EVN và mua khí đến 2036.",
+      "growth": "Lợi nhuận tăng do khấu hao 6 tháng giảm từ 343,5 tỷ xuống 76,5 tỷ: tăng một lần, không có công suất mới.",
+      "risk": "<b>Thận trọng:</b> g thấp; mã được chọn chủ yếu vì định giá rất thấp và β thấp (phòng thủ)."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "27/09/2026",
+       "fact": "MBS dự báo LN ròng quý 3 khoảng 270 tỷ (+26%) nhờ sản lượng +21%, có thể có doanh thu bù Qc và lãi tiền gửi.",
+       "source": "Doanh nhân – Báo Pháp luật",
+       "url": "https://doanhnhan.baophapluat.vn/nganh-dien-quy-iii-pow-nt2-but-pha-manh-ree-duy-tri-da-tang-truong.html"
+      },
+      {
+       "date": "19/08/2026",
+       "fact": "Agriseco: mỏ Sư Tử Trắng 2B cấp khí từ cuối 6/2026 (~1,2 tỷ m3/năm từ 2027), El Niño hỗ trợ huy động; dự báo LNST nửa cuối 2026 +15–20%.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/dai-gia-dau-khi-boc-hoi-gan-120-ty-loi-nhuan-sau-soat-xet-311424.html"
+      },
+      {
+       "date": "19/08/2026",
+       "fact": "Sau soát xét, LNTT 6 tháng giảm khoảng 120 tỷ (-16,4%) do điều chỉnh chi phí bảo dưỡng theo hợp đồng dài hạn với Siemens Energy.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/dai-gia-dau-khi-boc-hoi-gan-120-ty-loi-nhuan-sau-soat-xet-311424.html"
+      },
+      {
+       "date": "12/08/2026",
+       "fact": "Khấu hao 6 tháng chỉ còn 76,5 tỷ (cùng kỳ 343,5 tỷ) do tài sản đã khấu hao hết (~8.353 tỷ nguyên giá) – lợi nhuận tăng mang tính cấu trúc.",
+       "source": "Nhà Đầu Tư",
+       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+      },
+      {
+       "date": "12/08/2026",
+       "fact": "Lấy ý kiến cổ đông Phụ lục 13 hợp đồng khí với PV GAS, bổ sung mỏ Hải Thạch–Mộc Tinh (8,88 tỷ Sm3 gia tăng 2026–2039, giá miệng giếng 7,38 USD/MMBTU, +2%/năm); nguồn khí cũ cạn khoảng 2030.",
+       "source": "Nhà Đầu Tư",
+       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+      },
+      {
+       "date": "12/08/2026",
+       "fact": "6 tháng sản lượng 2,141 tỷ kWh (+56,4%), Qc 1,87 tỷ kWh; doanh thu 4.996 tỷ (+42,4%), LNST 583 tỷ (+60,5%), vượt kế hoạch cả năm 430 tỷ.",
+       "source": "Nhà Đầu Tư",
+       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+      },
+      {
+       "date": "12/08/2026",
+       "fact": "Giá bán bình quân giảm 8,9% còn ~2.334 đồng/kWh trong khi giá khí đầu vào tăng 4,4% lên ~9,98 USD/MMBTU; phụ thuộc huy động của EVN/thị trường.",
+       "source": "Nhà Đầu Tư",
+       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+      }
+     ]
+    },
+    {
+     "t": "CTG",
+     "sec": "Ngân hàng · VN30",
+     "dec": "Chọn",
+     "m": {
+      "pe": 5.8,
+      "pe5": 8.7,
+      "pb": 1.19,
+      "roe": 21.8,
+      "eps": -7.8,
+      "npl": 1.2,
+      "de": null,
+      "liq": 231.0,
+      "beta": 1.04,
+      "k": 8.6,
+      "gp": 7.4,
+      "gs": 20.5,
+      "w": 25.9
+     },
+     "r": {
+      "val": "P/E 5,8 so với trung bình 5 năm 8,7. k = 4,55% + β 1,04 × 3,9% = 8,6%. Với P/E 5,8 và tỷ lệ chi trả 6%, thị trường đang định giá mức tăng trưởng g ≈ 7,4%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 20,5%). P/E chỉ bằng 0,67 lần trung bình 5 năm.",
+      "qual": "ROE 22%, nợ xấu 1,2%.",
+      "growth": "Tín dụng tăng khoảng 11–12%/năm trong hạn mức NHNN; lợi nhuận giữ lại bổ sung vốn. ACBS giá mục tiêu 50.000.",
+      "risk": "Nợ xấu tăng 14,4% lên 25.079 tỷ; nhóm 3–4 tăng mạnh."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "12/08/2026",
+       "fact": "Tỷ lệ bao phủ nợ xấu 134% tại 30/6/2026.",
+       "source": "Doanh nhân – Báo Pháp luật",
+       "url": "https://doanhnhan.baophapluat.vn/vietinbank-ctg-bao-lai-ban-nien-tang-36-7-tong-tai-san-vuot-2-9-trieu-ty-dong.html"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "6 tháng LNTT khoảng 25.868 tỷ (+36,7%); dư nợ khách hàng ~2,093 triệu tỷ (+5% từ đầu năm); tiền gửi +5,4%; CASA giảm từ 24,3% còn 22,7%.",
+       "source": "CafeLand",
+       "url": "https://cafeland.vn/tin-tuc/vietinbank-lai-truoc-thue-gan-25900-ty-dong-sau-6-thang-no-xau-vuot-25000-ty-dong-153914.html"
+      },
+      {
+       "date": "06/08/2026",
+       "fact": "Nợ xấu tăng 14,4% lên 25.079 tỷ (tỷ lệ 1,20%); nợ nhóm 3 tăng từ 1.491 lên 5.005 tỷ, nhóm 4 từ 578 lên 4.464 tỷ; dự phòng quý 2 tăng 78,3%.",
+       "source": "CafeLand",
+       "url": "https://cafeland.vn/tin-tuc/vietinbank-lai-truoc-thue-gan-25900-ty-dong-sau-6-thang-no-xau-vuot-25000-ty-dong-153914.html"
+      },
+      {
+       "date": "10/06/2026",
+       "fact": "ACBS khuyến nghị MUA, giá mục tiêu 50.000 đồng (+50%), P/E mục tiêu 9,4x; dự báo LNTT 2026 49.944 tỷ (+15%), tín dụng 2026 ~12%, NIM 2,75%.",
+       "source": "Người Quan Sát (ACBS)",
+       "url": "https://nguoiquansat.vn/ma-co-phieu-ngan-hang-big4-duoc-khuyen-nghi-mua-du-dia-tang-gia-toi-50-297060.html"
+      },
+      {
+       "date": "10/06/2026",
+       "fact": "ACBS cảnh báo nợ quá hạn 0,55% và nợ nhóm 2 lên 1,07%; dự phòng 2026 dự báo +22%; hạn mức tín dụng chặt giới hạn tăng trưởng.",
+       "source": "Người Quan Sát (ACBS)",
+       "url": "https://nguoiquansat.vn/ma-co-phieu-ngan-hang-big4-duoc-khuyen-nghi-mua-du-dia-tang-gia-toi-50-297060.html"
+      },
+      {
+       "date": "24/04/2026",
+       "fact": "ĐHĐCĐ 2026: hạn mức tín dụng ban đầu ~11,1%, mong nâng lên ~15,5%; tổng tài sản +5–10%; nợ xấu <1,8%; chia cổ tức cổ phiếu hơn 16.200 tỷ; chờ duyệt tăng vốn từ lợi nhuận 2023–2024, vốn điều lệ có thể vượt 105.834 tỷ.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/dhdcd-vietinbank-ctg-chia-co-tuc-hon-16-200-ty-dat-muc-tieu-thu-hoi-10-000-ty-no-xau-288052.html"
+      }
+     ]
+    }
+   ],
+   "out": [
+    {
+     "t": "PVP, PVT, PLX (dầu khí)",
+     "why": "Đạt chỉ số nhưng chênh lệch tăng trưởng thấp hơn BSR (PVP 8,9; PVT 4,0; PLX 3,0 điểm %); PVP, PVT phụ thuộc cước tàu quanh Hormuz."
+    },
+    {
+     "t": "DGW (bán lẻ)",
+     "why": "Đạt chỉ số nhưng tăng trưởng đến từ chu kỳ giá linh kiện, không có năng lực mới; mới đầu tư 200 tỷ vào cổ phiếu KBC."
+    },
+    {
+     "t": "MBB, VCB (ngân hàng)",
+     "why": "MBB: nợ nhóm 5 tăng khoảng 60%. VCB: P/E 11,6, đắt nhất ngành (điểm định giá 1,15)."
+    },
+    {
+     "t": "PNJ",
+     "why": "Cờ đỏ: vụ buôn lậu kim cương tại P-Lab (02/7/2026)."
+    },
+    {
+     "t": "VCG, PC1",
+     "why": "Cờ đỏ pháp lý: lãnh đạo bị bắt hoặc khởi tố."
+    },
+    {
+     "t": "POW",
+     "why": "Nhiệt điện than chiếm khoảng 30% sản lượng (ESG); phần lớn lợi nhuận 2026 là khoản một lần."
+    },
+    {
+     "t": "DCM, DPM",
+     "why": "Lợi nhuận quý 2 tăng nhờ giá urê đỉnh tháng 5; đến tháng 8 giá urê đã giảm 45–60%."
+    }
+   ],
+   "newsTitle": "Tin 2026 trước ngày đầu tư (dự án, kết quả, cờ đỏ)"
+  },
+  {
+   "id": "o3",
+   "short": "Bước 4 · 30/11/2026",
+   "t": "Bước 4 · Rà soát giữa kỳ và đánh giá ngày 30/11/2026",
+   "info": "41 phiên, 60 ngày · benchmark danh mục: VN-Index · từng mã so với chỉ số nhóm",
+   "macroTitle": "Kết quả và rà soát",
+   "macro": [
+    {
+     "x": "<b>Kết quả:</b> 200 triệu ngày 01/10 còn 171,5 triệu ngày 30/11 (HPR −14,3%; quy năm EAR −60,8%). VN-Index −5,5%, VN30-Index −6,8%."
+    },
+    {
+     "x": "<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe −2,91 (VN-Index −2,01); Treynor −94,4%; Jensen's alpha = EAR − [4,55% + 1,01 × 3,9%] = −69,3%; Information ratio −1,59."
+    },
+    {
+     "x": "<b>Nguyên nhân chính:</b> BSR (59% danh mục) giảm 24% khi giá dầu hạ từ mức bình quân 124 USD tháng 10 về khoảng 95 USD cuối tháng 11; NT2 tăng 11,7% (mã phòng thủ) nhưng tỷ trọng chỉ 3%. Thầy nhấn mạnh lỗ trong 2 tháng là bình thường; điểm chấm là lập luận."
+    },
+    {
+     "x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của HPG, MWG, BSR, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b>, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ. Nhóm có thể góp ý nếu muốn điều chỉnh, ví dụ giảm BSR khi giá dầu bắt đầu hạ."
+    }
+   ],
+   "macroRecent": [
+    {
+     "t": "Tin 10–11/2026 · Giá dầu",
+     "items": [
+      {
+       "date": "27/11/2026",
+       "fact": "Kịch bản hạ lãi suất 2027 của VPBankS giả định Brent bình quân giảm về 85-90 USD/thùng; chi phí vận tải là động lực chính của lạm phát Việt Nam năm 2026.",
+       "source": "Vietstock/Investing",
+       "url": "https://vn.investing.com/news/stock-market-news/lai-suat-buoc-vao-chu-ky-ha-nhiet-dong-luc-phuc-hoi-moi-cho-vnindex-nam-2027-2774252"
+      },
+      {
+       "date": "19/11/2026",
+       "fact": "Kỳ điều hành 19/11: giá thế giới RON92 bình quân 100,784 USD/thùng (-3,07%); E5RON92 giảm 823 đồng còn 18.576 đồng/lít. Nghị quyết 45/2026/NQ-CP áp thuế TTĐB 0% với xăng từ 01/11/2026 đến 31/3/2027.",
+       "source": "Bộ Công Thương",
+       "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hang-gia-xang-dau-ngay-19-11-2026.html"
+      },
+      {
+       "date": "19/11/2026",
+       "fact": "Giá xăng giảm kỳ thứ năm liên tiếp từ đầu tháng 11, E10 giảm khoảng 6.630 đồng/lít so với cuối tháng 10; Brent đóng cửa 91,95 USD/thùng ngày 18/11 khi nguồn cung Trung Đông gia tăng.",
+       "source": "Báo Văn hóa",
+       "url": "https://baovanhoa.vn/gia-xang-giam-lan-thu-nam-lien-tiep-e10-con-19-100-dong-lit.html"
+      },
+      {
+       "date": "18/11/2026",
+       "fact": "Brent kỳ hạn tháng 1/2027 ở 92,88 USD/thùng, WTI 84,25 USD; áp lực dư cung khi xuất khẩu Trung Đông phục hồi, song rủi ro tàu chở dầu và tuyến vận tải trong khu vực vẫn gây biến động.",
+       "source": "Báo Văn hóa",
+       "url": "https://baovanhoa.vn/gia-xang-dau-hom-nay-18-11-2026-wti-giam-nhe-brent-tang.html"
+      },
+      {
+       "date": "11/11/2026",
+       "fact": "Giá tham chiếu Brent khoảng 92,00 USD/thùng, WTI 86,44 USD/thùng trước kỳ điều chỉnh xăng dầu mới.",
+       "source": "Báo Lào Cai",
+       "url": "https://baolaocai.vn/gia-xang-dau-hom-nay-1111-brent-ve-92-usdthung-cho-ky-dieu-chinh-moi-post914163.html"
+      },
+      {
+       "date": "03/11/2026",
+       "fact": "Tháng 10/2026 nhóm giao thông tăng 2,66% do giá xăng tăng 6,86%, đóng góp 0,27 điểm phần trăm vào mức tăng CPI chung.",
+       "source": "Nhân Dân",
+       "url": "https://nhandan.vn/10-thang-nam-2026-cpi-tang-457-so-voi-cung-ky-post999862.html"
+      },
+      {
+       "date": "12/10/2026",
+       "fact": "SSI Research kỳ vọng áp lực lạm phát giảm dần khi nguồn cung dầu toàn cầu phục hồi, nhưng vẫn coi căng thẳng địa chính trị là rủi ro chính cho triển vọng 2027.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/cong-ty-chung-khoan-ve-duong-di-cua-vn-index-nam-2027-muc-tieu-cao-hon-hien-tai-220-diem-188261012171217924.chn"
+      }
+     ]
+    },
+    {
+     "t": "Tin 10–11/2026 · Thuế Mỹ",
+     "items": [
+      {
+       "date": "26/11/2026",
+       "fact": "Tối 25/11, USTR ra kết luận sơ bộ Mục 301 về dư thừa công suất: đề xuất thuế bổ sung tối đa 35% với hàng Việt Nam, có thể giảm còn 20% nếu đạt hiệp định đối ứng; miễn trừ 2.121 mã HS; quyết định cuối sớm nhất tháng 2, muộn nhất 11/3/2027.",
+       "source": "VTV",
+       "url": "https://vtv.vn/hoa-ky-ban-hanh-ket-luan-so-bo-trong-vu-viec-dieu-tra-theo-muc-301-ve-du-thua-cong-suat-100261126042241174.htm"
+      },
+      {
+       "date": "13/11/2026",
+       "fact": "10 tháng 2026, thương mại Việt Nam-Hoa Kỳ đạt 178,7 tỷ USD (+26,3%); xuất khẩu sang Mỹ 159,4 tỷ USD (+26,2%), riêng tháng 10 đạt 19,42 tỷ USD (+43,3%).",
+       "source": "Thuế Hải quan",
+       "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/xuat-nhap-khau-viet-nam-va-hoa-ky-dat-gan-180-ty-usd-172413.html"
+      },
+      {
+       "date": "10/11/2026",
+       "fact": "USTR gia hạn thêm 3 tháng điều tra Mục 301 về sở hữu trí tuệ với Việt Nam (từ 3/11), hạn quyết định cuối 28/2/2027; đồ gỗ (Mỹ chiếm 40-50% xuất khẩu), dệt may (~40%), thủy sản (~20%) chịu rủi ro.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/viet-nam-tam-thoat-hiem-truoc-don-thue-quan-moi-tu-my-327300.html"
+      },
+      {
+       "date": "04/11/2026",
+       "fact": "Tháng 10 xuất khẩu 64,67 tỷ USD (+51,4%), xuất siêu 7,31 tỷ USD. 10 tháng: xuất khẩu 499,24 tỷ USD (+27,5%), nhập khẩu 511,31 tỷ USD (+37,4%), nhập siêu 12,07 tỷ USD; tổng kim ngạch vượt 1.010 tỷ USD.",
+       "source": "VCCI",
+       "url": "https://vcci.com.vn/news/xuat-sieu-but-toc-trong-thang-10"
+      },
+      {
+       "date": "03/11/2026",
+       "fact": "FDI đăng ký 10 tháng đạt 54,85 tỷ USD (+74%), cao nhất từ 2009; FDI giải ngân 24,08 tỷ USD (+13,1%), cao nhất 5 năm; chế biến chế tạo chiếm 82,9% vốn giải ngân.",
+       "source": "Thời báo Tài chính",
+       "url": "https://thoibaotaichinhvietnam.vn/viet-nam-thu-hut-54-85-ty-usd-von-dau-tu-nuoc-ngoai-trong-10-thang-206324.html"
+      }
+     ]
+    },
+    {
+     "t": "Tin 10–11/2026 · Thị trường",
+     "items": [
+      {
+       "date": "27/11/2026",
+       "fact": "Tuần 23-27/11 VN-Index đóng cửa 1.653,9 điểm, giảm 34,89 điểm (-2,07%); khối ngoại bán ròng khoảng 5.600 tỷ đồng, thanh khoản không cải thiện dù phiên cuối tuần hồi phục 1,49%.",
+       "source": "Vietstock/Investing",
+       "url": "https://vn.investing.com/news/stock-market-news/chung-khoan-tuan-2327112026-song-gio-chua-qua-2774490"
+      },
+      {
+       "date": "26/11/2026",
+       "fact": "VN-Index mất 57,77 điểm (-3,42%) xuống 1.629,68 điểm do tin thuế quan Mỹ; khớp lệnh HOSE 16.043 tỷ đồng; ngân hàng, bất động sản giảm mạnh, cảnh báo rủi ro call margin.",
+       "source": "Thời báo Tài chính",
+       "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-26-11-ap-luc-ban-gia-tang-tren-dien-rong-vn-index-giam-207566.html"
+      },
+      {
+       "date": "08/11/2026",
+       "fact": "Tuần đầu tháng 11 VN-Index giảm 0,93% về 1.725,3 điểm, tuần giảm thứ hai liên tiếp; khối ngoại bán ròng khoảng 965 tỷ đồng trên HoSE; P/E dự phóng 2026 là 11,7 lần.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/chung-khoan-cho-tin-hieu-tao-day-sau-cu-hut-hoi-cuoi-tuan-188261108165854844.chn"
+      },
+      {
+       "date": "05/11/2026",
+       "fact": "VN-Index kết thúc tháng 10 ở 1.741,62 điểm (-1,53%); giá trị giao dịch bình quân 15.602 tỷ đồng/phiên (-4,93%); khối ngoại bán ròng hơn 23.705 tỷ đồng trên HOSE.",
+       "source": "Báo Đấu thầu",
+       "url": "https://baodauthau.vn/hose-nha-dau-tu-nuoc-ngoai-ban-rong-hon-23705-ty-dong-trong-thang-10-post211930.html"
+      },
+      {
+       "date": "02/11/2026",
+       "fact": "Khối ngoại bán ròng 20.848 tỷ đồng trong tháng 10, tháng bán ròng mạnh nhất năm; lũy kế từ đầu năm bán ròng 119.140 tỷ đồng (khoảng 4,6 tỷ USD).",
+       "source": "Báo Đầu tư",
+       "url": "https://baodautu.vn/yeu-to-mua-vu-tich-cuc-mo-ra-du-dia-tot-cho-vn-index-thang-11-d735438.html"
+      },
+      {
+       "date": "25/10/2026",
+       "fact": "Dư nợ margin tại 78 CTCK cuối quý III/2026 vượt 457.500 tỷ đồng, cao kỷ lục (+14,1% từ đầu năm), trong khi thanh khoản bình quân quý III chỉ 14.800 tỷ đồng/phiên, giảm 63,6% so với cùng kỳ.",
+       "source": "Doanh nhân - Pháp luật",
+       "url": "https://doanhnhan.baophapluat.vn/du-no-margin-lap-ky-luc-hon-457-500-ty-dong-khi-thanh-khoan-giam-hon-60-chuyen-gia-canh-bao-rui-ro-giai-chap.html"
+      }
+     ]
+    },
+    {
+     "t": "Tin 10–11/2026 · Lãi suất",
+     "items": [
+      {
+       "date": "27/11/2026",
+       "fact": "VPBankS dự báo lãi suất huy động giảm mạnh nhất từ quý II-III/2027, lãi suất cho vay hạ từ quý III-IV/2027; CPI có thể dưới 4,5%, lạm phát cơ bản dưới 4% nếu Brent về 85-90 USD/thùng.",
+       "source": "Vietstock/Investing",
+       "url": "https://vn.investing.com/news/stock-market-news/lai-suat-buoc-vao-chu-ky-ha-nhiet-dong-luc-phuc-hoi-moi-cho-vnindex-nam-2027-2774252"
+      },
+      {
+       "date": "08/11/2026",
+       "fact": "SSI Research cho rằng lạm phát hạ nhiệt và lãi suất huy động giảm hỗ trợ thị trường; ngược lại Thiên Việt (TVS) cảnh báo rủi ro giá nhiên liệu, tỷ giá và khả năng NHNN tăng lãi suất.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/chung-khoan-cho-tin-hieu-tao-day-sau-cu-hut-hoi-cuoi-tuan-188261108165854844.chn"
+      },
+      {
+       "date": "05/11/2026",
+       "fact": "Phó Thống đốc Phạm Thanh Hà: 46/46 ngân hàng giảm lãi suất huy động niêm yết kỳ hạn từ 6 tháng khoảng 0,5-0,7%/năm; lãi suất cho vay mới cuối tháng 10 giảm 0,2-0,5%/năm; hơn 20 ngân hàng có gói ưu đãi giảm 1,5-2%.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/toan-bo-46-46-ngan-hang-da-dieu-chinh-giam-lai-suat-326243.html"
+      },
+      {
+       "date": "03/11/2026",
+       "fact": "CPI tháng 10/2026 tăng 0,20% so với tháng trước, tăng 5,09% so với cùng kỳ; bình quân 10 tháng tăng 4,57%, lạm phát cơ bản bình quân tăng 4,24%.",
+       "source": "Nhân Dân",
+       "url": "https://nhandan.vn/10-thang-nam-2026-cpi-tang-457-so-voi-cung-ky-post999862.html"
+      },
+      {
+       "date": "17/10/2026",
+       "fact": "CPI bình quân 9 tháng năm 2026 tăng 4,52%, sát mục tiêu khoảng 4,5% cả năm; riêng quý III CPI tăng 4,80%.",
+       "source": "VietnamPlus",
+       "url": "https://www.vietnamplus.vn/kinh-te-tang-toc-manh-me-tao-da-but-pha-tang-truong-tren-10-cho-nam-2027-post1142525.amp"
+      }
+     ]
+    }
+   ],
+   "stockTitle": "Kết quả từng mã (so với chỉ số của nhóm mã)",
+   "stocks": [
+    {
+     "t": "BSR",
+     "sec": "so với VN30-Index",
+     "dec": "Giữ",
+     "m": {
+      "w": 59.5
+     },
+     "r": {
+      "val": "Mua 3.792 cổ phiếu giá 31.350 đ; giá 30/11: 23.800 đ.",
+      "growth": "Lợi nhuận 2 tháng −24,1% so với VN30-Index −6,8%; đóng góp −14,31 điểm % vào danh mục."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "08/11/2026",
+       "fact": "BSR nâng kế hoạch LNST hợp nhất 2026 từ 2.162 tỷ lên 18.579 tỷ đồng (gấp 8,6 lần), doanh thu lên 190.831 tỷ; nhu cầu vốn đầu tư 8.633 tỷ hoàn toàn từ vốn chủ sở hữu.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/bsr-tang-manh-ke-hoach-loi-nhuan-nam-2026-len-gan-18600-ty-dong-188261108095036544.chn"
+      },
+      {
+       "date": "06/11/2026",
+       "fact": "9 tháng LNST khoảng 24.900 tỷ (gấp 11,6 lần); BSR nâng kế hoạch 2026 lên 18.579 tỷ (08/11); ban lãnh đạo dự báo crack spread 2027 bình quân 23 USD (2026: 32 USD); PVN dự kiến thoái ≥2,13% vốn trước 11/3/2027.",
+       "source": "24hMoney / Stockbiz",
+       "url": "https://24hmoney.vn/news/bsr-lai-hop-nhat-gan-25-000-ty-dong-sau-9-thang-c2a2855064.html"
+      },
+      {
+       "date": "06/11/2026",
+       "fact": "BCTC quý III/2026: doanh thu 59.581 tỷ đồng, LNST khoảng 8.969 tỷ (gấp 9,9 lần); 9 tháng LNST trên 24.900 tỷ (gấp 11,6 lần), đã vượt 34% kế hoạch điều chỉnh; Dung Quất chạy khoảng 123% công suất.",
+       "source": "24hMoney",
+       "url": "https://24hmoney.vn/news/bsr-lai-hop-nhat-gan-25-000-ty-dong-sau-9-thang-c2a2855064.html"
+      },
+      {
+       "date": "16/10/2026",
+       "fact": "PVN (nắm 92,13%) dự kiến thoái tối thiểu 2,13% vốn BSR qua đấu giá công khai, hoàn tất trước 11/3/2027; định giá xong trước 31/12/2026; nhiều nhà đầu tư chiến lược, kể cả nước ngoài, quan tâm.",
+       "source": "Stockbiz/Nhà đầu tư",
+       "url": "https://stockbiz.vn/en/news/bsr-state-divestment-expected-in-early-2027/42313237"
+      },
+      {
+       "date": "16/10/2026",
+       "fact": "Ban lãnh đạo dự báo crack spread bình quân 2026 khoảng 32 USD/thùng, năm 2027 18–27 USD (bình quân 23 USD); đợt bảo dưỡng tổng thể 2027 khoảng 32 ngày, ngắn hơn giả định 40 ngày của Vietcap.",
+       "source": "Stockbiz/Nhà đầu tư",
+       "url": "https://stockbiz.vn/en/news/bsr-state-divestment-expected-in-early-2027/42313237"
+      }
+     ]
+    },
+    {
+     "t": "HPG",
+     "sec": "so với VN30-Index",
+     "dec": "Giữ",
+     "m": {
+      "w": 1.8
+     },
+     "r": {
+      "val": "Mua 183 cổ phiếu giá 20.050 đ; giá 30/11: 20.050 đ.",
+      "growth": "Lợi nhuận 2 tháng 0,0% so với VN30-Index −6,8%; đóng góp 0,00 điểm % vào danh mục."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "10/11/2026",
+       "fact": "ACBS giữ MUA nhưng hạ giá mục tiêu cuối 2027 xuống 30.400 đồng (-11%) do tăng lãi suất chiết khấu; dự báo LNST 2026 28.338 tỷ, 2027 33.847 tỷ (+19,4%); cảnh báo chênh lệch HRC–nguyên liệu giảm 57% còn 42,3 USD/tấn.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/acbs-ha-gia-muc-tieu-hoa-phat-luu-y-kha-nang-bien-lai-gop-bi-thu-hep-327304.html"
+      },
+      {
+       "date": "02/11/2026",
+       "fact": "Dư nợ vay của Hòa Phát đạt kỷ lục khoảng 105.737 tỷ đồng tại 30/9/2026 (+15%), vay ngắn hạn 78.615 tỷ; chi phí lãi vay 9 tháng 4.627 tỷ (+146%); XDCB dở dang 16.113 tỷ, chủ yếu khu liên hợp Dung Quất.",
+       "source": "Việt Báo",
+       "url": "https://vietbao.vn/hoa-phat-tang-vay-ngan-han-du-no-vuot-moc-100000-ty-dong-614246.html"
+      },
+      {
+       "date": "29/10/2026",
+       "fact": "Quý 3 LNST 8.265 tỷ (+106%), 9 tháng 23.746 tỷ, vượt 8% kế hoạch năm; nợ vay 105.737 tỷ tại 30/9; ACBS (10/11) hạ giá mục tiêu còn 30.400 đồng, dự báo LNST 2027 +19,4%.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/hoa-phat-lai-8265-ty-dong-tang-106-trong-quy-32026-188261029100153096.chn"
+      },
+      {
+       "date": "29/10/2026",
+       "fact": "Quý III/2026 doanh thu 62.669 tỷ đồng (+70%), LNST 8.265 tỷ (+106%); 9 tháng LNST 23.746 tỷ (+104%), vượt 8% kế hoạch năm 22.000 tỷ, doanh thu đạt 82% kế hoạch 210.000 tỷ.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/hoa-phat-lai-8265-ty-dong-tang-106-trong-quy-32026-188261029100153096.chn"
+      },
+      {
+       "date": "29/10/2026",
+       "fact": "Sản lượng thép thô quý III đạt 3,7 triệu tấn (+85% so cùng kỳ), 9 tháng 10,7 triệu tấn (+35%); nhà máy ray và thép đặc biệt Dung Quất 700.000 tấn/năm hoàn thành 80%, dự kiến cung cấp ray từ quý II/2027.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/hoa-phat-lai-8265-ty-dong-tang-106-trong-quy-32026-188261029100153096.chn"
+      },
+      {
+       "date": "27/10/2026",
+       "fact": "Hòa Phát bán 10,3 triệu tấn thép 9 tháng 2026 (+39%), trong đó HRC 5,47 triệu tấn (+59%); riêng quý III HRC vượt 2 triệu tấn (+64%).",
+       "source": "24hMoney",
+       "url": "https://24hmoney.vn/news/nganh-thep-buoc-vao-cuoc-canh-tranh-moi-c1a2850273.html"
+      }
+     ]
+    },
+    {
+     "t": "MWG",
+     "sec": "so với VN30-Index",
+     "dec": "Giữ",
+     "m": {
+      "w": 9.5
+     },
+     "r": {
+      "val": "Mua 265 cổ phiếu giá 71.642 đ; giá 30/11: 69.700 đ.",
+      "growth": "Lợi nhuận 2 tháng −2,7% so với VN30-Index −6,8%; đóng góp −0,26 điểm % vào danh mục."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "17/11/2026",
+       "fact": "Quý 3 LNST kỷ lục ~3.521 tỷ, 9 tháng 9.634 tỷ vượt kế hoạch năm (28/10); BHX mở ròng 414 cửa hàng riêng tháng 10, lũy kế 2026 khoảng 1.840, tổng 4.318 cửa hàng.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/bach-hoa-xanh-mo-414-cua-hang-chi-trong-1-thang-328595.html"
+      },
+      {
+       "date": "17/11/2026",
+       "fact": "Bách Hóa Xanh mở mới ròng kỷ lục 414 cửa hàng trong tháng 10, lũy kế 2026 khoảng 1.840 cửa hàng (mục tiêu ban đầu 1.000), tổng 4.318 cửa hàng (+89% YoY).",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/bach-hoa-xanh-mo-414-cua-hang-chi-trong-1-thang-328595.html"
+      },
+      {
+       "date": "17/11/2026",
+       "fact": "Doanh thu thuần 10 tháng/2026 đạt 167.200 tỷ đồng (+30%), hoàn thành 90% kế hoạch năm; tháng 10 BHX đạt khoảng 6.100 tỷ (+48%), ĐMX hơn 12.800 tỷ, cao nhất từ đầu năm.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/bach-hoa-xanh-mo-414-cua-hang-chi-trong-1-thang-328595.html"
+      },
+      {
+       "date": "15/11/2026",
+       "fact": "BVSC duy trì khả quan (OUTPERFORM), giá mục tiêu 120.400 đồng/cp, tiềm năng tăng 64,9% so với giá chốt 13/11/2026; định giá SOTP với P/E mục tiêu 2027 là 13,1 lần.",
+       "source": "24hmoney",
+       "url": "https://24hmoney.vn/news/lo-dien-6-co-phieu-dang-chu-y-ngay-16-11-mot-ma-ban-le-gay-chu-y-voi-muc-sinh-loi-ky-vong-64-9-c1a2858632.html"
+      },
+      {
+       "date": "03/11/2026",
+       "fact": "BSC chọn MWG trong nhóm cổ phiếu bán lẻ ưu tiên cho cuối 2026 và năm 2027 (cùng FRT, MSN).",
+       "source": "24hmoney",
+       "url": "https://24hmoney.vn/news/bsc-da-chon-xong-loat-co-phieu-cho-nam-2027-c1a2853626.html"
+      },
+      {
+       "date": "28/10/2026",
+       "fact": "Quý 3/2026 doanh thu thuần hơn 52.600 tỷ đồng (+32%), LNST hơn 3.500 tỷ, kỷ lục quý; 9 tháng doanh thu 147.827 tỷ (+30%), LNST 9.634 tỷ (+93%), vượt 5% kế hoạch lợi nhuận năm 9.200 tỷ.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/mwg-lai-ky-luc-quy-3-vuot-ke-hoach-ca-nam-sau-9-thang-188261028142151129.chn"
+      },
+      {
+       "date": "28/10/2026",
+       "fact": "9 tháng: chuỗi ĐMX (gồm Erablue) đạt khoảng 99.200 tỷ (+29%), trả góp chiếm 38%; BHX khoảng 45.900 tỷ (+34%); Erablue Indonesia +86%, mở mới 156 cửa hàng; tổng mạng lưới 7.777 cửa hàng.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/mwg-lai-ky-luc-quy-3-vuot-ke-hoach-ca-nam-sau-9-thang-188261028142151129.chn"
+      }
+     ]
+    },
+    {
+     "t": "NT2",
+     "sec": "so với VN-Index",
+     "dec": "Giữ",
+     "m": {
+      "w": 3.3
+     },
+     "r": {
+      "val": "Mua 317 cổ phiếu giá 21.037 đ; giá 30/11: 23.500 đ.",
+      "growth": "Lợi nhuận 2 tháng 11,7% so với VN-Index −5,5%; đóng góp 0,39 điểm % vào danh mục."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "12/11/2026",
+       "fact": "Quý 3 LNST ~419 tỷ (+95%), 9 tháng 906 tỷ, gấp 2,1 lần kế hoạch (21/10); ACBS (12/11) dự báo LNST 2027 giảm ~18% còn 1.306 tỷ do đại tu lớn, giá mục tiêu 28.100 đồng.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
+      },
+      {
+       "date": "12/11/2026",
+       "fact": "ACBS khuyến nghị MUA, giá mục tiêu 28.100 đồng; dự báo LNST 2026 1.591 tỷ (+41%) nhưng 2027 giảm khoảng 18% còn 1.306 tỷ do đại tu lớn; cổ tức dự kiến 1.500 đồng/cp (lợi suất khoảng 6,2%).",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
+      },
+      {
+       "date": "12/11/2026",
+       "fact": "ACBS lưu ý khấu hao giảm 78% giúp biên lợi nhuận cải thiện mạnh và còn khoảng 177 tỷ đồng lãi tỷ giá chưa ghi nhận cần theo dõi.",
+       "source": "Người Quan Sát",
+       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
+      },
+      {
+       "date": "21/10/2026",
+       "fact": "Quý III/2026 doanh thu khoảng 2.807 tỷ (+46%), LNST khoảng 419 tỷ (+95%); 9 tháng doanh thu 7.803 tỷ (95% kế hoạch), LNST trên 906 tỷ, gấp 2,1 lần kế hoạch năm 430 tỷ.",
+       "source": "Báo Pháp Luật",
+       "url": "https://doanhnhan.baophapluat.vn/dien-luc-dau-khi-nhon-trach-2-nt2-bao-lai-9-thang-tang-manh-57-vuot-xa-ke-hoach-nam.html"
+      }
+     ]
+    },
+    {
+     "t": "CTG",
+     "sec": "so với VN30-Index",
+     "dec": "Giữ",
+     "m": {
+      "w": 25.9
+     },
+     "r": {
+      "val": "Mua 1.720 cổ phiếu giá 30.050 đ; giá 30/11: 29.950 đ.",
+      "growth": "Lợi nhuận 2 tháng −0,3% so với VN30-Index −6,8%; đóng góp −0,09 điểm % vào danh mục."
+     },
+     "src": [],
+     "recent": [
+      {
+       "date": "14/11/2026",
+       "fact": "Đến 30/9/2026, tiền gửi khách hàng đạt 1,944 triệu tỷ đồng (+8,4%), CIR giảm còn 24,7%; chi phí lãi tiền gửi 9 tháng tăng 47,8% lên 68.889 tỷ đồng; tỷ lệ bao phủ nợ xấu 160,4%.",
+       "source": "Mekong ASEAN",
+       "url": "https://mekongasean.vn/vietinbank-2026-bai-toan-hieu-suat-cua-co-may-3-trieu-ty-dong-61220.html"
+      },
+      {
+       "date": "11/11/2026",
+       "fact": "Chứng khoán BETA cập nhật KQKD quý 3/2026, đặt giá mục tiêu CTG 48.150 đồng/cp (upside 50,9%), P/E dự phóng 2026 5,96 lần, P/B 1,16 lần.",
+       "source": "24hMoney (BETA)",
+       "url": "https://24hmoney.vn/bao-cao-phan-tich/ctg-bao-cao-cap-nhat-kqkd-q3-2026-rpid6321.html"
+      },
+      {
+       "date": "10/11/2026",
+       "fact": "ACBS dự báo LNTT 2027 đạt 62.638 tỷ đồng (+17,5%), tín dụng 2027 +15%, chi phí tín dụng giảm về 1,1%; nhiều CTCK giữ khuyến nghị mua, giá mục tiêu khoảng 50.200 đồng so với thị giá 30.600–31.600 đồng.",
+       "source": "Việt Báo",
+       "url": "https://vietbao.vn/co-phieu-ctg-duoc-tai-dinh-gia-tren-co-so-nao-615206.html"
+      },
+      {
+       "date": "03/11/2026",
+       "fact": "Quý 3 LNTT 13.689 tỷ (+29%) dù trích lập ~7.800 tỷ; 9 tháng 39.557 tỷ (+33,9%); nợ xấu 25.781 tỷ (+17,6% từ đầu năm), tỷ lệ 1,2%.",
+       "source": "BBW",
+       "url": "https://bbw.vn/vietinbank-trich-lap-gan-7800-ti-dong-du-phong-quy-iii-loi-nhuan-van-tang-29-61285.html"
+      },
+      {
+       "date": "03/11/2026",
+       "fact": "LNTT quý 3/2026 đạt 13.689 tỷ đồng (+29%) dù trích lập dự phòng gần 7.800 tỷ đồng; lũy kế 9 tháng 39.557 tỷ đồng (+33,9%); dư nợ khách hàng 2.141.458 tỷ đồng.",
+       "source": "BBW",
+       "url": "https://bbw.vn/vietinbank-trich-lap-gan-7800-ti-dong-du-phong-quy-iii-loi-nhuan-van-tang-29-61285.html"
+      },
+      {
+       "date": "02/11/2026",
+       "fact": "VietinBank vượt Vietcombank về LNTT quý 3, dẫn đầu toàn ngành; nợ xấu 25.781 tỷ đồng (+17,6% từ đầu năm), tỷ lệ nợ xấu tăng từ 1,1% lên 1,2%; cho vay +7,5%.",
+       "source": "Mekong ASEAN",
+       "url": "https://mekongasean.vn/vietinbank-soan-ngoi-vuong-ve-loi-nhuan-quy-3-cua-vietcombank-61386.html"
+      },
+      {
+       "date": "26/10/2026",
+       "fact": "VietinBank mua lại trước hạn toàn bộ 34,9 triệu trái phiếu CTG121031 (mệnh giá khoảng 3.500 tỷ đồng, tổng chi khoảng 3.690 tỷ đồng); hủy niêm yết 4/11, thanh toán 18/11/2026.",
+       "source": "Việt Báo",
+       "url": "https://vietbao.vn/vietinbank-chi-gan-3700-ty-dong-mua-lai-35-trieu-trai-phieu-truoc-han-613089.html"
+      }
+     ]
+    }
+   ],
+   "newsTitle": "Tin 10–11/2026"
+  }
+ ]
+}

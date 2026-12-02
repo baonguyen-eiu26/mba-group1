@@ -1,0 +1,3 @@
+{"tickers":["BSR","HPG","MWG","NT2","CTG"],"rf":0.0455,"mrp":0.039,"capital":200000000,
+ "est":["2023-10-01","2026-09-30"],"start":"2026-10-01","end":"2026-11-30","n_sim":3500,"seed":520,
+ "vn30":["FPT","HPG","VIC","MWG","MSN","VHM","TCB","LPB","VPB","MCH","VNM","ACB","STB","MBB","HDB","VJC","VCB","SHB","SSI","CTG","VIB","VRE","SSB","VPL","GAS","BSR","BID","TCX","SAB","GVR"]}

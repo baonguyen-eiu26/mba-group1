@@ -1,76 +1,79 @@
 # BUS520 · Group Project · Nhóm 01
 
-Kho này chứa thông tin, dữ liệu và kết quả phân tích cho bài tập nhóm BUS520: đóng vai nhà quản lý danh mục, tư vấn đầu tư 200 triệu VND cho một khách hàng (cặp vợ chồng 32 tuổi, thời hạn 2 năm, khoản tiền dành cho chi phí sinh con).
+Kho này chứa thông tin, dữ liệu và phân tích cho bài tập nhóm BUS520: đóng vai nhà quản lý danh mục, tư vấn đầu tư 200 triệu VND cho một khách hàng.
 
-> **Trạng thái (02/12/2026): đang thu thập thông tin, nhóm CHƯA chốt ngành và mã.** Các danh mục dưới đây là đề xuất để nhóm thảo luận. Báo cáo Word, dashboard và slide sẽ làm sau khi nhóm chốt.
+> **Trạng thái (02/12/2026):** đã chuyển sang **cách làm mới theo hướng dẫn của thầy** (đầu tư 01/10/2026, đánh giá 30/11/2026). Cách làm cũ (lập danh mục 12/2025) vẫn giữ lại để nhóm so sánh. Phỏng vấn khách hàng do nhóm tự làm; báo cáo Word, dashboard và slide sẽ làm sau khi nhóm chốt.
 
 ## Đọc gì trước
 
 | Mục đích | File |
 |---|---|
-| Xem toàn bộ lý do chọn ngành, chọn mã, kèm nguồn và tin mới | [intake/group_intake_offline.html](intake/group_intake_offline.html): tải về rồi mở bằng trình duyệt, vào tab **4 · Chọn ngành & mã**. Bản offline chỉ để xem; góp ý thì ghi trên trang chung của nhóm. |
-| Ghi chú tin tức theo ngành, từng mã, ở 3 mốc thời gian | [research/](research/) |
-| Kết quả lọc mã, đường biên hiệu quả, hiệu quả danh mục | [analysis/](analysis/) |
+| Flow làm bài theo hướng dẫn của thầy, so sánh với cách cũ | [docs/Flow_lam_bai_theo_huong_dan.md](docs/Flow_lam_bai_theo_huong_dan.md) |
+| **Cách làm mới**: chọn ngành, chọn mã, danh mục, đánh giá | [intake/cach_lam_moi_offline.html](intake/cach_lam_moi_offline.html): tải về rồi mở bằng trình duyệt |
+| Cách làm cũ (mốc 12/2025) để so sánh | [intake/group_intake_offline.html](intake/group_intake_offline.html), tab **4 · Chọn ngành & mã** |
+| File Excel kiểu Week 5 để thầy kiểm tra cách tính | [excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx](excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx) |
 
-## Khung thời gian đang dùng
+Bản offline chỉ để xem; góp ý thì ghi trên trang chung của nhóm (link gửi trong nhóm).
 
-| Mốc | Ngày | Dữ liệu được dùng |
-|---|---|---|
-| Lập danh mục | 01/12/2025 | Giá 12/2022–11/2025, BCTC quý 3/2025, **chỉ tin có trước 28/11/2025**, σ mục tiêu 15% |
-| Rà soát IPS 6 tháng | 01/06/2026 | BCTC quý 1/2026, tin đến 29/5/2026 |
-| Đánh giá | đến 27/11/2026 | Sharpe, Treynor, Jensen, Information Ratio, phân tích Brinson so với VN-Index |
-| Tái cân bằng (hiện tại) | 30/11/2026 | Giá 12/2023–11/2026, BCTC quý 3/2026, tin đến 28/11/2026, σ mục tiêu 10% (khách còn 12 tháng) |
+## Cách làm mới (theo hướng dẫn của thầy)
 
-Rf = lợi suất TPCP 15 năm 4,5219% (như Week 5). Benchmark: VN-Index. Ràng buộc IPS: mỗi mã 5–25%, mỗi ngành ≤ 40%, không bán khống, không vay. ESG: loại rượu bia, thuốc lá, cờ bạc, than, BĐS dân cư.
+| Mục | Nội dung |
+|---|---|
+| Thời gian | Đầu tư 01/10/2026 (giá đóng cửa), đánh giá 30/11/2026; mục tiêu của khách là 2 tháng |
+| Dữ liệu ra quyết định | Giá 3 năm 10/2023–9/2026; BCTC quý 2/2026; tin tức năm 2026 đến 30/9/2026 (ưu tiên tháng 6–9; tin 2025 chỉ dùng khi thiếu) |
+| Bước 2 · Ngành | Chỉ thị trường Việt Nam; quét top 200 mã HOSE theo vốn hóa ngày 30/9/2026, 22 ngành ICB; mỗi yếu tố vĩ mô dẫn tới một ngành hưởng lợi |
+| Bước 3a · Mã | Chỉ số kế toán + P/E theo công thức P/E = chi trả × (1+g)/(k − g); mã bị định giá thấp khi mức tăng trưởng thị trường đang định giá thấp hơn mức công ty làm được (g = tỷ lệ giữ lại × ROE) và có dự án thật; loại mã có cờ đỏ; tối đa 5 mã |
+| Bước 3b · Danh mục | 3.500 danh mục tỷ trọng ngẫu nhiên (như hàm RAND trong Excel), chọn danh mục có Sharpe cao nhất; không giới hạn tỷ trọng |
+| Thông số | Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất tháng 8/2026); Rm − Rf = 3,9% (Damodaran, Country Risk Premium Việt Nam, 01/2026) |
+| Bước 4 · Đánh giá | HPR, EAR = (1 + HPR)^(365/số ngày) − 1, Sharpe, Treynor, Jensen's alpha = EAR − [Rf + β_danh mục × 3,9%] (β tính trước 01/10), Information ratio; danh mục so với VN-Index; mỗi mã so với chỉ số nhóm của nó (VN30-Index cho mã VN30, VN-Index cho mã khác) |
 
-## Quy trình chọn mã
+**Kết quả hiện tại (chưa chốt):**
 
-1. **Đọc tin tức và vĩ mô** tại đúng ngày ra quyết định.
-2. **Chọn ngành:** quét top 200 mã HOSE theo 22 ngành ICB (đà tăng giá, tăng trưởng EPS, P/E so với lịch sử, ROE), rồi đối chiếu với tin tức.
-3. **Lọc mã bằng chỉ số (Week 6):** EPS > 0, ROE ≥ 10%, giá trị giao dịch ≥ 10 tỷ/phiên, nợ xấu ≤ 3% (ngân hàng), D/E ≤ 1,5. Điểm định giá tương đối là trung bình P/E, P/B, P/S, P/CF so với trung vị ngành và với trung bình 5 năm của chính mã đó; dưới 1,15 mới đạt.
-4. **Đối chiếu tin tức từng mã:** có **cờ đỏ** (pháp lý, lãi bất thường một lần, làm đẹp lợi nhuận) thì loại; mã ở mức **thận trọng** chỉ chọn khi trong ngành không đủ mã ở mức **ổn**.
-5. **Đường biên Markowitz như Week 5**, rồi chọn điểm trên CML theo σ mục tiêu của khách.
+| Mã | Ngành | Yếu tố vĩ mô | Tỷ trọng |
+|---|---|---|---|
+| BSR | Dầu khí | Giá dầu tăng do xung đột Iran | 59,5% |
+| CTG | Ngân hàng | Tín dụng tăng, BĐS bị giới hạn | 25,9% |
+| MWG | Bán lẻ | Tiêu dùng tăng | 9,5% |
+| NT2 | Điện | Nhu cầu điện tăng | 3,3% |
+| HPG | Thép | Đầu tư công, thuế chống bán phá giá | 1,8% |
 
-## Đề xuất hiện tại (chưa chốt)
+Từ 01/10 đến 30/11/2026: 200 triệu còn 171,5 triệu (−14,3%); VN-Index −5,5%, VN30-Index −6,8%. Sharpe −2,91; Treynor −94%; Jensen's alpha −69%; IR −1,59. Nguyên nhân chính là BSR giảm 24% khi giá dầu hạ. Phương án tham khảo giới hạn 35% mỗi mã nằm ở các file `*_cap35`.
 
-| Mốc | Danh mục | Ghi chú |
-|---|---|---|
-| 01/12/2025 | CTG, ACB, CTS, HPG, MWG, DGW, DCM, NT2 + 41% tài sản phi rủi ro | Loại PNJ, STB, SSB, VIX, VCG vì cờ đỏ |
-| 01/06/2026 | Giữ nguyên | Không mã nào trượt vòng lọc hay có cờ đỏ mới |
-| 30/11/2026 | HPG, MWG, DGW, BSR, PVT, CTG, VCB, NT2 + 57% tài sản phi rủi ro | Bán ACB, CTS, DCM. Dầu khí (BSR, PVT) có ý kiến trái chiều, cần nhóm quyết định |
+## Cách làm cũ (giữ để so sánh)
 
-Kết quả từ 01/12/2025 đến 27/11/2026: 200 triệu còn 189,4 triệu (−5,3%); VN-Index −2,2%; ETF E1VFVN30 −6,6%. Nửa đầu năm thua thị trường do giữ nhiều tiền mặt; nửa sau thắng (−4,0% so với −11,2%).
+Lập danh mục 01/12/2025, rà soát 01/06/2026, tái cân bằng 30/11/2026; chọn danh mục tiếp tuyến cộng tài sản phi rủi ro theo σ mục tiêu. File: `analysis/v2_*`, `analysis/news_*`, `research/config_final.json`, `scripts/pipeline2.py`, `scripts/make_pick_data.py`, và các ghi chú `research/*.md`.
 
 ## Cấu trúc thư mục
 
 ```
-research/   ghi chú tin tức (.md) và tin mới 06–11/2026 (recent_*.json, mỗi tin có ngày và link)
-            pick_data.json: nội dung tab 4; config_final.json: danh sách mã đang dùng để chạy mô hình
-analysis/   news_screen_*      lọc mã trong ngành ở 3 mốc (f2025 = 11/2025, v2026 = 5/2026, r2026 = 11/2026)
-            news_sector_*      số liệu ngành; top200_*  quét top 200 mã HOSE theo ngành ICB
-            v2_*               đường biên, Monte Carlo, tỷ trọng, hiệu quả, Brinson (khung thời gian hiện tại)
-            step2_country_*    bảng chấm điểm quốc gia (Week 2, Class 4)
-data/       giá (VNDirect dchart), chỉ số tài chính theo thời điểm (VNDirect finfo),
-            vĩ mô (World Bank), ETF quốc gia (Yahoo Finance)
-scripts/    mã Python để tải dữ liệu và chạy lại toàn bộ phân tích
-intake/     bản offline của trang nhập liệu của nhóm
+docs/       flow làm bài theo hướng dẫn của thầy
+excel/      file Excel kiểu Week 5 (Hướng dẫn, Thống kê, Mô phỏng RAND, 3.500 danh mục cố định, Biểu đồ,
+            Danh mục 01/10, Theo dõi 01/10–30/11); build_excel.py dựng lại, verify_excel.py đối chiếu với Python
+research/   tin tức theo ngành (.md); tin 2026 có ngày và link (recent_*.json, macro_jun_sep2026.json);
+            dự án và cờ đỏ từng mã đến 30/9/2026 (projects_oct2026.json); thông số Rf, Damodaran, VN30 (inputs_oct2026.json)
+analysis/   cách mới: top200_*_o2026, pe_kg_o2026 (phân tích P/E), oct_* (mô phỏng, danh mục, đánh giá)
+            cách cũ: v2_*, news_*, top200_*_f2025/v2026/r2026; bảng chấm điểm quốc gia step2_country_*
+data/       giá (VNDirect), chỉ số tài chính theo thời điểm (VNDirect finfo), vĩ mô (World Bank), ETF quốc gia (Yahoo)
+scripts/    mã Python tải dữ liệu và chạy lại phân tích
+intake/     bản offline của hai trang (cách mới và cách cũ)
 ```
 
-## Chạy lại phân tích
+## Chạy lại cách làm mới
 
 Cần [uv](https://docs.astral.sh/uv/). Chạy từ thư mục gốc của repo:
 
 ```
-uv run --no-project --with pandas --with scipy python scripts/pipeline2.py research/config_final.json
-uv run --no-project --with pandas python scripts/scan_top200.py 2026-11-27 2026-09-30 r2026
-uv run --no-project --with pandas --with scipy python scripts/step3_news_screen.py 2026-11-27 2026-09-30 r2026 "Steel & materials:2;Retail:2;Oil & gas:2;Banks:2" PNJ,FPT
+uv run --no-project --with requests --with pandas python scripts/fetch_oct2026.py .
+uv run --no-project --with pandas python scripts/scan_top200.py 2026-09-30 2026-06-30 o2026
+uv run --no-project --with pandas python scripts/pe_kg.py 2026-09-30 2026-06-30 o2026 0.0455 0.039
+uv run --no-project --with pandas --with scipy python scripts/oct2026_portfolio.py research/config_oct2026.json
+cd excel && uv run --no-project --with openpyxl --with pandas python build_excel.py
 ```
 
-Đổi danh sách mã trong `research/config_final.json` rồi chạy lại `pipeline2.py` để xem đường biên và hiệu quả của danh mục khác.
+Đổi danh sách mã trong `research/config_oct2026.json` rồi chạy lại để xem đường biên và kết quả của danh mục khác.
 
 ## Lưu ý về dữ liệu
 
-- Tin tức lấy từ báo chí tiếng Việt và báo cáo công ty chứng khoán, **chưa đối chiếu với BCTC gốc**. Khi nguồn lệch nhau, ghi chú có nêu cả hai.
-- Giá VNDirect đã điều chỉnh cổ tức, còn VN-Index là chỉ số giá, nên lợi nhuận danh mục được lợi một chút khi so sánh.
-- Bỏ qua thuế cổ tức 5%; chi phí giao dịch tính 0,15% mỗi chiều, cộng 0,1% thuế khi bán.
-- Lợi nhuận kỳ vọng từ dữ liệu lịch sử 3 năm thường quá lạc quan; chỉ dùng để dựng đường biên.
+- Tin tức lấy từ báo chí tiếng Việt và báo cáo công ty chứng khoán, **chưa đối chiếu với BCTC gốc**; khi nguồn lệch nhau, ghi chú có nêu cả hai.
+- Giá VNDirect đã điều chỉnh cổ tức. Lô lẻ được phép trên HOSE nên số cổ phiếu làm tròn theo từng cổ phiếu.
+- Lợi nhuận kỳ vọng từ dữ liệu lịch sử 3 năm phản ánh đợt tăng giá dầu 2026 (BSR 47,8%/năm), nên danh mục Sharpe cao nhất dồn nhiều vào BSR.

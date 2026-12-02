@@ -483,7 +483,7 @@ function buildPick(){
         const m=S.m||{};
         const c=el("article",{class:"pk-card pk-stock",id:`pk-${D.id}-${S.t}`});
         c.append(el("header",{},el("h4",{},el("b",{text:S.t}),el("span",{class:"pk-sec",text:" · "+S.sec})),el("span",{class:"pk-dec "+(DEC_CLS[S.dec]||"d-n"),text:S.dec})));
-        c.append(el("div",{class:"pk-chips"},...[chip("P/E",m.pe),chip("TB 5 năm",m.pe5),chip("P/B",m.pb),chip("ROE",m.roe,"%"),chip("EPS YoY",m.eps,"%"),chip("Nợ xấu",m.npl,"%"),chip("D/E",m.de),chip("GTGD",m.liq," tỷ/phiên"),chip("Điểm định giá",m.vs)].filter(Boolean)));
+        c.append(el("div",{class:"pk-chips"},...[chip("P/E",m.pe),chip("TB 5 năm",m.pe5),chip("P/B",m.pb),chip("ROE",m.roe,"%"),chip("EPS YoY",m.eps,"%"),chip("Nợ xấu",m.npl,"%"),chip("D/E",m.de),chip("GTGD",m.liq," tỷ/phiên"),chip("Điểm định giá",m.vs),chip("β",m.beta),chip("k",m.k,"%"),chip("g thị trường định giá",m.gp,"%"),chip("g bền vững",m.gs,"%"),chip("Tỷ trọng",m.w,"%")].filter(Boolean)));
         c.append(factorList(STKF.map(([k,l])=>[l,S.r[k]])));
         const s=srcLinks(S.src);if(s)c.append(s);
         const nl=newsList(S.recent,D.newsTitle||"Tin mới 06–11/2026",D.newsNote);if(nl)c.append(nl);
