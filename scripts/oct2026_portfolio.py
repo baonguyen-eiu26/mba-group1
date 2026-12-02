@@ -30,7 +30,7 @@ best = sim.loc[sim[ok].Sharpe.idxmax()]
 w = pd.Series({t: best[f"w_{t}"] for t in TK})
 # exact optimum for comparison (long-only)
 res = minimize(lambda x: -((x @ mu.values - RF) / np.sqrt(x @ cov.values @ x)), np.repeat(1 / len(TK), len(TK)),
-               bounds=[(0, 1)] * len(TK), constraints=[{"type": "eq", "fun": lambda x: x.sum() - 1}], method="SLSQP")
+               bounds=[(0, CAPW or 1)] * len(TK), constraints=[{"type": "eq", "fun": lambda x: x.sum() - 1}], method="SLSQP")
 w_opt = pd.Series(res.x, index=TK)
 beta_p = float((w * pd.Series(beta_vni)).sum())
 exp_capm = RF + beta_p * MRP

@@ -1,5 +1,5 @@
 {
- "intro": "Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.",
+ "intro": "Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên, mỗi mã tối đa 40%. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.",
  "steps": [
   [
    "Bước 1 · Khách hàng",
@@ -968,7 +968,7 @@
    "t": "Bước 3 · Chọn cổ phiếu và danh mục ngày 01/10/2026",
    "info": "Giá 3 năm 10/2023–9/2026 · BCTC quý 2/2026 · tin đến 30/9/2026",
    "stockTitle": "5 mã được chọn (mỗi ngành 1 mã có chênh lệch tăng trưởng lớn nhất)",
-   "stockNote": "3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng 3011): lợi nhuận kỳ vọng 19,3%, σ 23,9%, Sharpe 0,62. <b>Tỷ trọng:</b> VNM 5,4%, HPG 8,0%, MWG 0,9%, NT2 6,2%, CTG 79,5%. β danh mục (trước 01/10) = 1,00; lợi nhuận kỳ vọng theo CAPM = 4,55% + 1,00 × 3,9% = 8,43%. CTG chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao (22,9%/năm); nhóm không đặt giới hạn tỷ trọng, theo đúng file Excel.",
+   "stockNote": "3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng 2281): lợi nhuận kỳ vọng 17,1%, σ 23,3%, Sharpe 0,54. <b>Tỷ trọng:</b> VNM 6,7%, HPG 17,6%, MWG 33,6%, NT2 3,3%, CTG 38,7%. β danh mục (trước 01/10) = 1,04; lợi nhuận kỳ vọng theo CAPM = 4,55% + 1,04 × 3,9% = 8,62%. Nhóm chốt <b>mỗi mã tối đa 40%</b>: danh mục được chọn là danh mục Sharpe cao nhất trong số các danh mục ngẫu nhiên thỏa giới hạn này (nếu không giới hạn, mô hình dồn gần 80% vào CTG). CTG chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao (22,9%/năm).",
    "stocks": [
     {
      "t": "VNM",
@@ -987,7 +987,7 @@
       "k": 6.9,
       "gp": 2.0,
       "gs": 13.8,
-      "w": 5.4
+      "w": 6.7
      },
      "r": {
       "val": "P/E 11,3 so với trung bình 5 năm 15,6; tính trên lợi nhuận bình quân 3 năm vẫn chỉ 12,8. k = 4,55% + β 0,61 × 3,9% = 6,9%. Với P/E 11,3 và tỷ lệ chi trả 54%, thị trường đang định giá mức tăng trưởng g ≈ 2,0%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 13,8%). P/E chỉ bằng 0,73 lần trung bình 5 năm.",
@@ -1015,7 +1015,7 @@
       "k": 8.3,
       "gp": 5.9,
       "gs": 14.4,
-      "w": 8.0
+      "w": 17.6
      },
      "r": {
       "val": "P/E 7,3 so với trung bình 5 năm 26,3. k = 4,55% + β 0,97 × 3,9% = 8,3%. Với P/E 7,3 và tỷ lệ chi trả 16%, thị trường đang định giá mức tăng trưởng g ≈ 5,9%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 14,4%). P/E chỉ bằng 0,28 lần trung bình 5 năm.",
@@ -1098,7 +1098,7 @@
       "k": 9.2,
       "gp": 7.7,
       "gs": 24.4,
-      "w": 0.9
+      "w": 33.6
      },
      "r": {
       "val": "P/E 10,8 so với trung bình 5 năm 46,2. k = 4,55% + β 1,20 × 3,9% = 9,2%. Với P/E 10,8 và tỷ lệ chi trả 15%, thị trường đang định giá mức tăng trưởng g ≈ 7,7%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 24,4%). P/E chỉ bằng 0,23 lần trung bình 5 năm.",
@@ -1169,7 +1169,7 @@
       "k": 7.5,
       "gp": 4.2,
       "gs": 21.7,
-      "w": 6.2
+      "w": 3.3
      },
      "r": {
       "val": "P/E 5,1 so với trung bình 5 năm 19,7; cổ tức đều. k = 4,55% + β 0,76 × 3,9% = 7,5%. Với P/E 5,1 và tỷ lệ chi trả 16%, thị trường đang định giá mức tăng trưởng g ≈ 4,2%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 21,7%). P/E chỉ bằng 0,26 lần trung bình 5 năm.",
@@ -1240,7 +1240,7 @@
       "k": 8.6,
       "gp": 7.5,
       "gs": 20.5,
-      "w": 79.5
+      "w": 38.7
      },
      "r": {
       "val": "P/E 5,8 so với trung bình 5 năm 8,7. k = 4,55% + β 1,04 × 3,9% = 8,6%. Với P/E 5,8 và tỷ lệ chi trả 6%, thị trường đang định giá mức tăng trưởng g ≈ 7,5%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 20,5%). P/E chỉ bằng 0,67 lần trung bình 5 năm.",
@@ -1337,10 +1337,10 @@
    "macroTitle": "Kết quả và rà soát",
    "macro": [
     {
-     "x": "<b>Kết quả:</b> 200 triệu ngày 01/10 còn 200,5 triệu ngày 30/11 (HPR 0,2%; quy năm EAR 1,5%). VN-Index −5,5%, VN30-Index −6,8%."
+     "x": "<b>Kết quả:</b> 200 triệu ngày 01/10 còn 198,2 triệu ngày 30/11 (HPR −0,9%; quy năm EAR −5,4%). VN-Index −5,5%, VN30-Index −6,8%."
     },
     {
-     "x": "<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe −0,18 (VN-Index −2,01); Treynor −4,8%; Jensen's alpha = EAR − [4,55% + 1,00 × 3,9%] = −7,0%; Information ratio 2,09."
+     "x": "<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe −0,57 (VN-Index −2,01); Treynor −13,0%; Jensen's alpha = EAR − [4,55% + 1,04 × 3,9%] = −14,0%; Information ratio 1,93."
     },
     {
      "x": "<b>Từng mã:</b> VNM −3,7% (chỉ số nhóm −6,8%); HPG 0,0% (chỉ số nhóm −6,8%); MWG −2,7% (chỉ số nhóm −6,8%); NT2 11,7% (chỉ số nhóm −5,5%); CTG −0,3% (chỉ số nhóm −6,8%). Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."
@@ -1349,7 +1349,7 @@
      "x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."
     },
     {
-     "x": "<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục vượt VN-Index 5,8 điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. Vì thời hạn còn dài, nhóm cần cân nhắc rủi ro tập trung: CTG chiếm 79,5% danh mục. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."
+     "x": "<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục vượt VN-Index 4,6 điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. Giới hạn 40% mỗi mã giúp giảm rủi ro tập trung, nhưng 2 mã lớn nhất vẫn chiếm 72,3% danh mục, nên cần theo dõi sát. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."
     }
    ],
    "macroRecent": [
@@ -1519,11 +1519,11 @@
      "sec": "so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 5.4
+      "w": 6.7
      },
      "r": {
-      "val": "Mua 192 cổ phiếu giá 56.068 đ; giá 30/11: 54.000 đ.",
-      "growth": "Lợi nhuận 2 tháng −3,7% so với VN30-Index −6,8%; đóng góp −0,20 điểm % vào danh mục."
+      "val": "Mua 240 cổ phiếu giá 56.068 đ; giá 30/11: 54.000 đ.",
+      "growth": "Lợi nhuận 2 tháng −3,7% so với VN30-Index −6,8%; đóng góp −0,25 điểm % vào danh mục."
      },
      "src": [],
      "recent": [
@@ -1558,10 +1558,10 @@
      "sec": "so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 8.0
+      "w": 17.6
      },
      "r": {
-      "val": "Mua 801 cổ phiếu giá 20.050 đ; giá 30/11: 20.050 đ.",
+      "val": "Mua 1.758 cổ phiếu giá 20.050 đ; giá 30/11: 20.050 đ.",
       "growth": "Lợi nhuận 2 tháng 0,0% so với VN30-Index −6,8%; đóng góp 0,00 điểm % vào danh mục."
      },
      "src": [],
@@ -1609,11 +1609,11 @@
      "sec": "so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 0.9
+      "w": 33.6
      },
      "r": {
-      "val": "Mua 24 cổ phiếu giá 71.642 đ; giá 30/11: 69.700 đ.",
-      "growth": "Lợi nhuận 2 tháng −2,7% so với VN30-Index −6,8%; đóng góp −0,02 điểm % vào danh mục."
+      "val": "Mua 938 cổ phiếu giá 71.642 đ; giá 30/11: 69.700 đ.",
+      "growth": "Lợi nhuận 2 tháng −2,7% so với VN30-Index −6,8%; đóng góp −0,91 điểm % vào danh mục."
      },
      "src": [],
      "recent": [
@@ -1666,11 +1666,11 @@
      "sec": "so với VN-Index",
      "dec": "Giữ",
      "m": {
-      "w": 6.2
+      "w": 3.3
      },
      "r": {
-      "val": "Mua 589 cổ phiếu giá 21.037 đ; giá 30/11: 23.500 đ.",
-      "growth": "Lợi nhuận 2 tháng 11,7% so với VN-Index −5,5%; đóng góp 0,73 điểm % vào danh mục."
+      "val": "Mua 314 cổ phiếu giá 21.037 đ; giá 30/11: 23.500 đ.",
+      "growth": "Lợi nhuận 2 tháng 11,7% so với VN-Index −5,5%; đóng góp 0,39 điểm % vào danh mục."
      },
      "src": [],
      "recent": [
@@ -1705,11 +1705,11 @@
      "sec": "so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 79.5
+      "w": 38.7
      },
      "r": {
-      "val": "Mua 5.291 cổ phiếu giá 30.050 đ; giá 30/11: 29.950 đ.",
-      "growth": "Lợi nhuận 2 tháng −0,3% so với VN30-Index −6,8%; đóng góp −0,26 điểm % vào danh mục."
+      "val": "Mua 2.575 cổ phiếu giá 30.050 đ; giá 30/11: 29.950 đ.",
+      "growth": "Lợi nhuận 2 tháng −0,3% so với VN30-Index −6,8%; đóng góp −0,13 điểm % vào danh mục."
      },
      "src": [],
      "recent": [
@@ -1768,7 +1768,7 @@
    "macroTitle": "So sánh các phiên bản và bài học",
    "macro": [
     {
-     "x": "<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → 171,5 triệu (−14,3%), Sharpe −2,91, IR −1,59. <b>Phiên bản 2 (thay BSR bằng VNM):</b> → 200,5 triệu (0,2%), Sharpe −0,18, IR 2,09. VN-Index −5,5%. Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."
+     "x": "<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → 171,5 triệu (−14,3%), Sharpe −2,91, IR −1,59. <b>Phiên bản 2 (thay BSR bằng VNM, mỗi mã tối đa 40%):</b> → 198,2 triệu (−0,9%), Sharpe −0,57, IR 1,93. VN-Index −5,5%. Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."
     },
     {
      "x": "<b>Vì sao BSR giảm 24%:</b> ngày 15/10 BSR công bố lợi nhuận quý 3 sơ bộ giảm 9% so với quý 2 và định hướng biên lọc dầu 2027 thấp hơn khoảng 30%; từ 02/11 kỳ vọng đàm phán Mỹ–Iran kéo Brent giảm mạnh; cổ phiếu dầu khí đã tăng khoảng 40% từ cuối tháng 7 nên bị chốt lời; PVN phải thoái tối thiểu 2,13% BSR trước 11/3/2027 (nguồn cung cổ phiếu)."
@@ -1898,7 +1898,7 @@
      "sec": "Phiên bản 2 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 5.4,
+      "w": 6.8,
       "beta": 0.62
      },
      "r": {
@@ -1915,7 +1915,7 @@
      "sec": "Phiên bản 2 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 8.0,
+      "w": 17.6,
       "beta": 0.99
      },
      "r": {
@@ -1969,7 +1969,7 @@
      "sec": "Phiên bản 2 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 0.9,
+      "w": 33.6,
       "beta": 1.21
      },
      "r": {
@@ -2023,7 +2023,7 @@
      "sec": "Phiên bản 2 · so với VN-Index",
      "dec": "Giữ",
      "m": {
-      "w": 6.2,
+      "w": 3.3,
       "beta": 0.76
      },
      "r": {
@@ -2077,7 +2077,7 @@
      "sec": "Phiên bản 2 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
-      "w": 79.5,
+      "w": 38.7,
       "beta": 1.01
      },
      "r": {

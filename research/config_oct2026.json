@@ -50,5 +50,6 @@
   "GVR"
  ],
  "tag": "",
- "note": "v2: oil & fertilizer excluded by the commodity-peak rule; VNM added"
+ "note": "v2: oil & fertilizer excluded (commodity-peak rule), VNM added; max 40% per stock (group decision 02/12/2026)",
+ "max_weight": 0.4
 }

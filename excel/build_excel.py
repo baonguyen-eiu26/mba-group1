@@ -132,7 +132,7 @@ lines = [
     ("Tỷ trọng ngẫu nhiên", "w_i = RAND_i / SUM(RAND của cả dòng)  → tổng tỷ trọng = 100%, không bán khống"),
     ("Lợi nhuận danh mục", "R_p = SUMPRODUCT(w, μ)"),
     ("Rủi ro danh mục", "σ_p = SQRT(wᵀ Σ w) = SQRT(Σ_i w_i² σ_i² + 2 Σ_{i<j} w_i w_j Cov_ij)"),
-    ("Hệ số Sharpe", "Sharpe = (R_p − Rf) / σ_p;  chọn danh mục có Sharpe lớn nhất (MAX + MATCH + INDEX)"),
+    ("Hệ số Sharpe", "Sharpe = (R_p − Rf) / σ_p;  chọn danh mục có Sharpe lớn nhất trong các danh mục có mỗi tỷ trọng ≤ MaxW = 40% (cột P: IF(MAX(w) <= MaxW; Sharpe; −99), rồi MAX + MATCH + INDEX)"),
     ("Beta danh mục", "β_p = Σ w_i β_i  (β ước lượng trước 01/10/2026)"),
     ("Lợi nhuận kỳ vọng CAPM", "E(R_p) = Rf + β_p × (Rm − Rf)"),
     ("Số cổ phiếu", "Số CP = ROUNDDOWN(Capital × w / giá, 0)  (HOSE cho phép lô lẻ); tiền mặt = Capital − Σ thành tiền"),
@@ -165,11 +165,12 @@ params = [
     ("Phần bù rủi ro thị trường Rm − Rf", 0.039, "MRP", PCT, "Damodaran – Country Risk Premium Việt Nam (01/2026)"),
     ("Vốn đầu tư (VND)", 200000000, "Capital", VND, "Vốn của khách hàng"),
     ("Số ngày giao dịch/năm", 252, "Days252", "0", "Quy ước Week 5"),
+    ("Tỷ trọng tối đa mỗi mã", _CFG.get("max_weight") or 1, "MaxW", PCT, "Nhóm chốt 02/12/2026: mỗi mã không quá 40%; danh mục chọn = Sharpe lớn nhất trong các danh mục thỏa giới hạn"),
 ]
 for i, (lab, val, name, fmt, note) in enumerate(params, start=5):
     put(ws, f"A{i}", lab); put(ws, f"B{i}", val, fmt, fill=INPUT_FILL); put(ws, f"C{i}", name); put(ws, f"D{i}", note)
     wb.defined_names[name] = DefinedName(name, attr_text=f"Inputs!$B${i}")
-put(ws, "A9", "Lợi nhuận thị trường kỳ vọng Rm"); put(ws, "B9", "=Rf+MRP", PCT); put(ws, "C9", "(công thức)"); put(ws, "D9", "Rm = Rf + (Rm − Rf)")
+put(ws, "A10", "Lợi nhuận thị trường kỳ vọng Rm"); put(ws, "B10", "=Rf+MRP", PCT); put(ws, "C10", "(công thức)"); put(ws, "D10", "Rm = Rf + (Rm − Rf)")
 put(ws, "A11", "Ngày mua"); put(ws, "B11", datetime(2026, 10, 1), DATE); put(ws, "D11", "Mua tại giá đóng cửa")
 put(ws, "A12", "Ngày đánh giá"); put(ws, "B12", datetime(2026, 11, 30), DATE); put(ws, "D12", "Đánh giá tại giá đóng cửa")
 put(ws, "A14", "Mã"); put(ws, "B14", "Nhóm"); put(ws, "C14", "Chỉ số tham chiếu")
@@ -262,15 +263,15 @@ D0, D1 = 12, 11 + NSIM               # simulation data rows
 ws = wb.create_sheet("MoPhong_RAND")
 title(ws, "Mô phỏng sống 3.500 danh mục bằng RAND()",
       "Lưu ý: giá trị thay đổi mỗi lần Excel tính lại (F9). Kết quả chính thức dùng trang MoPhong_CoDinh (cố định, seed 520).")
-hdr(ws, 4, 1, ["Sharpe lớn nhất", "Vị trí (dòng)", "Danh mục #"]); hdr(ws, 4, 5, [f"w {t}" for t in TK] + ["Lợi nhuận", "σ", "Sharpe"])
-put(ws, "A5", f"=MAX(N{D0}:N{D1})", NUM4, fill=KEY_FILL)
-put(ws, "B5", f"=MATCH(A5,N{D0}:N{D1},0)", "0")
+hdr(ws, 4, 1, ["Sharpe lớn nhất (w ≤ MaxW)", "Vị trí (dòng)", "Danh mục #"]); hdr(ws, 4, 5, [f"w {t}" for t in TK] + ["Lợi nhuận", "σ", "Sharpe"])
+put(ws, "A5", f"=MAX(P{D0}:P{D1})", NUM4, fill=KEY_FILL)
+put(ws, "B5", f"=MATCH(A5,P{D0}:P{D1},0)", "0")
 put(ws, "C5", f"=INDEX(A{D0}:A{D1},B5)", "0")
 for k in range(5):
     put(ws, f"{CL(5+k)}5", f"=INDEX({CL(7+k)}${D0}:{CL(7+k)}${D1},$B$5)", PCT, fill=KEY_FILL)
 for k, col in enumerate("LMN"):
     put(ws, f"{CL(10+k)}5", f"=INDEX({col}${D0}:{col}${D1},$B$5)", PCT if col != "N" else NUM4)
-hdr(ws, 11, 1, ["#"] + [f"RAND {t}" for t in TK] + [f"w {t}" for t in TK] + ["Lợi nhuận năm", "σ năm", "Sharpe", "Tổng w"])
+hdr(ws, 11, 1, ["#"] + [f"RAND {t}" for t in TK] + [f"w {t}" for t in TK] + ["Lợi nhuận năm", "σ năm", "Sharpe", "Tổng w", "Sharpe nếu mỗi w ≤ MaxW"])
 for r in range(D0, D1 + 1):
     ws.cell(r, 1, r - D0)
     for k in range(5):
@@ -281,6 +282,7 @@ for r in range(D0, D1 + 1):
     ws.cell(r, 13, sigma_formula(w)).number_format = PCT
     ws.cell(r, 14, f"=(L{r}-Rf)/M{r}").number_format = NUM4
     ws.cell(r, 15, f"=SUM(G{r}:K{r})").number_format = "0.00%"
+    ws.cell(r, 16, f"=IF(MAX(G{r}:K{r})<=MaxW,N{r},-99)").number_format = NUM4
 widths(ws, {"A": 16, "B": 13, "C": 13, **{CL(k): 11 for k in range(4, 12)}, "L": 14, "M": 12, "N": 10, "O": 9})
 ws.freeze_panes = f"B{D0}"
 
@@ -288,9 +290,9 @@ ws.freeze_panes = f"B{D0}"
 ws = wb.create_sheet("MoPhong_CoDinh")
 title(ws, "3.500 danh mục cố định (Python, seed 520, w = RAND/SUM RAND) – Excel tính lại để đối chiếu",
       f"Cột B–K: giá trị từ oct_simulation.csv (làm tròn 6 chữ số). Cột L–O: công thức Excel dùng μ và Σ trang ThongKe. Dòng tô vàng = danh mục Sharpe lớn nhất (Portfolio # {BEST}).")
-hdr(ws, 4, 1, ["Sharpe lớn nhất (Excel)", "Vị trí (dòng)", "Danh mục #"]); hdr(ws, 4, 5, [f"w {t}" for t in TK] + ["Lợi nhuận", "σ", "Sharpe"])
-put(ws, "A5", f"=MAX(N{D0}:N{D1})", NUM4, fill=KEY_FILL)
-put(ws, "B5", f"=MATCH(A5,N{D0}:N{D1},0)", "0")
+hdr(ws, 4, 1, ["Sharpe lớn nhất, w ≤ MaxW (Excel)", "Vị trí (dòng)", "Danh mục #"]); hdr(ws, 4, 5, [f"w {t}" for t in TK] + ["Lợi nhuận", "σ", "Sharpe"])
+put(ws, "A5", f"=MAX(P{D0}:P{D1})", NUM4, fill=KEY_FILL)
+put(ws, "B5", f"=MATCH(A5,P{D0}:P{D1},0)", "0")
 put(ws, "C5", f"=INDEX(A{D0}:A{D1},B5)", "0")
 for k in range(5):
     put(ws, f"{CL(5+k)}5", f"=INDEX({CL(2+k)}${D0}:{CL(2+k)}${D1},$B$5)", PCT4, fill=KEY_FILL)
@@ -306,7 +308,7 @@ for k in range(5):
 put(ws, "J7", "=J5-J6", "0.000000"); put(ws, "K7", "=K5-K6", "0.000000"); put(ws, "L7", "=L5-L6", "0.000000")
 put(ws, "A8", "Tổng tỷ trọng"); put(ws, "B8", "=SUM(E5:I5)", PCT4)
 hdr(ws, 11, 1, ["Portfolio #"] + [f"w {t}" for t in TK] + ["Return (Python)", "Sigma (Python)", "Sharpe (Python)", "On frontier", "Within cap",
-                                                          "Lợi nhuận (Excel)", "σ (Excel)", "Sharpe (Excel)", "Chênh Sharpe"])
+                                                          "Lợi nhuận (Excel)", "σ (Excel)", "Sharpe (Excel)", "Chênh Sharpe", "Sharpe nếu mỗi w ≤ MaxW"])
 for r, row in enumerate(sim.itertuples(index=False), start=D0):
     vals = list(row)
     ws.cell(r, 1, int(vals[0]))
@@ -321,7 +323,8 @@ for r, row in enumerate(sim.itertuples(index=False), start=D0):
     ws.cell(r, 13, sigma_formula(w)).number_format = PCT
     ws.cell(r, 14, f"=(L{r}-Rf)/M{r}").number_format = NUM4
     ws.cell(r, 15, f"=N{r}-I{r}").number_format = "0.000000"
-for c in range(1, 16):
+    ws.cell(r, 16, f"=IF(MAX(B{r}:F{r})<=MaxW,N{r},-99)").number_format = NUM4
+for c in range(1, 17):
     ws.cell(D0 + BEST, c).fill = HILITE
     ws.cell(D0 + BEST, c).font = BOLD
 widths(ws, {"A": 22, "B": 12, "C": 12, **{CL(k): 11 for k in range(4, 12)}, "J": 11, "K": 11, "L": 14, "M": 11, "N": 11, "O": 12})

@@ -50,7 +50,7 @@ def kg_text(t):
 
 INTRO = ("Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. "
          "chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, "
-         "tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; "
+         "tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên, mỗi mã tối đa 40%. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; "
          "tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.")
 STEPS = [["Bước 1 · Khách hàng", "nhóm tự phỏng vấn, tóm tắt 1–2 đoạn: mục tiêu lợi nhuận, rủi ro, ràng buộc"],
          ["Bước 2 · Ngành", "3–5 yếu tố vĩ mô và thị trường tài chính đến 30/9/2026 → ngành hưởng lợi trực tiếp; quét top 200 mã HOSE theo ngành ICB"],
@@ -145,7 +145,7 @@ D2 = {"id": "o2", "short": "Bước 3 · 01/10/2026", "t": "Bước 3 · Chọn 
       "stockNote": (f"3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng {S['best_sim']['row']}): lợi nhuận kỳ vọng {vn(S['best_sim']['Return']*100)}%, "
                     f"σ {vn(S['best_sim']['Sigma']*100)}%, Sharpe {vn(S['best_sim']['Sharpe'], '.2f')}. <b>Tỷ trọng:</b> " + ", ".join(f"{t} {vn(W[t]*100)}%" for t in W) +
                     f". β danh mục (trước 01/10) = {vn(S['beta_p'], '.2f')}; lợi nhuận kỳ vọng theo CAPM = 4,55% + {vn(S['beta_p'], '.2f')} × 3,9% = {vn(S['exp_capm']*100, '.2f')}%. "
-                    f"{TOPW} chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao ({vn(S['mu'][TOPW]*100)}%/năm); nhóm không đặt giới hạn tỷ trọng, theo đúng file Excel."),
+                    f"Nhóm chốt <b>mỗi mã tối đa 40%</b>: danh mục được chọn là danh mục Sharpe cao nhất trong số các danh mục ngẫu nhiên thỏa giới hạn này (nếu không giới hạn, mô hình dồn gần 80% vào CTG). {TOPW} chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao ({vn(S['mu'][TOPW]*100)}%/năm)."),
       "stocks": stocks2, "out": OUT2, "newsTitle": "Tin 2026 trước ngày đầu tư (dự án, kết quả, cờ đỏ)"}
 D1 = {"id": "o1", "short": "Bước 2 · 30/09/2026", "t": "Bước 2 · Yếu tố vĩ mô → ngành (thông tin đến 30/9/2026)",
       "info": "Top 200 mã HOSE theo vốn hóa ngày 30/9/2026 · 22 ngành ICB", "macro": MAC1, "sectors": SECS,
@@ -169,7 +169,7 @@ D3 = {"id": "o3", "short": "Bước 4 · 30/11/2026", "t": "Bước 4 · Rà so�
        {"x": "<b>Từng mã:</b> " + "; ".join(f"{t} {vn(ST[t]['HPR (%)'])}% (chỉ số nhóm {vn(ST[t]['Benchmark HPR (%)'])}%)" for t in W) + ". Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."},
        {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."},
        {"x": f"<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục {('vượt' if P['HPR (%)'] > BM['VN-Index']['HPR (%)'] else 'thua')} VN-Index {vn(abs(P['HPR (%)'] - BM['VN-Index']['HPR (%)']))} điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. "
-             f"Vì thời hạn còn dài, nhóm cần cân nhắc rủi ro tập trung: {TOPW} chiếm {vn(W[TOPW]*100)}% danh mục. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."}],
+             f"Giới hạn 40% mỗi mã giúp giảm rủi ro tập trung, nhưng 2 mã lớn nhất vẫn chiếm {vn(sum(sorted(W.values())[-2:])*100)}% danh mục, nên cần theo dõi sát. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."}],
       "macroRecent": [{"t": "Tin 10–11/2026 · " + v, "items": post(REC.get(k, []))} for k, v in {"_oil_geopolitics": "Giá dầu", "_trade_us": "Thuế Mỹ", "_market": "Thị trường", "_inflation_rates": "Lãi suất"}.items() if post(REC.get(k, []))],
       "stockTitle": "Kết quả từng mã (so với chỉ số của nhóm mã)", "stocks": st3, "newsTitle": "Tin 10–11/2026"}
 
@@ -194,7 +194,7 @@ D4 = {"id": "o4", "short": "Hậu kiểm · bài học", "t": "Bước 4b · H�
       "macroTitle": "So sánh các phiên bản và bài học",
       "macro": [
        {"x": f"<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → {vn(V1['end_value']/1e6)} triệu ({vn(v1p['HPR (%)'])}%), Sharpe {vn(v1p['Sharpe'], '.2f')}, IR {vn(v1p['Information ratio'], '.2f')}. "
-             f"<b>Phiên bản 2 (thay BSR bằng VNM):</b> → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%), Sharpe {vn(P['Sharpe'], '.2f')}, IR {vn(P['Information ratio'], '.2f')}. VN-Index {vn(BM['VN-Index']['HPR (%)'])}%. "
+             f"<b>Phiên bản 2 (thay BSR bằng VNM, mỗi mã tối đa 40%):</b> → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%), Sharpe {vn(P['Sharpe'], '.2f')}, IR {vn(P['Information ratio'], '.2f')}. VN-Index {vn(BM['VN-Index']['HPR (%)'])}%. "
              "Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."},
        {"x": "<b>Vì sao BSR giảm 24%:</b> ngày 15/10 BSR công bố lợi nhuận quý 3 sơ bộ giảm 9% so với quý 2 và định hướng biên lọc dầu 2027 thấp hơn khoảng 30%; từ 02/11 kỳ vọng đàm phán Mỹ–Iran kéo Brent giảm mạnh; cổ phiếu dầu khí đã tăng khoảng 40% từ cuối tháng 7 nên bị chốt lời; PVN phải thoái tối thiểu 2,13% BSR trước 11/3/2027 (nguồn cung cổ phiếu)."},
        {"x": "<b>Các loại thông tin đã bỏ sót và sẽ kiểm tra thêm từ nay:</b> (1) lợi nhuận có đang ở đỉnh chu kỳ không: so lợi nhuận hiện tại với bình quân 3 năm, tính P/E trên lợi nhuận bình quân; (2) giá mục tiêu và dự báo lợi nhuận năm sau của các CTCK so với giá mua; "
