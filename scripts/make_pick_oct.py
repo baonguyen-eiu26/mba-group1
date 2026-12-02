@@ -19,7 +19,7 @@ def dkey(d):
 pre = lambda items: sorted([x for x in (items if isinstance(items, list) else []) if isinstance(x, dict) and x.get("fact") and dkey(x.get("date", "")) <= (2026, 9, 30)], key=lambda x: dkey(x["date"]), reverse=True)
 post = lambda items: sorted([x for x in (items if isinstance(items, list) else []) if isinstance(x, dict) and x.get("fact") and dkey(x.get("date", "")) > (2026, 9, 30)], key=lambda x: dkey(x["date"]), reverse=True)
 vn = lambda v, f=".1f": format(v, f).replace(".", ",").replace("-", "−")
-W = S["best_sim"]["weights"]; P = S["perf"]["Portfolio"]; BM = S["benchmarks"]; ST = S["stocks"]
+W = S["best_sim"]["weights"]; TOPW = max(W, key=W.get); P = S["perf"]["Portfolio"]; BM = S["benchmarks"]; ST = S["stocks"]
 
 
 def T2(name):
@@ -50,7 +50,7 @@ def kg_text(t):
 
 INTRO = ("Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>đầu tư từ 01/10/2026 đến 30/11/2026</b> (mục tiêu của khách là 2 tháng), "
          "chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, "
-         "tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; "
+         "tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; "
          "tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.")
 STEPS = [["Bước 1 · Khách hàng", "nhóm tự phỏng vấn, tóm tắt 1–2 đoạn: mục tiêu lợi nhuận, rủi ro, ràng buộc"],
          ["Bước 2 · Ngành", "3–5 yếu tố vĩ mô và thị trường tài chính đến 30/9/2026 → ngành hưởng lợi trực tiếp; quét top 200 mã HOSE theo ngành ICB"],
@@ -63,10 +63,16 @@ MAC1 = [{"x": "<b>Thông số đầu vào:</b> Rf = 4,55% (TPCP 15 năm, phiên 
 MR = {"_growth": "Tăng trưởng", "_inflation_rates": "Lạm phát & lãi suất", "_fx": "Tỷ giá", "_credit_re": "Tín dụng & BĐS", "_public_investment": "Đầu tư công",
       "_trade_us": "Xuất khẩu & thuế Mỹ", "_oil": "Giá dầu", "_consumption": "Tiêu dùng", "_power": "Điện", "_steel": "Thép", "_market": "Thị trường chứng khoán", "_strategy": "Khuyến nghị ngành của CTCK"}
 SECS = [
- {"id": "oil", "n": "Dầu khí (lọc dầu)", "dec": "Tăng tỷ trọng", "ev": T2("Oil & Gas"), "mk": "_oil",
-  "f": {"pol": "<b>Yếu tố: giá dầu tăng mạnh</b> do xung đột Iran từ cuối tháng 2/2026 và rủi ro eo Hormuz.", "news": "Biên lọc dầu (crack spread) cao kỷ lục; BSR lãi 6 tháng đầu năm gấp 12,6 lần.",
-        "trend": "Ngành tăng 73% trong 12 tháng.", "earn": "EPS trung vị +46%.", "val": "P/E 14,1 nhưng chỉ bằng 0,5 lần trung bình 5 năm.",
-        "risk": "Lợi nhuận ở đỉnh chu kỳ; nếu căng thẳng hạ nhiệt, giá dầu và biên lọc dầu giảm nhanh. <b>Ý kiến trái chiều (tháng 9/2026):</b> nhiều công ty chứng khoán khuyên thận trọng với các mã lọc dầu như BSR vì giá dầu biến động mạnh. Nhóm vẫn chọn vì BSR qua được kiểm tra định giá (P/E chỉ bằng 0,5 lần lịch sử), nhưng cần nêu rủi ro này khi thuyết trình."}},
+ {"id": "oil", "n": "Dầu khí (lọc dầu, vận tải dầu)", "dec": "Tránh", "ev": T2("Oil & Gas"), "mk": "_oil",
+  "f": {"pol": "<b>Yếu tố: giá dầu tăng mạnh</b> do xung đột Iran từ cuối tháng 2/2026 và rủi ro eo Hormuz. Đây là cú sốc giá hàng hóa, không phải tăng trưởng bền vững.",
+        "news": "BSR lãi 6 tháng đầu năm gấp 12,6 lần nhờ biên lọc dầu kỷ lục; nhưng Vietcap (07/8) đặt giá mục tiêu BSR 29.250 và dự báo lợi nhuận 2027 giảm 40%, VNDirect (18/8) khuyến nghị Trung lập, BSC (07/9) cảnh báo biên dầu diesel giảm.",
+        "trend": "Ngành tăng 73% trong 12 tháng (BSR +96%): đã tăng nóng.", "earn": "EPS trung vị +46%, nhưng lợi nhuận BSR gấp 2,4 lần bình quân 3 năm.",
+        "val": "P/E trông rẻ (0,5 lần lịch sử) chỉ vì lợi nhuận đang ở đỉnh; tính trên lợi nhuận bình quân 3 năm, P/E của BSR là 19,1, đắt hơn trung bình 5 năm (15,8).",
+        "risk": "<b>Tiêu chí đỉnh chu kỳ hàng hóa</b> (bổ sung sau hậu kiểm, chỉ dùng thông tin có trước 01/10): lợi nhuận phụ thuộc giá hàng hóa đang ở đỉnh nhiều năm + dự báo của CTCK cho thấy lợi nhuận năm sau giảm + cổ phiếu đã tăng nóng → tránh cả ngành. Giá dầu cũng từng giảm mạnh ở các đợt ngừng bắn tháng 4, 6, 7/2026."}},
+ {"id": "food", "n": "Thực phẩm, tiêu dùng thiết yếu", "dec": "Tăng tỷ trọng", "ev": T2("Food Producers"), "mk": "_inflation_rates",
+  "f": {"pol": "<b>Yếu tố: lạm phát chạm trần, lãi suất và tỷ giá tăng, thị trường biến động</b> (khối ngoại bán ròng, dư nợ ký quỹ kỷ lục) → ưu tiên nhóm phòng thủ có dòng tiền và cổ tức ổn định.",
+        "news": "Tiêu dùng tăng (bán lẻ 8 tháng +13,3%).", "earn": "EPS trung vị ngành +28%.", "val": "P/E trung vị 9,1, bằng 0,5 lần trung bình 5 năm.",
+        "risk": "Ngành thay thế dầu khí, được chọn theo quy tắc: ngành có điểm cao nhất còn lại có mã đạt cả kiểm tra P/E trên lợi nhuận bình quân 3 năm → VNM. HAG có cờ đỏ (kiểm toán nghi ngờ khả năng hoạt động liên tục); DBC lãi theo chu kỳ giá heo."}},
  {"id": "steel", "n": "Thép", "dec": "Tăng tỷ trọng", "ev": T2("Industrial Metals"), "mk": "_steel",
   "f": {"pol": "<b>Yếu tố: đầu tư công</b>: kế hoạch trung hạn 2026–2030 là 8,22 triệu tỷ (Quốc hội thông qua 24/4/2026); thuế chống bán phá giá 27,83% với thép cán nóng Trung Quốc từ 17/4/2026.",
         "news": "Hòa Phát Dung Quất 2 nâng sản lượng thép thô 6 tháng đầu năm lên khoảng 7 triệu tấn (+36%).", "trend": "Giá cổ phiếu ngành giảm 21% trong 12 tháng, chưa phản ánh lợi nhuận.",
@@ -103,9 +109,9 @@ for s in SECS:
     s["src"] = []; s["recent"] = pre(MJS.get(s.pop("mk"), []) + TRIG.get(s["id"], []))
 
 PICKS = [
- ("BSR", "Dầu khí", "val", "BSR có biên lọc dầu ở đỉnh, nhưng P/E 7,9 chỉ bằng nửa trung bình 5 năm (15,8).",
-  "qual", "ROE 30%, gần như không vay (D/E 0,17).", "growth", "Dự án nâng cấp, mở rộng nhà máy Dung Quất (EPC ký 09/7/2026, khoảng 36.400 tỷ, nâng công suất từ 148.000 lên 171.000 thùng/ngày) chạy từ 2028.",
-  "risk", "<b>Thận trọng:</b> lợi nhuận 2026 là đỉnh chu kỳ nên g bền vững thực tế thấp hơn mức tính từ ROE 30%."),
+ ("VNM", "Thực phẩm", "val", "P/E 11,3 so với trung bình 5 năm 15,6; tính trên lợi nhuận bình quân 3 năm vẫn chỉ 12,8.",
+  "qual", "ROE 30%, gần như không vay (D/E 0,24); tỷ lệ chi trả cổ tức khoảng 54%.", "growth", "Kế hoạch 2026: lợi nhuận hơn 9.800 tỷ, cổ tức tiền mặt tối thiểu 50% lợi nhuận; EPS 12 tháng đến quý 2/2026 tăng 28% (VNDirect).",
+  "risk", "Giá sữa bột nguyên liệu; cạnh tranh. Vai trò: phòng thủ (β 0,61, thấp nhất trong 5 mã)."),
  ("HPG", "Thép", "val", "P/E 7,3 so với trung bình 5 năm 26,3.", "qual", "ROE 17%; dẫn đầu thị phần thép.",
   "growth", "Dung Quất 2 đã chạy; nhà máy thép ray 700.000 tấn/năm xây hơn 50%, cấp hàng từ quý 2/2027. VDSC dự báo lợi nhuận 2026 +68%.",
   "risk", "Nợ vay kỷ lục khoảng 98.500 tỷ (73% ngắn hạn); thuế chống bán phá giá của Mexico."),
@@ -124,7 +130,9 @@ for t, sct, *kv in PICKS:
     r = dict(zip(kv[0::2], kv[1::2])); r["val"] = r["val"] + " " + kg_text(t)
     stocks2.append({"t": t, "sec": sct + (" · VN30" if t in S["config"]["vn30"] else " · không thuộc VN30"), "dec": "Chọn", "m": M(t), "r": r, "src": [], "recent": pj(t)})
 OUT2 = [
- {"t": "PVP, PVT, PLX (dầu khí)", "why": "Đạt chỉ số nhưng chênh lệch tăng trưởng thấp hơn BSR (PVP 8,9; PVT 4,0; PLX 3,0 điểm %); PVP, PVT phụ thuộc cước tàu quanh Hormuz."},
+ {"t": "BSR (phiên bản 1 có chọn)", "why": "Phiên bản 1 chọn BSR với 59,5% danh mục. Sau khi bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), BSR bị loại: lợi nhuận gấp 2,4 lần bình quân 3 năm, P/E trên lợi nhuận bình quân 19,1 cao hơn trung bình 5 năm, giá mục tiêu Vietcap 29.250 thấp hơn giá mua 31.350."},
+ {"t": "PVP, PVT, PLX (dầu khí)", "why": "Cả ngành bị loại theo tiêu chí đỉnh chu kỳ hàng hóa; PVP còn trượt kiểm tra P/E trên lợi nhuận bình quân 3 năm."},
+ {"t": "DHC, BVH", "why": "Trượt kiểm tra P/E trên lợi nhuận bình quân 3 năm (P/E chuẩn hóa cao hơn trung bình 5 năm)."},
  {"t": "DGW (bán lẻ)", "why": "Đạt chỉ số nhưng tăng trưởng đến từ chu kỳ giá linh kiện, không có năng lực mới; mới đầu tư 200 tỷ vào cổ phiếu KBC."},
  {"t": "MBB, VCB (ngân hàng)", "why": "MBB: nợ nhóm 5 tăng khoảng 60%. VCB: P/E 11,6, đắt nhất ngành (điểm định giá 1,15)."},
  {"t": "PNJ", "why": "Cờ đỏ: vụ buôn lậu kim cương tại P-Lab (02/7/2026)."},
@@ -137,7 +145,7 @@ D2 = {"id": "o2", "short": "Bước 3 · 01/10/2026", "t": "Bước 3 · Chọn 
       "stockNote": (f"3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng {S['best_sim']['row']}): lợi nhuận kỳ vọng {vn(S['best_sim']['Return']*100)}%, "
                     f"σ {vn(S['best_sim']['Sigma']*100)}%, Sharpe {vn(S['best_sim']['Sharpe'], '.2f')}. <b>Tỷ trọng:</b> " + ", ".join(f"{t} {vn(W[t]*100)}%" for t in W) +
                     f". β danh mục (trước 01/10) = {vn(S['beta_p'], '.2f')}; lợi nhuận kỳ vọng theo CAPM = 4,55% + {vn(S['beta_p'], '.2f')} × 3,9% = {vn(S['exp_capm']*100, '.2f')}%. "
-                    "BSR chiếm tỷ trọng lớn vì lợi nhuận lịch sử 3 năm cao nhất (47,8%/năm); nhóm không đặt giới hạn tỷ trọng, theo đúng file Excel."),
+                    f"{TOPW} chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao ({vn(S['mu'][TOPW]*100)}%/năm); nhóm không đặt giới hạn tỷ trọng, theo đúng file Excel."),
       "stocks": stocks2, "out": OUT2, "newsTitle": "Tin 2026 trước ngày đầu tư (dự án, kết quả, cờ đỏ)"}
 D1 = {"id": "o1", "short": "Bước 2 · 30/09/2026", "t": "Bước 2 · Yếu tố vĩ mô → ngành (thông tin đến 30/9/2026)",
       "info": "Top 200 mã HOSE theo vốn hóa ngày 30/9/2026 · 22 ngành ICB", "macro": MAC1, "sectors": SECS,
@@ -158,10 +166,42 @@ D3 = {"id": "o3", "short": "Bước 4 · 30/11/2026", "t": "Bước 4 · Rà so�
       "macro": [
        {"x": f"<b>Kết quả:</b> 200 triệu ngày 01/10 còn {vn(S['end_value']/1e6)} triệu ngày 30/11 (HPR {vn(P['HPR (%)'])}%; quy năm EAR {vn(P['EAR (%)'])}%). VN-Index {vn(BM['VN-Index']['HPR (%)'])}%, VN30-Index {vn(BM['VN30-Index']['HPR (%)'])}%."},
        {"x": f"<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe {vn(P['Sharpe'], '.2f')} (VN-Index {vn(BM['VN-Index']['Sharpe'], '.2f')}); Treynor {vn(P['Treynor (%)'])}%; Jensen's alpha = EAR − [4,55% + {vn(S['beta_p'], '.2f')} × 3,9%] = {vn(P['Jensen alpha, lecturer (%)'])}%; Information ratio {vn(P['Information ratio'], '.2f')}."},
-       {"x": "<b>Nguyên nhân chính:</b> BSR (59% danh mục) giảm 24% khi giá dầu hạ từ mức bình quân 124 USD tháng 10 về khoảng 95 USD cuối tháng 11; NT2 tăng 11,7% (mã phòng thủ) nhưng tỷ trọng chỉ 3%. Thầy nhấn mạnh lỗ trong 2 tháng là bình thường; điểm chấm là lập luận."},
-       {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của HPG, MWG, BSR, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b>, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ. Nhóm có thể góp ý nếu muốn điều chỉnh, ví dụ giảm BSR khi giá dầu bắt đầu hạ."}],
+       {"x": "<b>Từng mã:</b> " + "; ".join(f"{t} {vn(ST[t]['HPR (%)'])}% (chỉ số nhóm {vn(ST[t]['Benchmark HPR (%)'])}%)" for t in W) + ". Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."},
+       {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b>, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."}],
       "macroRecent": [{"t": "Tin 10–11/2026 · " + v, "items": post(REC.get(k, []))} for k, v in {"_oil_geopolitics": "Giá dầu", "_trade_us": "Thuế Mỹ", "_market": "Thị trường", "_inflation_rates": "Lãi suất"}.items() if post(REC.get(k, []))],
       "stockTitle": "Kết quả từng mã (so với chỉ số của nhóm mã)", "stocks": st3, "newsTitle": "Tin 10–11/2026"}
-PICK = {"intro": INTRO, "steps": STEPS, "dates": [D1, D2, D3]}
+
+# ---- Step 4b: post-mortem and lessons
+PMN = load("postmortem_news.json")
+V1 = json.load(open(os.path.join(A, "oct_summary_v1_BSR.json")))
+pm2 = pd.read_csv(os.path.join(A, "postmortem_stocks.csv"), index_col=0); pm1 = pd.read_csv(os.path.join(A, "postmortem_stocks_v1_BSR.csv"), index_col=0)
+PMS = json.load(open(os.path.join(A, "postmortem_summary.json")))
+def pmcard(t, pm, ver):
+    r = pm.loc[t]; lc = [c for c in pm.columns if c.startswith("Latest")][0]
+    nw = PMN.get(t, {})
+    return {"t": t, "sec": ver + " · so với " + r["Index"], "dec": "Bán" if r["Stock-specific part (%)"] < 0 else "Giữ",
+            "m": {"w": round(r["Weight (%)"], 1), "beta": round(r["Beta (pre-01/10)"], 2)},
+            "r": {"val": f"Giá mua 01/10: {r['Buy 01/10 (VND)']:,.0f} đ; giá {lc[7:12]}: {r[lc]:,.0f} đ ({vn(r['Return to latest (%)'])}%).".replace(",", "."),
+                  "growth": f"Phần do thị trường (β × chỉ số nhóm {vn(r['Index return (%)'])}%): {vn(r['Market part (%)'])}%; <b>phần riêng của mã: {vn(r['Stock-specific part (%)'])}%</b> (dương = đúng như phân tích, âm = có thông tin đã bỏ sót).",
+                  "news": nw.get("why_down", ""), "risk": ("<b>Có thể thấy trước 01/10:</b> " + nw["foreseeable_before_0110"]) if nw.get("foreseeable_before_0110") else ""},
+            "src": [], "recent": sorted(nw.get("timeline", []), key=lambda x: dkey(x.get("date", "")), reverse=True)}
+st4 = [pmcard("BSR", pm1, "Phiên bản 1")] + [pmcard(t, pm2, "Phiên bản 2") for t in pm2.index]
+v1p = V1["perf"]["Portfolio"]; sc = PMS["screen_check"]
+D4 = {"id": "o4", "short": "Hậu kiểm · bài học", "t": "Bước 4b · Hậu kiểm: giá thực tế so với phân tích, và thông tin đã bỏ sót",
+      "info": f"Giá mới nhất {PMS['latest_date']} · tách lãi/lỗ theo mô hình chỉ số đơn (β × chỉ số nhóm)",
+      "macroTitle": "So sánh các phiên bản và bài học",
+      "macro": [
+       {"x": f"<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → {vn(V1['end_value']/1e6)} triệu ({vn(v1p['HPR (%)'])}%), Sharpe {vn(v1p['Sharpe'], '.2f')}, IR {vn(v1p['Information ratio'], '.2f')}. "
+             f"<b>Phiên bản 2 (thay BSR bằng VNM):</b> → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%), Sharpe {vn(P['Sharpe'], '.2f')}, IR {vn(P['Information ratio'], '.2f')}. VN-Index {vn(BM['VN-Index']['HPR (%)'])}%. "
+             "Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."},
+       {"x": "<b>Vì sao BSR giảm 24%:</b> ngày 15/10 BSR công bố lợi nhuận quý 3 sơ bộ giảm 9% so với quý 2 và định hướng biên lọc dầu 2027 thấp hơn khoảng 30%; từ 02/11 kỳ vọng đàm phán Mỹ–Iran kéo Brent giảm mạnh; cổ phiếu dầu khí đã tăng khoảng 40% từ cuối tháng 7 nên bị chốt lời; PVN phải thoái tối thiểu 2,13% BSR trước 11/3/2027 (nguồn cung cổ phiếu)."},
+       {"x": "<b>Các loại thông tin đã bỏ sót và sẽ kiểm tra thêm từ nay:</b> (1) lợi nhuận có đang ở đỉnh chu kỳ không: so lợi nhuận hiện tại với bình quân 3 năm, tính P/E trên lợi nhuận bình quân; (2) giá mục tiêu và dự báo lợi nhuận năm sau của các CTCK so với giá mua; "
+             "(3) giá hàng hóa đang ở đỉnh và dự báo (EIA, CTCK), lịch sử giá khi có tin ngừng bắn; (4) cổ phiếu đã tăng nóng (tăng hơn 40–80% trong vài tháng); (5) nguồn cung cổ phiếu sắp ra (thoái vốn Nhà nước, phát hành); "
+             "(6) chất lượng lợi nhuận: dòng tiền kinh doanh, tồn kho (MWG dòng tiền quý 3 âm 531 tỷ); (7) rủi ro chung của thị trường: khối ngoại bán ròng, dư nợ ký quỹ kỷ lục, lịch các cuộc điều tra thuế của Mỹ; "
+             "(8) kiểm tra độ nhạy của tỷ trọng: so danh mục Sharpe cao nhất với danh mục chia đều trước khi chốt."},
+       {"x": f"<b>Bộ lọc có hiệu quả không (toàn bộ top 200 mã, 01/10–30/11):</b> nhóm bị định giá thấp theo cách cũ có trung vị −6,3%, theo cách mới (thêm P/E trên lợi nhuận bình quân 3 năm, bỏ ngành ở đỉnh chu kỳ hàng hóa) −3,5%, các mã còn lại −3,9%. Cách mới tốt hơn rõ, nhưng 2 tháng là quá ngắn để kết luận."},
+       {"x": "<b>Mã bị loại vì cờ đỏ có đúng không:</b> PNJ −50,1%, DGC −13,7%, PC1 −6,1% (loại đúng); VCG +0,7%, POW +3,1%, CTS +7,7% (loại không làm mất nhiều)."}],
+      "stockTitle": "Từng mã: lãi/lỗ do thị trường và phần riêng của mã", "stocks": st4, "newsTitle": "Diễn biến 10–11/2026 (ngày, sự kiện)"}
+PICK = {"intro": INTRO, "steps": STEPS, "dates": [D1, D2, D3, D4]}
 json.dump(PICK, open(os.path.join(R, "pick_data_oct.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("ok", len(SECS), "sectors", len(stocks2), "picks; macro items Jun-Sep:", sum(len(pre(v)) for v in MJS.values()))

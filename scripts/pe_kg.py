@@ -29,7 +29,16 @@ t["Growth gap (pp)"] = t["g sustainable (%)"] - t["g priced in (%)"]
 gf = (t["g sustainable (%)"] / 100).clip(upper=k - 0.005)          # justified P/E needs g < k
 t["Justified P/E (g capped < k)"] = (d.clip(lower=0.05) * (1 + gf) / (k - gf)).where(t["P/E"] > 0)
 t["P/E vs own 5Y"] = t["P/E"] / t["P/E 5Y avg"]
+# cyclical-peak check: P/E on ~3-year average EPS (latest trailing EPS one, two and three years back, all published before the decision)
+yrs = [str(int(FD[:4]) - i) + FD[4:] for i in (0, 1)] + ["2024-09-30"]
+eps = x[x.code == "EPS_TR"].pivot_table(index="ticker", columns="date", values="value", aggfunc="first").reindex(t.index)
+eps_now = eps.get(FD); eps_avg = eps[[c for c in yrs if c in eps]].mean(axis=1)
+t["EPS now / 3y avg"] = (eps_now / eps_avg).where(eps_avg > 0)
+t["P/E on 3y avg EPS"] = t["P/E"] * t["EPS now / 3y avg"]
+t["Normalised P/E vs own 5Y"] = t["P/E on 3y avg EPS"] / t["P/E 5Y avg"]
+t["12m price (%)"] = s["12m (%)"]
 t["Undervalued"] = (t["Growth gap (pp)"] > 0) & (t["P/E vs own 5Y"] < 1)
+t["Undervalued (normalised)"] = t["Undervalued"] & (t["Normalised P/E vs own 5Y"] < 1)
 t.round(3).to_csv(os.path.join(O, f"pe_kg_{TAG}.csv"))
 pd.set_option("display.width", 250)
 show = t[t["Pass quality"]].sort_values(["Sector", "Growth gap (pp)"], ascending=[True, False])

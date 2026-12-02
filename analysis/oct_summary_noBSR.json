@@ -1,0 +1,276 @@
+{
+ "config": {
+  "tickers": [
+   "HPG",
+   "MWG",
+   "NT2",
+   "CTG"
+  ],
+  "rf": 0.0455,
+  "mrp": 0.039,
+  "capital": 200000000,
+  "est": [
+   "2023-10-01",
+   "2026-09-30"
+  ],
+  "start": "2026-10-01",
+  "end": "2026-11-30",
+  "n_sim": 3500,
+  "seed": 520,
+  "vn30": [
+   "FPT",
+   "HPG",
+   "VIC",
+   "MWG",
+   "MSN",
+   "VHM",
+   "TCB",
+   "LPB",
+   "VPB",
+   "MCH",
+   "VNM",
+   "ACB",
+   "STB",
+   "MBB",
+   "HDB",
+   "VJC",
+   "VCB",
+   "SHB",
+   "SSI",
+   "CTG",
+   "VIB",
+   "VRE",
+   "SSB",
+   "VPL",
+   "GAS",
+   "BSR",
+   "BID",
+   "TCX",
+   "SAB",
+   "GVR"
+  ],
+  "tag": "_noBSR"
+ },
+ "days": 60,
+ "trading_days": 41,
+ "est_days": 745,
+ "mu": {
+  "HPG": 0.0824580520614242,
+  "MWG": 0.19719126994057112,
+  "NT2": 0.030304040009136113,
+  "CTG": 0.2294754616985626
+ },
+ "vol": {
+  "HPG": 0.26769030556992657,
+  "MWG": 0.33092927757217533,
+  "NT2": 0.2710506602459005,
+  "CTG": 0.26770552681170773
+ },
+ "beta_vni": {
+  "HPG": 0.9705877711052956,
+  "MWG": 1.1994512737063467,
+  "NT2": 0.7559115494556284,
+  "CTG": 1.0410898134962978
+ },
+ "beta_group": {
+  "HPG": 0.9892700673613654,
+  "MWG": 1.2102273668504429,
+  "NT2": 0.7559115494556284,
+  "CTG": 1.0097937061277824
+ },
+ "corr": {
+  "HPG": {
+   "HPG": 1.0,
+   "MWG": 0.55,
+   "NT2": 0.423,
+   "CTG": 0.531
+  },
+  "MWG": {
+   "HPG": 0.55,
+   "MWG": 1.0,
+   "NT2": 0.368,
+   "CTG": 0.544
+  },
+  "NT2": {
+   "HPG": 0.423,
+   "MWG": 0.368,
+   "NT2": 1.0,
+   "CTG": 0.374
+  },
+  "CTG": {
+   "HPG": 0.531,
+   "MWG": 0.544,
+   "NT2": 0.374,
+   "CTG": 1.0
+  }
+ },
+ "best_sim": {
+  "weights": {
+   "HPG": 0.0004972717500765283,
+   "MWG": 0.07509754551468516,
+   "NT2": 0.051263797251939996,
+   "CTG": 0.8731413854832983
+  },
+  "Return": 0.21676760715416266,
+  "Sigma": 0.2539524316384612,
+  "Sharpe": 0.6744082190872163,
+  "row": 3283
+ },
+ "optimum": {
+  "weights": {
+   "HPG": 0.0,
+   "MWG": 0.1347,
+   "NT2": 0.0,
+   "CTG": 0.8653
+  },
+  "Return": 0.22512725057988925,
+  "Sigma": 0.2586259649157813
+ },
+ "min_var_sim": {
+  "Return": 0.11342387095782952,
+  "Sigma": 0.21263200346599143,
+  "Sharpe": 0.31944330980587
+ },
+ "beta_p": 1.0383279910797492,
+ "exp_capm": 0.08599479165211021,
+ "shares": {
+  "HPG": 4,
+  "MWG": 209,
+  "NT2": 487,
+  "CTG": 5811
+ },
+ "cash": 81053.0,
+ "start_value": 200000000,
+ "end_value": 200212503.0,
+ "perf": {
+  "Portfolio": {
+   "HPR (%)": 0.10625150000000971,
+   "EAR (%)": 0.648111360317638,
+   "Benchmark": "VN-Index",
+   "Benchmark HPR (%)": -5.525638826959344,
+   "Benchmark EAR (%)": -29.233679671644264,
+   "Volatility (%/yr)": 17.979811987310494,
+   "Beta (in period)": 0.6870828027768202,
+   "Sharpe": -0.21701498560920296,
+   "Treynor (%)": -5.678920537543686,
+   "Information ratio": 2.026285110712426,
+   "Tracking error (%/yr)": 14.747081185162386,
+   "Max drawdown (%)": -7.404250259066725,
+   "Jensen alpha, lecturer (%)": -7.951367804893383,
+   "Expected return CAPM (%)": 8.599479165211022,
+   "Beta ex-ante (sum w*beta)": 1.0383279910797492
+  }
+ },
+ "benchmarks": {
+  "VN-Index": {
+   "HPR (%)": -5.525638826959344,
+   "EAR (%)": -29.233679671644264,
+   "Benchmark": "VN-Index",
+   "Benchmark HPR (%)": -5.525638826959344,
+   "Benchmark EAR (%)": -29.233679671644264,
+   "Volatility (%/yr)": 16.81532355979636,
+   "Beta (in period)": 1.0,
+   "Sharpe": -2.009100779506701,
+   "Treynor (%)": -33.783679671644265,
+   "Information ratio": null,
+   "Tracking error (%/yr)": 0.0,
+   "Max drawdown (%)": -8.143054420426687
+  },
+  "VN30-Index": {
+   "HPR (%)": -6.8286284030742,
+   "EAR (%)": -34.96679753832559,
+   "Benchmark": "VN-Index",
+   "Benchmark HPR (%)": -5.525638826959344,
+   "Benchmark EAR (%)": -29.233679671644264,
+   "Volatility (%/yr)": 16.33931451716987,
+   "Beta (in period)": 0.9189120701056187,
+   "Sharpe": -2.4185101215109164,
+   "Treynor (%)": -43.00389430490729,
+   "Information ratio": -1.045428236732787,
+   "Tracking error (%/yr)": 5.4839898763388,
+   "Max drawdown (%)": -9.344603558300868
+  }
+ },
+ "stocks": {
+  "HPG": {
+   "HPR (%)": 0.0,
+   "EAR (%)": 0.0,
+   "Benchmark": "VN30-Index",
+   "Benchmark HPR (%)": -6.8286284030742,
+   "Benchmark EAR (%)": -34.96679753832559,
+   "Volatility (%/yr)": 24.807609825286885,
+   "Beta (in period)": 0.8962393600318175,
+   "Sharpe": -0.18341146253284327,
+   "Treynor (%)": -5.076768777303498,
+   "Information ratio": 1.7399928674567287,
+   "Tracking error (%/yr)": 20.095943030752203,
+   "Max drawdown (%)": -9.67741935483869,
+   "Group": "VN30",
+   "Weight target": 0.0004972717500765283,
+   "Shares": 4,
+   "Buy price": 20050.0,
+   "End price": 20050.0,
+   "Contribution (pp)": 0.0
+  },
+  "MWG": {
+   "HPR (%)": -2.7107004271237467,
+   "EAR (%)": -15.395028509478948,
+   "Benchmark": "VN30-Index",
+   "Benchmark HPR (%)": -6.8286284030742,
+   "Benchmark EAR (%)": -34.96679753832559,
+   "Volatility (%/yr)": 24.119491997675308,
+   "Beta (in period)": 1.1656079317438257,
+   "Sharpe": -0.8269257292567063,
+   "Treynor (%)": -17.111266976057617,
+   "Information ratio": 1.3008850832809282,
+   "Tracking error (%/yr)": 15.044963832996835,
+   "Max drawdown (%)": -12.873862158647597,
+   "Group": "VN30",
+   "Weight target": 0.07509754551468516,
+   "Shares": 209,
+   "Buy price": 71642.0,
+   "End price": 69700.0,
+   "Contribution (pp)": -0.20293899999999998
+  },
+  "NT2": {
+   "HPR (%)": 11.707943147787248,
+   "EAR (%)": 96.11523674972176,
+   "Benchmark": "VN-Index",
+   "Benchmark HPR (%)": -5.525638826959344,
+   "Benchmark EAR (%)": -29.233679671644264,
+   "Volatility (%/yr)": 23.570361957513512,
+   "Beta (in period)": 0.5463086798684198,
+   "Sharpe": 3.884761588081321,
+   "Treynor (%)": 167.60714248906962,
+   "Information ratio": 5.44802771893274,
+   "Tracking error (%/yr)": 23.00812750745726,
+   "Max drawdown (%)": -6.586107897330407,
+   "Group": "VN-Index",
+   "Weight target": 0.051263797251939996,
+   "Shares": 487,
+   "Buy price": 21037.0,
+   "End price": 23500.0,
+   "Contribution (pp)": 0.5997405
+  },
+  "CTG": {
+   "HPR (%)": -0.33277870216306127,
+   "EAR (%)": -2.007358468854592,
+   "Benchmark": "VN30-Index",
+   "Benchmark HPR (%)": -6.8286284030742,
+   "Benchmark EAR (%)": -34.96679753832559,
+   "Volatility (%/yr)": 19.058716469546578,
+   "Beta (in period)": 0.8266844787731145,
+   "Sharpe": -0.3440608647141807,
+   "Treynor (%)": -7.932117557821325,
+   "Information ratio": 2.3986989378721515,
+   "Tracking error (%/yr)": 13.740548490303164,
+   "Max drawdown (%)": -7.836990595611293,
+   "Group": "VN30",
+   "Weight target": 0.8731413854832983,
+   "Shares": 5811,
+   "Buy price": 30050.0,
+   "End price": 29950.0,
+   "Contribution (pp)": -0.29055000000000003
+  }
+ }
+}

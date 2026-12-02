@@ -22,10 +22,12 @@ USE_FULL_PRECISION = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 OTHER = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "BUS520_Group01_DanhMuc_01-10-2026.xlsx")
-TK = ["BSR", "HPG", "MWG", "NT2", "CTG"]
+import json as _j, os as _o
+_CFG = _j.load(open(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "research", "config_oct2026.json"), encoding="utf-8"))
+TK = _CFG["tickers"]
 IDX = ["VNINDEX", "VN30"]
 COLS = TK + IDX
-VN30_MEMBERS = {"BSR", "HPG", "MWG", "CTG"}
+VN30_MEMBERS = set(TK) & set(_CFG["vn30"])
 NAMES = {"VNINDEX": "VN-Index", "VN30": "VN30-Index"}
 
 # ---------------------------------------------------------------- data
@@ -106,9 +108,9 @@ ws = wb.active; ws.title = "Huong dan"
 title(ws, "BUS520 – Nhóm 01 – Danh mục đầu tư 01/10/2026 → 30/11/2026 (phương pháp Week 5)")
 lines = [
     ("Mục đích", "Tệp Excel này tái hiện toàn bộ tính toán của mô hình Python để giảng viên kiểm tra từng bước: mọi con số (trừ giá gốc và 3.500 bộ tỷ trọng cố định) đều là công thức Excel."),
-    ("Dữ liệu", f"Giá đóng cửa ngày (nghìn VND) của BSR, HPG, MWG, NT2, CTG, VN-Index, VN30-Index. Giai đoạn ước lượng 02/10/2023 – 30/09/2026; giai đoạn nắm giữ 01/10/2026 – 30/11/2026. Nguồn: {src_note}."),
+    ("Dữ liệu", f"Giá đóng cửa ngày (nghìn VND) của " + ", ".join(TK) + ", VN-Index, VN30-Index. Giai đoạn ước lượng 02/10/2023 – 30/09/2026; giai đoạn nắm giữ 01/10/2026 – 30/11/2026. Nguồn: {src_note}."),
     ("Tham số", "Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất 08/2026, Báo Đấu Thầu 17/09/2026); Rm − Rf = 3,90% (Damodaran, phần bù rủi ro quốc gia Việt Nam, 01/2026); vốn 200.000.000 VND; 252 ngày giao dịch/năm."),
-    ("", "Nhóm chỉ số: BSR, HPG, MWG, CTG thuộc VN30 → so với VN30-Index; NT2 không thuộc VN30 → so với VN-Index; danh mục → so với VN-Index."),
+    ("", "Nhóm chỉ số: " + ", ".join(t for t in TK if t in VN30_MEMBERS) + " thuộc VN30 → so với VN30-Index; " + (", ".join(t for t in TK if t not in VN30_MEMBERS) or "không có mã nào") + " không thuộc VN30 → so với VN-Index; danh mục → so với VN-Index."),
     ("", ""),
     ("CÁC BƯỚC", ""),
     ("Bước 1 – Inputs", "Tham số đặt tên: Rf, MRP, Capital, Days252 (ô màu vàng)."),
@@ -353,7 +355,7 @@ ch.series.append(scatter_series(Reference(cs, min_col=13, min_row=D0, max_row=D1
 ch.series.append(scatter_series(Reference(cs, min_col=11, min_row=5), Reference(cs, min_col=10, min_row=5),
                                 "Danh mục Sharpe lớn nhất", "FF0000", 12, "star"))
 ch.series.append(scatter_series(Reference(tks, min_col=2, max_col=6, min_row=7), Reference(tks, min_col=2, max_col=6, min_row=5),
-                                "Từng cổ phiếu (BSR, HPG, MWG, NT2, CTG)", "1F3864", 8, "diamond"))
+                                "Từng cổ phiếu (" + ", ".join(TK) + ")", "1F3864", 8, "diamond"))
 ch.x_axis.scaling.min = 0.15; ch.x_axis.scaling.max = 0.45; ch.y_axis.scaling.min = 0
 fix_overlay(ch)
 ws.add_chart(ch, "A4")

@@ -6,7 +6,9 @@ import win32com.client
 HERE = os.path.dirname(os.path.abspath(__file__))
 F = os.path.join(HERE, "BUS520_Group01_DanhMuc_01-10-2026.xlsx")
 S = json.load(open(os.path.join(os.path.dirname(HERE), "analysis", "oct_summary.json"), encoding="utf-8"))
-TK = ["BSR", "HPG", "MWG", "NT2", "CTG"]
+import json as _j, os as _o
+_CFG = _j.load(open(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "research", "config_oct2026.json"), encoding="utf-8"))
+TK = _CFG["tickers"]
 COL = "BCDEF"
 
 xl = win32com.client.DispatchEx("Excel.Application")

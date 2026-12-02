@@ -1,0 +1,35 @@
+{
+ "latest_date": "02/12/2026",
+ "portfolio_latest": 202303993.0,
+ "portfolio_3011": 200477943.0,
+ "vni_latest_ret": -4.548104956268217,
+ "screen_check": {
+  "All top-200 median (%)": -4.115395132622368,
+  "Pass quality + undervalued median (%)": -6.263048016701466,
+  "Others median (%)": -3.111111111111109,
+  "n under": 51,
+  "n others": 149
+ },
+ "red_flag_returns": {
+  "PNJ": -50.1,
+  "VCG": 0.73,
+  "PC1": -6.07,
+  "DGC": -13.7,
+  "POW": 3.1,
+  "STB": -2.56,
+  "VIX": -1.23,
+  "CTS": 7.67
+ },
+ "alternates_returns": {
+  "PVP": -21.53,
+  "PVT": -21.68,
+  "PLX": -16.1,
+  "DGW": -14.27,
+  "MBB": -6.39,
+  "VCB": -13.72,
+  "DCM": -9.94,
+  "FPT": -24.46,
+  "GAS": -12.68,
+  "VNM": -3.69
+ }
+}

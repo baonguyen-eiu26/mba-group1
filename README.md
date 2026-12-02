@@ -11,7 +11,7 @@ Kho này chứa thông tin, dữ liệu và phân tích cho bài tập nhóm BUS
 | Flow làm bài theo hướng dẫn của thầy, so sánh với cách cũ | [docs/Flow_lam_bai_theo_huong_dan.md](docs/Flow_lam_bai_theo_huong_dan.md) |
 | **Cách làm mới**: chọn ngành, chọn mã, danh mục, đánh giá | [intake/cach_lam_moi_offline.html](intake/cach_lam_moi_offline.html): tải về rồi mở bằng trình duyệt |
 | Cách làm cũ (mốc 12/2025) để so sánh | [intake/group_intake_offline.html](intake/group_intake_offline.html), tab **4 · Chọn ngành & mã** |
-| File Excel kiểu Week 5 để thầy kiểm tra cách tính | [excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx](excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx) |
+| File Excel kiểu Week 5 để thầy kiểm tra cách tính | [excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx](excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx) (phiên bản 2); phiên bản 1 có BSR: `excel/*_v1_BSR.xlsx` |
 
 Bản offline chỉ để xem; góp ý thì ghi trên trang chung của nhóm (link gửi trong nhóm).
 
@@ -27,17 +27,26 @@ Bản offline chỉ để xem; góp ý thì ghi trên trang chung của nhóm (l
 | Thông số | Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất tháng 8/2026); Rm − Rf = 3,9% (Damodaran, Country Risk Premium Việt Nam, 01/2026) |
 | Bước 4 · Đánh giá | HPR, EAR = (1 + HPR)^(365/số ngày) − 1, Sharpe, Treynor, Jensen's alpha = EAR − [Rf + β_danh mục × 3,9%] (β tính trước 01/10), Information ratio; danh mục so với VN-Index; mỗi mã so với chỉ số nhóm của nó (VN30-Index cho mã VN30, VN-Index cho mã khác) |
 
-**Kết quả hiện tại (chưa chốt):**
+**Kết quả hiện tại, phiên bản 2 (chưa chốt):**
+
+Sau hậu kiểm, nhóm bổ sung **tiêu chí đỉnh chu kỳ** (chỉ dùng thông tin có trước 01/10/2026): P/E tính trên lợi nhuận bình quân 3 năm phải thấp hơn trung bình 5 năm, và tránh ngành có lợi nhuận phụ thuộc giá hàng hóa đang ở đỉnh. Ngành dầu khí bị loại; ngành thay thế theo quy tắc là thực phẩm (VNM).
 
 | Mã | Ngành | Yếu tố vĩ mô | Tỷ trọng |
 |---|---|---|---|
-| BSR | Dầu khí | Giá dầu tăng do xung đột Iran | 59,5% |
-| CTG | Ngân hàng | Tín dụng tăng, BĐS bị giới hạn | 25,9% |
-| MWG | Bán lẻ | Tiêu dùng tăng | 9,5% |
-| NT2 | Điện | Nhu cầu điện tăng | 3,3% |
-| HPG | Thép | Đầu tư công, thuế chống bán phá giá | 1,8% |
+| CTG | Ngân hàng | Tín dụng tăng, BĐS bị giới hạn | 79,5% |
+| HPG | Thép | Đầu tư công, thuế chống bán phá giá | 8,0% |
+| NT2 | Điện | Nhu cầu điện tăng | 6,2% |
+| VNM | Thực phẩm | Lạm phát, lãi suất tăng, thị trường biến động → phòng thủ | 5,4% |
+| MWG | Bán lẻ | Tiêu dùng tăng | 0,9% |
 
-Từ 01/10 đến 30/11/2026: 200 triệu còn 171,5 triệu (−14,3%); VN-Index −5,5%, VN30-Index −6,8%. Sharpe −2,91; Treynor −94%; Jensen's alpha −69%; IR −1,59. Nguyên nhân chính là BSR giảm 24% khi giá dầu hạ. Phương án tham khảo giới hạn 35% mỗi mã nằm ở các file `*_cap35`.
+| Phương án | 01/10 → 30/11/2026 | Sharpe | IR |
+|---|---|---|---|
+| Phiên bản 2 (danh mục trên) | 200 triệu → 200,5 triệu (+0,2%) | −0,18 | 2,09 |
+| Phiên bản 1 (có BSR 59,5%) | 200 triệu → 171,5 triệu (−14,3%) | −2,91 | −1,59 |
+| Phiên bản 1 chia đều 5 mã | −3,1% | | |
+| VN-Index / VN30-Index | −5,5% / −6,8% | −2,01 | |
+
+**Hậu kiểm** (`analysis/postmortem_*`, `research/postmortem_news.json`): tách lãi/lỗ từng mã thành phần do thị trường (β × chỉ số nhóm) và phần riêng của mã. 4/5 mã của phiên bản 1 có phần riêng dương; BSR −20,4%. Phần lớn nguyên nhân đã có trước 01/10: giá mục tiêu của Vietcap thấp hơn giá mua, dự báo lợi nhuận 2027 giảm, biên lọc dầu thu hẹp, cổ phiếu đã tăng nóng, Nhà nước sắp thoái vốn. Danh sách loại thông tin cần kiểm tra thêm nằm trong trang cách làm mới (Bước 4b). Phiên bản 1 giữ ở các file `*_v1_BSR`.
 
 ## Cách làm cũ (giữ để so sánh)
 
@@ -76,4 +85,4 @@ cd excel && uv run --no-project --with openpyxl --with pandas python build_excel
 
 - Tin tức lấy từ báo chí tiếng Việt và báo cáo công ty chứng khoán, **chưa đối chiếu với BCTC gốc**; khi nguồn lệch nhau, ghi chú có nêu cả hai.
 - Giá VNDirect đã điều chỉnh cổ tức. Lô lẻ được phép trên HOSE nên số cổ phiếu làm tròn theo từng cổ phiếu.
-- Lợi nhuận kỳ vọng từ dữ liệu lịch sử 3 năm phản ánh đợt tăng giá dầu 2026 (BSR 47,8%/năm), nên danh mục Sharpe cao nhất dồn nhiều vào BSR.
+- Danh mục Sharpe cao nhất dựa trên lợi nhuận lịch sử 3 năm nên dễ dồn tỷ trọng vào một mã (phiên bản 1: BSR 59,5%; phiên bản 2: CTG 79,5%). Nhóm không đặt giới hạn tỷ trọng theo file Excel của thầy; nên so sánh thêm với danh mục chia đều khi thuyết trình.
