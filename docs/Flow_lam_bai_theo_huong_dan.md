@@ -125,7 +125,7 @@ Nguồn đối chiếu: `Audio/Ban_chep_loi.md` (bản chép lời buổi hướ
 | Hạng mục | Đang làm | Theo hướng dẫn | Đề xuất |
 |---|---|---|---|
 | **Mốc thời gian** | Lập 01/12/2025 → rà soát 06/2026 → đánh giá đến 27/11/2026 → tái cân bằng 30/11/2026 | **Lập danh mục 01/10/2026 (hoặc trong tháng 10) → đánh giá đến cuối tháng 11/2026** | **Phải đổi.** Đây là điểm lệch lớn nhất. Bỏ mốc 12/2025 và 06/2026 (có thể để phụ lục) |
-| Mục tiêu khách hàng | 2 năm, 200 triệu, σ ≤ 15%, lợi nhuận 10–12% | Mục tiêu dài hạn được phép, kỳ đánh giá 1–2 tháng | Giữ |
+| Mục tiêu khách hàng | 2 năm, 200 triệu, σ ≤ 15%, lợi nhuận 10–12% | Mục tiêu dài hạn được phép, kỳ đánh giá 1–2 tháng | Giữ: **khách đầu tư 2 năm**, dùng kết quả 2 tháng (01/10–30/11/2026) để đánh giá hiệu quả (nhóm xác nhận 02/12/2026) |
 | Phỏng vấn | Chưa làm | Một thành viên đóng vai khách hàng; tóm tắt 1–2 đoạn | **Cần làm**, dùng bộ câu hỏi ở tab 3 trang chung |
 | Chọn quốc gia | Bảng chấm điểm 7 nước | Giả định chỉ đầu tư Việt Nam | Rút gọn còn 1 đoạn hoặc đưa vào phụ lục (nhóm từng ghi GV muốn biết vì sao chọn Việt Nam) |
 | Chọn ngành | Quét top 200 mã theo ngành + đọc tin tức | 3–4 yếu tố → ngành hưởng lợi trực tiếp | Giữ, nhưng **trình bày theo chuỗi yếu tố → ngành**, và chỉ giữ yếu tố dẫn tới ngành được chọn |
@@ -149,7 +149,7 @@ Nguồn đối chiếu: `Audio/Ban_chep_loi.md` (bản chép lời buổi hướ
 - Dữ liệu ước lượng: 01/10/2023 → 30/09/2026 (3 năm giá theo ngày).
 - BCTC: quý 2/2026 (BCTC quý 3 công bố cuối tháng 10, sau ngày đầu tư).
 - Tin tức để chọn mã: đến 30/09/2026.
-- **Ngày đầu tư: 01/10/2026.** Theo dõi đến **27/11/2026** (khoảng 40 phiên).
+- **Ngày đầu tư: 01/10/2026**, kế hoạch đầu tư của khách là **2 năm**. Kết quả 2 tháng đến **30/11/2026** (thứ Hai, 42 phiên) dùng để đánh giá hiệu quả; sau đó khuyến nghị giữ hay điều chỉnh cho 22 tháng còn lại.
 - Rà soát giữa kỳ: đầu tháng 11, sau khi có BCTC quý 3.
 
 1. **Bước 1 · Khách hàng**
@@ -176,7 +176,7 @@ Nguồn đối chiếu: `Audio/Ban_chep_loi.md` (bản chép lời buổi hướ
 5. **Bước 4a · Rà soát giữa kỳ**
    - Đầu tháng 11: xem BCTC quý 3, tin tháng 10–11 (thuế Mỹ, lãi suất, giá dầu) và thay đổi của khách nếu có.
    - Quyết định giữ nguyên hoặc điều chỉnh, ghi rõ lý do.
-6. **Bước 4b · Đánh giá cuối kỳ (27/11/2026)**
+6. **Bước 4b · Đánh giá sau 2 tháng (30/11/2026)** và khuyến nghị cho 22 tháng còn lại
    - Lợi nhuận thực tế và EAR.
    - Sharpe, Treynor, Jensen's alpha (cách của thầy), Information ratio so với VN-Index.
    - Biểu đồ diễn biến theo ngày so với VN-Index.

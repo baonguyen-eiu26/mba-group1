@@ -1,4 +1,4 @@
-"""Lecturer timeline: invest 01/10/2026, evaluate 30/11/2026 (client goal = 2 months).
+"""Lecturer timeline: client invests for 2 years from 01/10/2026; the first 2 months (to 30/11/2026) are used to evaluate performance.
 Step 3b: 3,500 random portfolios (Excel-style: w = RAND / sum RAND), keep the max-Sharpe portfolio on the simulated frontier.
 Step 4: actual return, EAR, Sharpe, Treynor, Jensen (lecturer: EAR - [Rf + beta_p*(Rm-Rf)], beta_p = sum w*beta before 01/10),
 Information ratio; each stock vs its own index group (VN30-Index for VN30 members, VN-Index otherwise).

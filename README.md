@@ -2,7 +2,7 @@
 
 Kho này chứa thông tin, dữ liệu và phân tích cho bài tập nhóm BUS520: đóng vai nhà quản lý danh mục, tư vấn đầu tư 200 triệu VND cho một khách hàng.
 
-> **Trạng thái (02/12/2026):** đã chuyển sang **cách làm mới theo hướng dẫn của thầy** (đầu tư 01/10/2026, đánh giá 30/11/2026). Cách làm cũ (lập danh mục 12/2025) vẫn giữ lại để nhóm so sánh. Phỏng vấn khách hàng do nhóm tự làm; báo cáo Word, dashboard và slide sẽ làm sau khi nhóm chốt.
+> **Trạng thái (02/12/2026):** đã chuyển sang **cách làm mới theo hướng dẫn của thầy** (khách đầu tư 2 năm từ 01/10/2026, đánh giá hiệu quả bằng kết quả 2 tháng đến 30/11/2026). Cách làm cũ (lập danh mục 12/2025) vẫn giữ lại để nhóm so sánh. Phỏng vấn khách hàng do nhóm tự làm; báo cáo Word, dashboard và slide sẽ làm sau khi nhóm chốt.
 
 ## Đọc gì trước
 
@@ -19,7 +19,7 @@ Bản offline chỉ để xem; góp ý thì ghi trên trang chung của nhóm (l
 
 | Mục | Nội dung |
 |---|---|
-| Thời gian | Đầu tư 01/10/2026 (giá đóng cửa), đánh giá 30/11/2026; mục tiêu của khách là 2 tháng |
+| Thời gian | Khách có kế hoạch đầu tư **2 năm** từ 01/10/2026 (giá đóng cửa); **kết quả 2 tháng đến 30/11/2026 dùng để đánh giá hiệu quả**, sau đó khuyến nghị giữ hay điều chỉnh cho 22 tháng còn lại |
 | Dữ liệu ra quyết định | Giá 3 năm 10/2023–9/2026; BCTC quý 2/2026; tin tức năm 2026 đến 30/9/2026 (ưu tiên tháng 6–9; tin 2025 chỉ dùng khi thiếu) |
 | Bước 2 · Ngành | Chỉ thị trường Việt Nam; quét top 200 mã HOSE theo vốn hóa ngày 30/9/2026, 22 ngành ICB; mỗi yếu tố vĩ mô dẫn tới một ngành hưởng lợi |
 | Bước 3a · Mã | Chỉ số kế toán + P/E theo công thức P/E = chi trả × (1+g)/(k − g); mã bị định giá thấp khi mức tăng trưởng thị trường đang định giá thấp hơn mức công ty làm được (g = tỷ lệ giữ lại × ROE) và có dự án thật; loại mã có cờ đỏ; tối đa 5 mã |

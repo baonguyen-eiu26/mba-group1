@@ -48,7 +48,7 @@ def kg_text(t):
             f"P/E chỉ bằng {vn(k['P/E vs own 5Y'], '.2f')} lần trung bình 5 năm.")
 
 
-INTRO = ("Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>đầu tư từ 01/10/2026 đến 30/11/2026</b> (mục tiêu của khách là 2 tháng), "
+INTRO = ("Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. "
          "chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, "
          "tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; "
          "tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.")
@@ -160,14 +160,16 @@ for t in W:
                 "r": {"val": f"Mua {s['Shares']:,} cổ phiếu giá {s['Buy price']:,.0f} đ; giá 30/11: {s['End price']:,.0f} đ.".replace(",", "."),
                       "growth": f"Lợi nhuận 2 tháng {vn(s['HPR (%)'])}% so với {s['Benchmark']} {vn(s['Benchmark HPR (%)'])}%; đóng góp {vn(s['Contribution (pp)'], '.2f')} điểm % vào danh mục."},
                 "src": [], "recent": after(t)})
-D3 = {"id": "o3", "short": "Bước 4 · 30/11/2026", "t": "Bước 4 · Rà soát giữa kỳ và đánh giá ngày 30/11/2026",
+D3 = {"id": "o3", "short": "Bước 4 · 30/11/2026", "t": "Bước 4 · Rà soát và đánh giá sau 2 tháng (30/11/2026)",
       "info": f"{S['trading_days']} phiên, {S['days']} ngày · benchmark danh mục: VN-Index · từng mã so với chỉ số nhóm",
       "macroTitle": "Kết quả và rà soát",
       "macro": [
        {"x": f"<b>Kết quả:</b> 200 triệu ngày 01/10 còn {vn(S['end_value']/1e6)} triệu ngày 30/11 (HPR {vn(P['HPR (%)'])}%; quy năm EAR {vn(P['EAR (%)'])}%). VN-Index {vn(BM['VN-Index']['HPR (%)'])}%, VN30-Index {vn(BM['VN30-Index']['HPR (%)'])}%."},
        {"x": f"<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe {vn(P['Sharpe'], '.2f')} (VN-Index {vn(BM['VN-Index']['Sharpe'], '.2f')}); Treynor {vn(P['Treynor (%)'])}%; Jensen's alpha = EAR − [4,55% + {vn(S['beta_p'], '.2f')} × 3,9%] = {vn(P['Jensen alpha, lecturer (%)'])}%; Information ratio {vn(P['Information ratio'], '.2f')}."},
        {"x": "<b>Từng mã:</b> " + "; ".join(f"{t} {vn(ST[t]['HPR (%)'])}% (chỉ số nhóm {vn(ST[t]['Benchmark HPR (%)'])}%)" for t in W) + ". Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."},
-       {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b>, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."}],
+       {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."},
+       {"x": f"<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục {('vượt' if P['HPR (%)'] > BM['VN-Index']['HPR (%)'] else 'thua')} VN-Index {vn(abs(P['HPR (%)'] - BM['VN-Index']['HPR (%)']))} điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. "
+             f"Vì thời hạn còn dài, nhóm cần cân nhắc rủi ro tập trung: {TOPW} chiếm {vn(W[TOPW]*100)}% danh mục. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."}],
       "macroRecent": [{"t": "Tin 10–11/2026 · " + v, "items": post(REC.get(k, []))} for k, v in {"_oil_geopolitics": "Giá dầu", "_trade_us": "Thuế Mỹ", "_market": "Thị trường", "_inflation_rates": "Lãi suất"}.items() if post(REC.get(k, []))],
       "stockTitle": "Kết quả từng mã (so với chỉ số của nhóm mã)", "stocks": st3, "newsTitle": "Tin 10–11/2026"}
 
