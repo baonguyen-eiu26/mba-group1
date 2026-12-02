@@ -1,0 +1,81 @@
+sector,ticker
+Banks,VCB
+Banks,BID
+Banks,CTG
+Banks,TCB
+Banks,MBB
+Banks,ACB
+Banks,VPB
+Banks,HDB
+Banks,STB
+Banks,VIB
+Banks,TPB
+Banks,SHB
+Banks,LPB
+Banks,SSB
+Banks,MSB
+Banks,OCB
+Banks,EIB
+Securities,SSI
+Securities,VCI
+Securities,HCM
+Securities,VND
+Securities,VIX
+Securities,FTS
+Securities,CTS
+Retail,MWG
+Retail,FRT
+Retail,DGW
+Retail,PNJ
+Retail,MSN
+Steel & materials,HPG
+Steel & materials,HSG
+Steel & materials,NKG
+Steel & materials,HT1
+Steel & materials,BMP
+Steel & materials,KSB
+Steel & materials,DHA
+Construction,VCG
+Construction,HHV
+Construction,CII
+Construction,LCG
+Construction,FCN
+Construction,CTD
+Construction,PC1
+Construction,CTI
+Oil & gas,GAS
+Oil & gas,PVD
+Oil & gas,BSR
+Oil & gas,PLX
+Oil & gas,PVT
+Logistics & ports,GMD
+Logistics & ports,VSC
+Logistics & ports,HAH
+Logistics & ports,SCS
+IT,FPT
+IT,CMG
+IT,ELC
+Industrial parks,KBC
+Industrial parks,SZC
+Industrial parks,BCM
+Industrial parks,GVR
+Industrial parks,SIP
+Industrial parks,PHR
+Health care,DHG
+Health care,IMP
+Health care,DBD
+Utilities,REE
+Utilities,NT2
+Utilities,GEG
+Exporters,TCM
+Exporters,MSH
+Exporters,VHC
+Exporters,ANV
+Exporters,PTB
+Real estate,VHM
+Real estate,VIC
+Real estate,NVL
+Real estate,KDH
+Real estate,NLG
+Real estate,DXG
+Fertilizer & chemicals,DCM
