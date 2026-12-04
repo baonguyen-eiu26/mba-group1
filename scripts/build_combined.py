@@ -38,48 +38,42 @@ wcsv("ma_chon_chi_so.csv", ["Mã", "Ngành"] + [l for _, l in ML], [[s["t"], s["
 GH = "https://github.com/baonguyen-eiu26/mba-group1/raw/main/"  # .docx/.xlsx cannot be served by the artifact: download straight from GitHub
 EXT = {"BUS520_Group01_Flow_SuonBaoCao.docx": ("BUS520_Group01_Flow_SuonBaoCao.docx", "docs/"),
        "BUS520_Group01_DanhMuc_01-10-2026.xlsx": ("excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx", "excel/"),
-       "BUS520_Group01_DanhMuc_01-10-2026_v2_NT2.xlsx": ("excel/BUS520_Group01_DanhMuc_01-10-2026_v2_NT2.xlsx", "excel/"),
-       "BUS520_Group01_DanhMuc_01-10-2026_v1_BSR.xlsx": ("excel/BUS520_Group01_DanhMuc_01-10-2026_v1_BSR.xlsx", "excel/")}
+}
 COPY = [("BUS520_Group01_Flow_SuonBaoCao.pdf", "BUS520_Group01_Flow_SuonBaoCao.pdf"),
-        ("analysis/top200_sectors_o2026.csv", "top200_nganh_30-09-2026.csv"),
-        ("analysis/top200_screen_o2026.csv", "top200_ma_30-09-2026.csv"),
-        ("analysis/pe_kg_o2026.csv", "phan_tich_PE_k-g_30-09-2026.csv"),
-        ("analysis/oct_value_curves.csv", "gia_tri_danh_muc_01-10_30-11-2026.csv"),
-        ("analysis/postmortem_stocks.csv", "hau_kiem_tung_ma_v3.csv"),
-        ("analysis/postmortem_stocks_v2_NT2.csv", "hau_kiem_tung_ma_v2_NT2.csv"),
-        ("analysis/postmortem_stocks_v1_BSR.csv", "hau_kiem_tung_ma_v1_BSR.csv"),
-        ("analysis/oct_simulation.csv", "mo_phong_3500_danh_muc_v3.csv")]
+        ("analysis/postmortem_stocks.csv", "hau_kiem_5_ma.csv"),
+        ("analysis/oct_simulation.csv", "mo_phong_3500_danh_muc.csv")]
+import pandas as pd
+TK5 = json.load(open(os.path.join(B, "analysis/oct_summary.json")))["config"]["tickers"]
+secn = {"CTG": "Banks", "MWG": "General Retailers", "HPG": "Industrial Metals", "VNM": "Food Producers", "MSN": "Food Producers"}
+_s = pd.read_csv(os.path.join(B, "analysis/top200_sectors_o2026.csv"), index_col=0); _s.loc[sorted(set(secn.values()))].to_csv(os.path.join(FD, "nganh_cua_5_ma_30-09-2026.csv"))
+pd.read_csv(os.path.join(B, "analysis/top200_screen_o2026.csv"), index_col=0).loc[TK5].to_csv(os.path.join(FD, "chi_so_5_ma_30-09-2026.csv"))
+pd.read_csv(os.path.join(B, "analysis/pe_kg_o2026.csv"), index_col=0).loc[TK5].to_csv(os.path.join(FD, "phan_tich_PE_k-g_5_ma.csv"))
+_v = pd.read_csv(os.path.join(B, "analysis/oct_value_curves.csv"), index_col=0); _v[[c for c in _v.columns if c != "VN-Index"]].to_csv(os.path.join(FD, "gia_tri_danh_muc_01-10_30-11-2026.csv"))
 for a, b in COPY: shutil.copyfile(os.path.join(B, a), os.path.join(FD, b))
 S = json.load(open(os.path.join(B, "analysis/oct_summary.json")))
-VC = json.load(open(os.path.join(B, "research/vn30_candidates_news.json"), encoding="utf-8"))
-wcsv("ung_vien_vn30_thay_NT2.csv", ["Mã", "Kết luận", "Lý do"], [[t, VC[t]["verdict"], VC[t]["reason"]] for t in ("MSN", "SAB", "BID", "SHB", "VIB", "GVR", "FPT")])
-perf = [["Danh mục (v3, so với " + S.get("port_bench", "VN-Index") + ")"] + [S["perf"]["Portfolio"].get(k) for k in ("HPR (%)", "EAR (%)", "Sharpe", "Treynor (%)", "Jensen alpha, lecturer (%)", "Information ratio", "Max drawdown (%)")]]
-for n, v in S["benchmarks"].items(): perf.append([n] + [v.get(k) for k in ("HPR (%)", "EAR (%)", "Sharpe", "Treynor (%)")] + ["", "", v.get("Max drawdown (%)")])
+perf = [["Danh mục (so với VN30-Index)"] + [S["perf"]["Portfolio"].get(k) for k in ("HPR (%)", "EAR (%)", "Sharpe", "Treynor (%)", "Jensen alpha, lecturer (%)", "Information ratio", "Max drawdown (%)")]]
+for n, v in S["benchmarks"].items():
+    if n == "VN30-Index": perf.append([n] + [v.get(k) for k in ("HPR (%)", "EAR (%)", "Sharpe", "Treynor (%)")] + ["", "", v.get("Max drawdown (%)")])
 for t, v in S["stocks"].items(): perf.append([f"{t} (so với {v['Benchmark']})", v["HPR (%)"], v["EAR (%)"], v["Sharpe"], v["Treynor (%)"], "", v["Information ratio"], v["Max drawdown (%)"]])
-wcsv("danh_gia_hieu_qua_v3.csv", ["Đối tượng", "HPR %", "EAR %", "Sharpe", "Treynor %", "Jensen alpha %", "Information ratio", "Max drawdown %"],
+wcsv("danh_gia_hieu_qua.csv", ["Đối tượng", "HPR %", "EAR %", "Sharpe", "Treynor %", "Jensen alpha %", "Information ratio", "Max drawdown %"],
      [[r[0]] + ["" if x in ("", None) else round(x, 3) for x in r[1:]] for r in perf])
 FILES = [
- ("Tài liệu", [("BUS520_Group01_Flow_SuonBaoCao.docx", "File Word để nhóm trao đổi: flow làm bài, sườn báo cáo có hướng dẫn từng mục, bảng mã và chỉ số, bảng tin tức chọn ngành. Tải từ GitHub."),
+ ("Tài liệu", [("BUS520_Group01_Flow_SuonBaoCao.docx", "File Word để nhóm trao đổi: flow làm bài, sườn báo cáo có hướng dẫn từng mục, bảng 5 mã và chỉ số, tin tức chọn ngành. Tải từ GitHub."),
    ("BUS520_Group01_Flow_SuonBaoCao.pdf", "Bản PDF của file Word trên, để xem nhanh.")]),
  ("File Excel (kiểu Week 5, để thầy kiểm tra cách tính)", [
-   ("BUS520_Group01_DanhMuc_01-10-2026.xlsx", "Phiên bản 3 (hiện tại): VNM, HPG, MWG, MSN, CTG, đều thuộc VN30; benchmark VN30-Index; mỗi mã tối đa 40%. Sheet Hướng dẫn, Thống kê, Mô phỏng RAND, 3.500 danh mục cố định, Biểu đồ, Danh mục 01/10, Theo dõi."),
-   ("BUS520_Group01_DanhMuc_01-10-2026_v2_NT2.xlsx", "Phiên bản 2 (có NT2 ngoài VN30, danh mục so với VN-Index), giữ để so sánh."),
-   ("BUS520_Group01_DanhMuc_01-10-2026_v1_BSR.xlsx", "Phiên bản 1 (có BSR, không giới hạn tỷ trọng), giữ để so sánh.")]),
+   ("BUS520_Group01_DanhMuc_01-10-2026.xlsx", "CTG, MWG, HPG, VNM, MSN; benchmark VN30-Index; mỗi mã tối đa 40%. Sheet Hướng dẫn, Thống kê, Mô phỏng RAND, 3.500 danh mục cố định, Biểu đồ, Danh mục 01/10, Theo dõi.")]),
  ("Bước 2 · Chọn ngành", [
-   ("tin_tuc_chon_nganh_2026.csv", "Tin năm 2026 đến 30/9 dùng để chọn ngành, chọn mã: theo ngành, theo chủ đề vĩ mô và theo mã; có ngày và link."),
-   ("top200_nganh_30-09-2026.csv", "Điểm ngành từ quét top 200 mã HOSE ngày 30/9/2026 (đà giá, EPS, ROE, P/E so với lịch sử)."),
-   ("top200_ma_30-09-2026.csv", "200 mã với P/E, P/B, ROE, tăng trưởng, D/E, nợ xấu, thanh khoản, đạt/không đạt bộ lọc chất lượng.")]),
+   ("tin_tuc_chon_nganh_2026.csv", "Tin năm 2026 đến 30/9 dùng để chọn 4 ngành và 5 mã; có ngày và link."),
+   ("nganh_cua_5_ma_30-09-2026.csv", "Chỉ số của 4 ngành có mã được chọn (ngân hàng, bán lẻ, thép, thực phẩm) ngày 30/9/2026: đà giá, EPS, ROE, P/E so với lịch sử.")]),
  ("Bước 3 · Chọn mã và danh mục", [
    ("ma_chon_chi_so.csv", "5 mã được chọn với các chỉ số làm căn cứ và tỷ trọng."),
-   ("ung_vien_vn30_thay_NT2.csv", "Các mã VN30 đạt bộ lọc có thể thay NT2 và kết luận: MSN chọn; SAB, BID, SHB, VIB, GVR, FPT loại (lý do)."),
-   ("phan_tich_PE_k-g_30-09-2026.csv", "Phân tích P/E = chi trả × (1+g)/(k − g): β, k, g thị trường định giá, g bền vững, P/E trên lợi nhuận bình quân 3 năm."),
-   ("mo_phong_3500_danh_muc_v3.csv", "Phiên bản 3 · 3.500 danh mục tỷ trọng ngẫu nhiên: tỷ trọng, lợi nhuận, σ, Sharpe, có nằm trong giới hạn 40% không.")]),
+   ("chi_so_5_ma_30-09-2026.csv", "Chỉ số kế toán đầy đủ của 5 mã ngày 30/9/2026: P/E, P/B, ROE, tăng trưởng, D/E, thanh khoản, kết quả bộ lọc."),
+   ("phan_tich_PE_k-g_5_ma.csv", "Phân tích P/E = chi trả × (1+g)/(k − g) của 5 mã: β, k, g thị trường định giá, g bền vững, P/E trên lợi nhuận bình quân 3 năm."),
+   ("mo_phong_3500_danh_muc.csv", "3.500 danh mục tỷ trọng ngẫu nhiên của 5 mã: tỷ trọng, lợi nhuận, σ, Sharpe, có nằm trong giới hạn 40% không.")]),
  ("Bước 4 · Đánh giá và hậu kiểm", [
-   ("danh_gia_hieu_qua_v3.csv", "Phiên bản 3 · HPR, EAR, Sharpe, Treynor, Jensen's alpha, Information ratio của danh mục (so với VN30-Index), VN30-Index, VN-Index và từng mã."),
-   ("gia_tri_danh_muc_01-10_30-11-2026.csv", "Giá trị danh mục, VN-Index, VN30-Index và từng mã theo ngày (gốc = 1)."),
-   ("hau_kiem_tung_ma_v3.csv", "Tách lãi/lỗ từng mã: phần do thị trường và phần riêng của mã (phiên bản 3)."),
-   ("hau_kiem_tung_ma_v2_NT2.csv", "Như trên, phiên bản 2 (có NT2)."),
-   ("hau_kiem_tung_ma_v1_BSR.csv", "Như trên, phiên bản 1 (có BSR).")]),
+   ("danh_gia_hieu_qua.csv", "HPR, EAR, Sharpe, Treynor, Jensen's alpha, Information ratio của danh mục, VN30-Index và từng mã."),
+   ("gia_tri_danh_muc_01-10_30-11-2026.csv", "Giá trị danh mục, VN30-Index và từng mã theo ngày (gốc = 1)."),
+   ("hau_kiem_5_ma.csv", "Tách lãi/lỗ từng mã: phần do thị trường (β × VN30-Index) và phần riêng của mã.")]),
 ]
 def item(f, d):
     if f in EXT: return {"f": f, "d": d, "size": os.path.getsize(os.path.join(B, EXT[f][0])), "url": GH + EXT[f][1] + f}
@@ -117,18 +111,18 @@ rep("@media (prefers-reduced-motion:reduce)", CSS + "@media (prefers-reduced-mot
 
 # ---------------- tab buttons + panels
 rep('aria-controls="view-pick">4 · Chọn ngành &amp; mã</button>',
-    'aria-controls="view-pick">4 · Cách cũ: chọn ngành &amp; mã</button>\n'
-    '      <button class="tab" role="tab" id="tab-new" aria-selected="false" aria-controls="view-new">5 · Cách làm mới (01/10/2026)</button>\n'
-    '      <button class="tab" role="tab" id="tab-files" aria-selected="false" aria-controls="view-files">6 · Tài liệu &amp; file</button>')
+    'aria-controls="view-pick">Cách cũ (đã ẩn)</button>\n'
+    '      <button class="tab" role="tab" id="tab-new" aria-selected="false" aria-controls="view-new">4 · Danh mục 5 mã (01/10/2026)</button>\n'
+    '      <button class="tab" role="tab" id="tab-files" aria-selected="false" aria-controls="view-files">5 · Tài liệu &amp; file</button>')
+rep('id="tab-pick"', 'id="tab-pick" hidden')   # old approach (12/2025) hidden; still opens from #chon-ma
 flow2 = "".join(f"<li><b>{t}</b>{d}</li>" for t, d in P2["steps"])
 panels = f'''  <div class="wrap" id="view-new" role="tabpanel" aria-labelledby="tab-new" hidden>
-    <div class="notice"><b>Cách làm mới theo hướng dẫn của thầy:</b> khách đầu tư 2 năm từ 01/10/2026, đánh giá hiệu quả bằng kết quả 2 tháng (01/10–30/11/2026), tối đa 5 mã, mỗi mã tối đa 40%, chọn danh mục Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên. So sánh với cách cũ ở tab 4 (lập danh mục 12/2025). Góp ý ở tab này lưu chung với các tab khác.</div>
     <div class="notice">{P2["intro"]}</div>
     <ol class="pk-flow">{flow2}</ol>
     <div id="pickSecs2"></div>
   </div>
   <div class="wrap" id="view-files" role="tabpanel" aria-labelledby="tab-files" hidden>
-    <div class="notice">Các file của cách làm mới. Bấm <b>Xem</b> để mở bảng ngay trên trang (lọc được, bấm tiêu đề cột để sắp xếp), <b>Tải</b> để lưu về máy. File Word và Excel tải thẳng từ GitHub của nhóm (nút <b>Tải từ GitHub</b>). Bản đầy đủ có cả script và dữ liệu giá nằm trên GitHub của nhóm.</div>
+    <div class="notice">Các file của danh mục 5 mã (CTG, MWG, HPG, VNM, MSN). Bấm <b>Xem</b> để mở bảng ngay trên trang (lọc được, bấm tiêu đề cột để sắp xếp), <b>Tải</b> để lưu về máy. File Word và Excel tải thẳng từ GitHub của nhóm (nút <b>Tải từ GitHub</b>). Bản đầy đủ có cả script và dữ liệu giá nằm trên GitHub của nhóm.</div>
     <section class="fv" id="fv" hidden>
       <div class="fv-h"><h2 id="fvName"></h2><input type="text" id="fvFilter" placeholder="Lọc dòng…" aria-label="Lọc dòng"><button class="btn sm" type="button" id="fvClose">Đóng</button></div>
       <div class="fv-scroll"><table id="fvTable"></table></div>
@@ -144,9 +138,9 @@ P2js = json.dumps(P2, ensure_ascii=False).replace("</", "<\\/")
 FLjs = json.dumps(FL, ensure_ascii=False).replace("</", "<\\/")
 rep("(function(){const add=", f"const PICK2={P2js};\nconst FILES={FLjs};\n(function(){{const add=")
 rep('add("fb_general","Góp ý chung")})();',
-    'for(const D of PICK2.dates){(D.sectors||[]).forEach(S=>add(`fb_${D.id}_s_${S.id}`,`Cách mới · ${D.short} · ngành ${S.n}`));(D.stocks||[]).forEach(S=>add(`fb_${D.id}_${S.t}`,`Cách mới · ${D.short} · ${S.t}`))}\n'
-    ' add("fb_general","Góp ý chung");add("fb_general_new","Cách mới · góp ý chung")})();')
-rep('{id:"s9",t:"9. Góp ý về lựa chọn ngành & mã (tab 4)"', '{id:"s9",t:"9. Góp ý về lựa chọn ngành & mã (tab 4 và 5)"')
+    'for(const D of PICK2.dates){(D.sectors||[]).forEach(S=>add(`fb_${D.id}_s_${S.id}`,`Danh mục 5 mã · ${D.short} · ngành ${S.n}`));(D.stocks||[]).forEach(S=>add(`fb_${D.id}_${S.t}`,`Danh mục 5 mã · ${D.short} · ${S.t}`))}\n'
+    ' add("fb_general","Góp ý chung");add("fb_general_new","Danh mục 5 mã · góp ý chung")})();')
+rep('{id:"s9",t:"9. Góp ý về lựa chọn ngành & mã (tab 4)"', '{id:"s9",t:"9. Góp ý về lựa chọn ngành & mã (tab 4)"')
 rep('function buildPick(){\n  const host=$("#pickSecs");', 'function buildPick(PICK,hostSel,gk){\n  const host=$(hostSel);')
 rep('const g=el("section",{class:"pk-date",id:"pk-general"}', 'const g=el("section",{class:"pk-date",id:"pk-general-"+gk}')
 rep('g.append(fbBlock("fb_general","toàn bộ lựa chọn"));', 'g.append(fbBlock(gk,"toàn bộ lựa chọn"));')
