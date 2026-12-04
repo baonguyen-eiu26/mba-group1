@@ -1,0 +1,144 @@
+{
+ "_meta": "Đối chiếu tin tức các mã VN30 có thể thay NT2 (khách muốn mọi mã thuộc VN30 để dùng một benchmark VN30-Index). Chỉ tin đăng trên hoặc trước 30/09/2026 được dùng để quyết định; tin sau đó ghi ở after_decision. Nghiên cứu ngày 04/12/2026.",
+ "screen": "Đạt bộ lọc chất lượng và P/E chuẩn hóa, chưa có trong danh mục, không thuộc ngành đã tránh: SAB, MSN, BID, SHB, VIB, GVR; FPT đạt số liệu nhưng thuộc ngành CNTT đã tránh.",
+ "decision_rule": "Áp dụng các bài học hậu kiểm: đỉnh chu kỳ hàng hóa, lợi nhuận một lần, nguồn cung cổ phiếu (thoái vốn, phát hành), CTCK hạ giá mục tiêu, chất lượng tài sản ngân hàng, cổ phiếu tăng nóng.",
+ "SAB": {
+  "verdict": "Loại (theo ý kiến nhóm, 04/12/2026)",
+  "reason": "Số liệu đạt (phòng thủ, tiền mặt lớn, cổ tức cao, giá mục tiêu CTCK cao hơn giá) nhưng nhóm loại vì rủi ro chính sách với ngành bia: thuế TTĐB tăng từ 01/01/2027 (65% lên 90% năm 2031) và việc siết xử phạt nồng độ cồn khi lái xe làm giảm tiêu thụ; không có công suất mới, quý 2 lợi nhuận giảm 3%.",
+  "h1_2026": "Doanh thu 13.345 tỷ (+6%), LNST 2.489 tỷ (+21%); quý 2 LNST 1.167 tỷ (−3%). Biên gộp 35,97% lên 38,66% nhờ tăng giá bán và giá malt, gạo thấp.",
+  "growth": "Không có nhà máy mới; dựa vào tăng giá, phân khúc cao cấp, xuất khẩu. NHSV dự báo LNST 2027 5.300 tỷ (+8%).",
+  "items": [
+   {
+    "date": "25/06/2026",
+    "fact": "Thuế TTĐB với bia tăng từ 65% lên 90% vào năm 2031; Sabeco đặt kế hoạch 2026 doanh thu 28.959 tỷ, LNST 4.937 tỷ.",
+    "source": "Tạp chí Công Thương",
+    "url": "https://tapchicongthuong.vn/thue-tieu-thu-dac-biet-moi--phep-thu-nang-luc-thich-ung-cua-doanh-nghiep-dan-dau-nganh-bia-528727.htm"
+   },
+   {
+    "date": "24/07/2026",
+    "fact": "6T/2026 doanh thu 13.345 tỷ (+6%), LNST 2.489 tỷ (+21%); quý 2 LNST 1.167 tỷ, giảm 3%.",
+    "source": "Báo Pháp Luật Việt Nam",
+    "url": "https://doanhnhan.baophapluat.vn/sabeco-sab-thu-hon-2-480-ty-dong-lai-sau-thue-nua-dau-nam-2026-hoan-thanh-50-ke-hoach.html"
+   },
+   {
+    "date": "06/08/2026",
+    "fact": "Sabeco tăng giá bia hai lần (1/4 và 1/5/2026); sản lượng quý 2 giảm do đại lý đã tích trữ hàng trong quý 1.",
+    "source": "CafeF",
+    "url": "https://cafef.vn/tang-gia-bia-2-lan-trong-2-thang-sabeco-bat-ngo-ban-chay-nhat-shopee-va-lazada-phan-khuc-cao-cap-tang-214-188260806101602981.chn"
+   },
+   {
+    "date": "22/08/2026",
+    "fact": "SCIC tiếp tục nắm giữ 36% vốn Sabeco giai đoạn 2026–2030, không thoái vốn; Vietnam Beverage nắm 53,59%.",
+    "source": "24HMoney",
+    "url": "https://24hmoney.vn/news/sab-van-la-ga-de-trung-vang-cua-scic-c1a2823651.html"
+   },
+   {
+    "date": "23/04/2026",
+    "fact": "HĐQT đề xuất cổ tức năm 2025 bằng tiền tỷ lệ 50%, năm thứ hai liên tiếp.",
+    "source": "Tiền Phong",
+    "url": "https://tienphong.vn/sabeco-duy-tri-chi-tra-co-tuc-50-hai-nam-lien-tiep-khang-dinh-cam-ket-tao-gia-tri-dai-han-post1839466.tpo"
+   },
+   {
+    "date": "28/09/2026",
+    "fact": "NHSV giá mục tiêu 55.555 đồng (cao hơn thị giá ~25%), dự báo LNST 2026 4.900 tỷ, 2027 5.300 tỷ; rủi ro chính là thuế TTĐB.",
+    "source": "Báo Pháp Luật Việt Nam",
+    "url": "https://doanhnhan.baophapluat.vn/bien-loi-nhuan-len-cao-nhat-nhieu-nam-sabeco-sab-duoc-nHSV-du-bao-lai-4-900-ty-dong.html"
+   },
+   {
+    "date": "29/09/2026",
+    "fact": "VDSC khuyến nghị MUA, giá mục tiêu 52.000; trước đó SSV MUA 60.400 (11/08), VNDS KHẢ QUAN 54.600 (12/08), DSC THEO DÕI 48.500 (06/08).",
+    "source": "24HMoney",
+    "url": "https://24hmoney.vn/bao-cao-phan-tich?k=SAB"
+   }
+  ],
+  "after_decision": [
+   {
+    "date": "30/10/2026",
+    "fact": "9T/2026 doanh thu 20.029 tỷ (+5,1%), LNST 3.760 tỷ (+8,9%); tạm ứng cổ tức 2026 bằng tiền 30%.",
+    "source": "Báo Pháp Luật Việt Nam",
+    "url": "https://doanhnhan.baophapluat.vn/lai-3-760-ty-dong-sau-9-thang-sabeco-sab-sap-chi-gan-3-848-ty-dong-tra-co-tuc.md"
+   }
+  ]
+ },
+ "MSN": {
+  "verdict": "Chọn (thay NT2, phiên bản 3)",
+  "reason": "Ban đầu bị loại vì lo đỉnh chu kỳ vonfram. Kiểm tra lại (research/msn_tungsten_2026.json): giá nội địa Trung Quốc đã qua đỉnh nhưng giá ngoài Trung Quốc đi ngang 2.900–3.200 USD/mtu, có cơ sở chính sách đến 2027 → chỉ đỉnh chu kỳ một phần. Mảng tiêu dùng–bán lẻ (~44% lãi) tăng trưởng thật: WinCommerce +27%, Masan Consumer +11%. Rủi ro: không chia cổ tức, nợ ròng/EBITDA 2,4 lần.",
+  "sources": [
+   {
+    "date": "27/07/2026",
+    "url": "https://24hmoney.vn/news/masan-group-msn-loi-nhuan-quy-2-2026-but-pha-nho-mang-vonfram-va-ngan-hang-ban-lanh-dao-nang-manh-ke-hoach-nam-c30a2812533.html"
+   },
+   {
+    "date": "18/08/2026",
+    "url": "https://lsvn.vn/hsbc-nang-gia-muc-tieu-msn-len-110-000-dong-cp-a177716.html"
+   }
+  ]
+ },
+ "FPT": {
+  "verdict": "Loại (giữ quyết định tránh ngành CNTT)",
+  "reason": "Lợi nhuận lõi tăng thật (LNTT 6T +18%, ký mới nước ngoài +32%) và CTCK đều khuyến nghị mua, nhưng ngành đã bị tránh vì lo ngại AI thay thế gia công phần mềm; giá ở đáy 2,5 năm và tiếp tục giảm, khối ngoại bán ròng mạnh, nguy cơ rời rổ VN-Diamond.",
+  "sources": [
+   {
+    "date": "16/07/2026",
+    "url": "https://tienphong.vn/co-phieu-cham-day-2-nam-fpt-dang-lam-an-ra-sao-post1860266.tpo"
+   },
+   {
+    "date": "16/07/2026",
+    "url": "https://baodautu.vn/fpt-dat-loi-nhuan-truoc-thue-hon-5700-ty-dong-trong-nua-dau-nam-2026-tang-181-so-voi-cung-ky-d645144.html"
+   }
+  ]
+ },
+ "BID": {
+  "verdict": "Loại",
+  "reason": "Nợ nhóm 3 tăng 168%, bao phủ nợ xấu giảm từ ~109% còn ~76%; pha loãng lớn (cổ tức cổ phiếu ~26% và chào bán tối đa 780 triệu cp 2026–2027); thêm một ngân hàng làm danh mục dồn vào ngân hàng cùng CTG.",
+  "sources": [
+   {
+    "date": "31/07/2026",
+    "url": "https://vnbusiness.vn/bidv-kiem-gan-19000-ty-dong-sau-nua-nam-nhung-no-xau-tang-gan-46.html"
+   },
+   {
+    "date": "24/04/2026",
+    "url": "https://nguoiquansat.vn/dhdcd-bidv-ke-hoach-tang-von-gan-100-000-ty-dong-chu-tich-phan-duc-tu-sap-nghi-huu-288098.html"
+   }
+  ]
+ },
+ "SHB": {
+  "verdict": "Loại",
+  "reason": "Thu nhập lãi thuần 6T giảm 17% (quý 2 −27%), lợi nhuận đi ngang nhờ thu dịch vụ tăng đột biến; phát hành 750 triệu cp và 10% cổ tức cổ phiếu.",
+  "sources": [
+   {
+    "date": "03/08/2026",
+    "url": "https://mekongasean.vn/thu-nhap-lai-giam-gan-27-shb-bao-lai-hon-9000-ty-dong-sau-nua-dau-nam-58015.html"
+   }
+  ]
+ },
+ "VIB": {
+  "verdict": "Loại",
+  "reason": "Tín dụng chỉ +4%, nợ nhóm 2 +11%, nợ xấu vay mua nhà tăng, bao phủ nợ xấu 43,6%; Vietcap và VNDirect hạ giá mục tiêu, khuyến nghị tháng 8–9.",
+  "sources": [
+   {
+    "date": "27/07/2026",
+    "url": "https://www.vietcap.com.vn/en/research-center/vib-continuing-weak-credit-expansion-pressures-earnings-growth-earnings-flash"
+   },
+   {
+    "date": "30/08/2026",
+    "url": "https://24hmoney.vn/news/vib-dang-gap-van-de-gi-ma-vietcap-phai-ha-gia-muc-tieu-toi-12-3-c1a2826830.html"
+   }
+  ]
+ },
+ "GVR": {
+  "verdict": "Loại",
+  "reason": "36–43% LNTT đến từ đền bù đất và thanh lý vườn cây (một lần); Nhà nước nắm 96,77% và phải giảm dưới 90% (nguồn cung cổ phiếu); giá tăng trần theo tin thoái vốn 07/08; P/B 2,0x cao nhất ngành; giá mục tiêu Vietcap 32.100, MBS 36.100.",
+  "sources": [
+   {
+    "date": "14/09/2026",
+    "url": "https://www.dnse.com.vn/senses/tin-tuc/gvr-ghi-nhan-hon-2000-ty-dong-loi-nhuan-khac-35286437?from=GVR"
+   },
+   {
+    "date": "07/08/2026",
+    "url": "https://stockbiz.vn/tin-tuc/co-phieu-dn-nha-nuoc-gvr-bcm-gas-dong-loat-tang-tran-dieu-gi-da-xay-ra/41345157"
+   }
+  ]
+ },
+ "_decision": "04/12/2026: nhóm chọn MSN thay NT2; SAB bị loại do thuế bia và siết xử phạt nồng độ cồn."
+}

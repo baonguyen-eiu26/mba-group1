@@ -32,7 +32,9 @@ w = pd.Series({t: best[f"w_{t}"] for t in TK})
 res = minimize(lambda x: -((x @ mu.values - RF) / np.sqrt(x @ cov.values @ x)), np.repeat(1 / len(TK), len(TK)),
                bounds=[(0, CAPW or 1)] * len(TK), constraints=[{"type": "eq", "fun": lambda x: x.sum() - 1}], method="SLSQP")
 w_opt = pd.Series(res.x, index=TK)
-beta_p = float((w * pd.Series(beta_vni)).sum())
+PB = cfg.get("port_bench", "VN-Index")  # client may ask for one benchmark (VN30-Index when every stock is a VN30 member)
+beta_vn30 = {t: r[t].cov(r["VN30"]) / r["VN30"].var() for t in TK}
+beta_p = float((w * pd.Series(beta_vni if PB == "VN-Index" else beta_vn30)).sum())
 exp_capm = RF + beta_p * MRP
 # --- buy on 01/10/2026 close, round to 100-share lots, hold to 30/11/2026
 h = p.loc[cfg["start"]:cfg["end"], TK + ["VNINDEX", "VN30"]].ffill()
@@ -53,7 +55,7 @@ def metrics(col, bench):
     return {"HPR (%)": hpr * 100, "EAR (%)": ear(hpr) * 100, "Benchmark": bench, "Benchmark HPR (%)": hb * 100, "Benchmark EAR (%)": ear(hb) * 100,
             "Volatility (%/yr)": s * 100, "Beta (in period)": b, "Sharpe": (ear(hpr) - RF) / s, "Treynor (%)": (ear(hpr) - RF) / b * 100,
             "Information ratio": (ear(hpr) - ear(hb)) / te if te > 0 else None, "Tracking error (%/yr)": te * 100, "Max drawdown (%)": ((port[col] / port[col].cummax()) - 1).min() * 100}
-perf = {"Portfolio": metrics("Portfolio", "VN-Index")}
+perf = {"Portfolio": metrics("Portfolio", PB)}
 perf["Portfolio"]["Jensen alpha, lecturer (%)"] = (ear(perf["Portfolio"]["HPR (%)"] / 100) - exp_capm) * 100
 perf["Portfolio"]["Expected return CAPM (%)"] = exp_capm * 100
 perf["Portfolio"]["Beta ex-ante (sum w*beta)"] = beta_p
@@ -62,7 +64,7 @@ stocks = {t: {**metrics(t, "VN30-Index" if t in VN30 else "VN-Index"), "Group": 
               "Weight target": w[t], "Shares": shares[t], "Buy price": px0[t], "End price": h[t].iloc[-1] * 1000,
               "Contribution (pp)": shares[t] * (h[t].iloc[-1] * 1000 - px0[t]) / CAP * 100} for t in TK}
 out = {"config": cfg, "days": days, "trading_days": len(dr), "est_days": len(r), "mu": mu.to_dict(), "vol": dict(zip(TK, vol)),
-       "beta_vni": beta_vni, "beta_group": beta_grp, "corr": r[TK].corr().round(3).to_dict(),
+       "beta_vni": beta_vni, "beta_vn30": beta_vn30, "beta_group": beta_grp, "port_bench": PB, "corr": r[TK].corr().round(3).to_dict(),
        "best_sim": {"weights": w.to_dict(), "Return": best.Return, "Sigma": best.Sigma, "Sharpe": best.Sharpe, "row": int(best.name)},
        "optimum": {"weights": w_opt.round(4).to_dict(), "Return": float(w_opt @ mu.values), "Sigma": float(np.sqrt(w_opt @ cov.values @ w_opt))},
        "min_var_sim": sim.loc[sim.Sigma.idxmin(), ["Return", "Sigma", "Sharpe"]].to_dict(),

@@ -3,7 +3,7 @@
   "VNM",
   "HPG",
   "MWG",
-  "NT2",
+  "MSN",
   "CTG"
  ],
  "rf": 0.0455,
@@ -51,5 +51,6 @@
  ],
  "tag": "",
  "note": "v2: oil & fertilizer excluded (commodity-peak rule), VNM added; max 40% per stock (group decision 02/12/2026)",
- "max_weight": 0.4
+ "max_weight": 0.4,
+ "port_bench": "VN30-Index"
 }

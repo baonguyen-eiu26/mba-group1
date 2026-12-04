@@ -29,6 +29,9 @@ IDX = ["VNINDEX", "VN30"]
 COLS = TK + IDX
 VN30_MEMBERS = set(TK) & set(_CFG["vn30"])
 NAMES = {"VNINDEX": "VN-Index", "VN30": "VN30-Index"}
+PB = _CFG.get("port_bench", "VN-Index")  # benchmark of the whole portfolio
+PB30 = PB == "VN30-Index"
+PB_SHORT = "VN30" if PB30 else "VNI"
 
 # ---------------------------------------------------------------- data
 est = pd.read_csv(os.path.join(HERE, "prices_estimation_2023-10_2026-09.csv"), index_col=0, parse_dates=True)[COLS]
@@ -110,7 +113,7 @@ lines = [
     ("Mục đích", "Tệp Excel này tái hiện toàn bộ tính toán của mô hình Python để giảng viên kiểm tra từng bước: mọi con số (trừ giá gốc và 3.500 bộ tỷ trọng cố định) đều là công thức Excel."),
     ("Dữ liệu", f"Giá đóng cửa ngày (nghìn VND) của " + ", ".join(TK) + ", VN-Index, VN30-Index. Giai đoạn ước lượng 02/10/2023 – 30/09/2026; giai đoạn nắm giữ 01/10/2026 – 30/11/2026. Nguồn: {src_note}."),
     ("Tham số", "Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất 08/2026, Báo Đấu Thầu 17/09/2026); Rm − Rf = 3,90% (Damodaran, phần bù rủi ro quốc gia Việt Nam, 01/2026); vốn 200.000.000 VND; 252 ngày giao dịch/năm."),
-    ("", "Nhóm chỉ số: " + ", ".join(t for t in TK if t in VN30_MEMBERS) + " thuộc VN30 → so với VN30-Index; " + (", ".join(t for t in TK if t not in VN30_MEMBERS) or "không có mã nào") + " không thuộc VN30 → so với VN-Index; danh mục → so với VN-Index."),
+    ("", "Nhóm chỉ số: " + ", ".join(t for t in TK if t in VN30_MEMBERS) + " thuộc VN30 → so với VN30-Index; " + (", ".join(t for t in TK if t not in VN30_MEMBERS) or "không có mã nào") + " không thuộc VN30 → so với VN-Index; danh mục → so với " + PB + (" (khách hàng yêu cầu mọi mã thuộc VN30 để dùng một benchmark)." if PB30 else ".")),
     ("", ""),
     ("CÁC BƯỚC", ""),
     ("Bước 1 – Inputs", "Tham số đặt tên: Rf, MRP, Capital, Days252 (ô màu vàng)."),
@@ -128,18 +131,18 @@ lines = [
     ("Lợi nhuận năm", "μ = (1 + lợi nhuận TB ngày)^252 − 1"),
     ("Độ lệch chuẩn năm", "σ_năm = σ_ngày × √252   (σ_ngày = STDEV.S)"),
     ("Hiệp phương sai năm", "Cov_năm(i,j) = COVARIANCE.S(r_i, r_j) × 252;   tương quan = CORREL(r_i, r_j)"),
-    ("Beta", "β_i = SLOPE(r_i, r_VN-Index)"),
+    ("Beta", "β_i = SLOPE(r_i, r_VN-Index) (dòng 8) và β_i = SLOPE(r_i, r_chỉ số nhóm) (dòng 10)"),
     ("Tỷ trọng ngẫu nhiên", "w_i = RAND_i / SUM(RAND của cả dòng)  → tổng tỷ trọng = 100%, không bán khống"),
     ("Lợi nhuận danh mục", "R_p = SUMPRODUCT(w, μ)"),
     ("Rủi ro danh mục", "σ_p = SQRT(wᵀ Σ w) = SQRT(Σ_i w_i² σ_i² + 2 Σ_{i<j} w_i w_j Cov_ij)"),
     ("Hệ số Sharpe", "Sharpe = (R_p − Rf) / σ_p;  chọn danh mục có Sharpe lớn nhất trong các danh mục có mỗi tỷ trọng ≤ MaxW = 40% (cột P: IF(MAX(w) <= MaxW; Sharpe; −99), rồi MAX + MATCH + INDEX)"),
-    ("Beta danh mục", "β_p = Σ w_i β_i  (β ước lượng trước 01/10/2026)"),
+    ("Beta danh mục", "β_p = Σ w_i β_i  (β so với " + PB + ", ước lượng trước 01/10/2026)"),
     ("Lợi nhuận kỳ vọng CAPM", "E(R_p) = Rf + β_p × (Rm − Rf)"),
     ("Số cổ phiếu", "Số CP = ROUNDDOWN(Capital × w / giá, 0)  (HOSE cho phép lô lẻ); tiền mặt = Capital − Σ thành tiền"),
     ("Giá trị danh mục", "V_t = Σ số CP_i × giá_i,t × 1000 + tiền mặt"),
     ("HPR", "HPR = V_cuối / V_đầu − 1"),
     ("EAR", "EAR = (1 + HPR)^(365 / số ngày) − 1   (số ngày lịch 01/10 → 30/11 = 60)"),
-    ("σ trong kỳ", "σ_năm = STDEV.S(lợi nhuận ngày) × √252;  β trong kỳ = SLOPE(r_p, r_VN-Index)"),
+    ("σ trong kỳ", "σ_năm = STDEV.S(lợi nhuận ngày) × √252;  β trong kỳ = SLOPE(r_p, r_" + PB + ")"),
     ("Sharpe (đánh giá)", "Sharpe = (EAR − Rf) / σ_năm"),
     ("Treynor", "Treynor = (EAR − Rf) / β trong kỳ"),
     ("Jensen α", "α = EAR − [Rf + β_p × (Rm − Rf)]   (β_p ex-ante trước 01/10/2026 – công thức của giảng viên)"),
@@ -178,7 +181,7 @@ for c in ("A14", "B14", "C14"): ws[c].font, ws[c].fill = HDR_FONT, HDR_FILL
 for i, t in enumerate(TK, start=15):
     put(ws, f"A{i}", t); put(ws, f"B{i}", "VN30" if t in VN30_MEMBERS else "Ngoài VN30")
     put(ws, f"C{i}", "VN30-Index" if t in VN30_MEMBERS else "VN-Index")
-put(ws, "A20", "Danh mục"); put(ws, "C20", "VN-Index")
+put(ws, "A20", "Danh mục"); put(ws, "C20", PB)
 widths(ws, {"A": 36, "B": 16, "C": 18, "D": 90})
 ws.freeze_panes = "A5"
 
@@ -373,7 +376,7 @@ ws = wb.create_sheet("DanhMuc_0110")
 title(ws, "Mua danh mục tại giá đóng cửa 01/10/2026",
       "Tỷ trọng = danh mục Sharpe lớn nhất (MoPhong_CoDinh). Số CP = ROUNDDOWN(Capital × w / giá, 0) – HOSE cho phép giao dịch lô lẻ.")
 hdr(ws, 4, 1, ["Mã CP", "Nhóm", "Chỉ số tham chiếu", "Tỷ trọng mục tiêu w", "Giá 01/10 (nghìn VND)", "Giá (VND)", "Vốn phân bổ (VND)",
-               "Số cổ phiếu", "Thành tiền (VND)", "Tỷ trọng thực tế", "β (VN-Index)", "w × β", "μ năm"])
+               "Số cổ phiếu", "Thành tiền (VND)", "Tỷ trọng thực tế", f"β ({PB})", "w × β", "μ năm"])
 for k, t in enumerate(TK):
     r = 5 + k
     put(ws, f"A{r}", t, bold=True); put(ws, f"B{r}", "VN30" if t in VN30_MEMBERS else "Ngoài VN30")
@@ -385,7 +388,7 @@ for k, t in enumerate(TK):
     put(ws, f"H{r}", f"=ROUNDDOWN(Capital*D{r}/F{r},0)", VND, fill=KEY_FILL)
     put(ws, f"I{r}", f"=H{r}*F{r}", VND)
     put(ws, f"J{r}", f"=I{r}/Capital", PCT)
-    put(ws, f"K{r}", f"=ThongKe!{CL(2+k)}8", NUM4)
+    put(ws, f"K{r}", f"=ThongKe!{CL(2+k)}{10 if PB30 else 8}", NUM4)
     put(ws, f"L{r}", f"=D{r}*K{r}", NUM4)
     put(ws, f"M{r}", f"=ThongKe!{CL(2+k)}5", PCT)
 put(ws, "A10", "Tổng", bold=True)
@@ -414,7 +417,7 @@ title(ws, "Theo dõi danh mục 01/10/2026 → 30/11/2026 và đánh giá hiệu
       "Giá trị danh mục = Σ số CP × giá × 1000 + tiền mặt. Lợi nhuận ngày = P_t/P_{t−1} − 1. Bảng đánh giá ở cột AC trở đi.")
 H0, H1 = 6, 5 + len(hold)            # holding data rows (row H0 = 01/10/2026)
 labels = (["Ngày"] + [f"{t} (nghìn)" for t in TK] + ["VN-Index", "VN30-Index", "Giá trị DM (VND)", "DM (=100)", "VN-Index (=100)", "VN30 (=100)",
-          "r DM", "r VN-Index", "r VN30", *[f"r {t}" for t in TK], "r DM − r VNI", "r VN30 − r VNI", *[f"r {t} − r chỉ số" for t in TK]])
+          "r DM", "r VN-Index", "r VN30", *[f"r {t}" for t in TK], f"r DM − r {PB_SHORT}", "r VN30 − r VNI", *[f"r {t} − r chỉ số" for t in TK]])
 hdr(ws, 5, 1, labels)
 ws["B4"] = "Giá đóng cửa"; ws["I4"] = "Giá trị & chỉ số = 100"; ws["M4"] = "Lợi nhuận ngày"; ws["U4"] = "Chênh lệch so với chỉ số tham chiếu (cho tracking error)"
 for c in ("B4", "I4", "M4", "U4"): ws[c].font = BOLD
@@ -430,7 +433,7 @@ for i, (d, row) in enumerate(hold.iterrows()):
     if r > H0:
         for col, src in zip(range(13, 21), ["I", "G", "H"] + [CL(2 + k) for k in range(5)]):
             ws.cell(r, col, f"={src}{r}/{src}{r-1}-1").number_format = PCT
-        ws.cell(r, 21, f"=M{r}-N{r}").number_format = PCT
+        ws.cell(r, 21, f"=M{r}-{'O' if PB30 else 'N'}{r}").number_format = PCT
         ws.cell(r, 22, f"=O{r}-N{r}").number_format = PCT
         for k, t in enumerate(TK):
             ws.cell(r, 23 + k, f"={CL(16+k)}{r}-{'O' if t in VN30_MEMBERS else 'N'}{r}").number_format = PCT
@@ -441,30 +444,30 @@ def rg(col):
     return f"${col}${a}:${col}${b}"
 
 
-# --- summary: portfolio, VN-Index, VN30-Index (benchmark VN-Index)
+# --- summary: portfolio, VN-Index, VN30-Index (portfolio benchmark = PB)
 SC = "AC"
 hdr(ws, 5, 29, ["Chỉ tiêu", "Danh mục", "VN-Index", "VN30-Index"])
 spec = {  # col letter for (value, return, diff)
     "AD": ("I", "M", "U"), "AE": ("G", "N", None), "AF": ("H", "O", "V")}
 rowsS = ["Chỉ số tham chiếu", "Giá trị đầu 01/10/2026", "Giá trị cuối 30/11/2026", "HPR = V_cuối/V_đầu − 1", "Số ngày (lịch)",
-         "EAR = (1+HPR)^(365/ngày) − 1", "σ năm = STDEV.S × √252", "β trong kỳ = SLOPE(r, r_VNI)", "Sharpe = (EAR − Rf)/σ",
+         "EAR = (1+HPR)^(365/ngày) − 1", "σ năm = STDEV.S × √252", "β trong kỳ = SLOPE(r, r_chỉ số TC)", "Sharpe = (EAR − Rf)/σ",
          "Treynor = (EAR − Rf)/β", "β_p ex-ante = Σ w β (trước 01/10)", "LN kỳ vọng CAPM = Rf + β_p(Rm − Rf)",
-         "Jensen α = EAR − [Rf + β_p(Rm − Rf)]", "Tracking error = STDEV.S(r − r_VNI) × √252", "Information ratio = (EAR − EAR_VNI)/TE"]
+         "Jensen α = EAR − [Rf + β_p(Rm − Rf)]", "Tracking error = STDEV.S(r − r_chỉ số TC) × √252", "Information ratio = (EAR − EAR_chỉ số TC)/TE"]
 for i, lab in enumerate(rowsS):
     put(ws, f"AC{6+i}", lab, bold=True)
 for col, (v, ret, dif) in spec.items():
-    put(ws, f"{col}6", "VN-Index")
+    put(ws, f"{col}6", PB if col == "AD" else "VN-Index")
     put(ws, f"{col}7", f"={v}{H0}", VND if v == "I" else "#,##0.00")
     put(ws, f"{col}8", f"={v}{H1}", VND if v == "I" else "#,##0.00")
     put(ws, f"{col}9", f"={col}8/{col}7-1", PCT, fill=KEY_FILL)
     put(ws, f"{col}10", f"=$A${H1}-$A${H0}", "0")
     put(ws, f"{col}11", f"=(1+{col}9)^(365/{col}10)-1", PCT, fill=KEY_FILL)
     put(ws, f"{col}12", f"=_xlfn.STDEV.S({rg(ret)})*SQRT(Days252)", PCT)
-    put(ws, f"{col}13", f"=SLOPE({rg(ret)},{rg('N')})", NUM4)
+    put(ws, f"{col}13", f"=SLOPE({rg(ret)},{rg('O' if (col == 'AD' and PB30) else 'N')})", NUM4)
     put(ws, f"{col}14", f"=({col}11-Rf)/{col}12", NUM4, fill=KEY_FILL)
     put(ws, f"{col}15", f"=({col}11-Rf)/{col}13", PCT, fill=KEY_FILL)
     put(ws, f"{col}19", f"=_xlfn.STDEV.S({rg(dif)})*SQRT(Days252)" if dif else 0, PCT)
-    put(ws, f"{col}20", f"=({col}11-$AE$11)/{col}19" if dif else "—", NUM4, fill=KEY_FILL if col == "AD" else None)
+    put(ws, f"{col}20", f"=({col}11-${'AF' if (col == 'AD' and PB30) else 'AE'}$11)/{col}19" if dif else "—", NUM4, fill=KEY_FILL if col == "AD" else None)
 put(ws, "AD16", "=DanhMuc_0110!B16", NUM4)
 put(ws, "AD17", "=DanhMuc_0110!B19", PCT)
 put(ws, "AD18", "=AD11-AD17", PCT, fill=KEY_FILL)
@@ -472,7 +475,7 @@ for col in ("AE", "AF"):
     for r in (16, 17, 18): put(ws, f"{col}{r}", "—")
 
 # --- per stock vs own benchmark
-put(ws, "AC22", "Từng cổ phiếu so với chỉ số tham chiếu (VN30 → VN30-Index; NT2 → VN-Index)", bold=True)
+put(ws, "AC22", "Từng cổ phiếu so với chỉ số tham chiếu (mã VN30 → VN30-Index; mã ngoài VN30 → VN-Index)", bold=True)
 hdr(ws, 23, 29, ["Mã CP", "Chỉ số tham chiếu", "Giá mua (VND)", "Giá cuối (VND)", "HPR", "EAR", "HPR chỉ số", "EAR chỉ số",
                  "Vượt trội HPR", "Vượt trội EAR", "σ năm", "β trong kỳ (vs chỉ số TC)", "Sharpe", "Tracking error", "Information ratio",
                  "Số CP", "Đóng góp vào HPR DM"])

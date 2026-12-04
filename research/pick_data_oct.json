@@ -1,5 +1,5 @@
 {
- "intro": "Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên, mỗi mã tối đa 40%. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.",
+ "intro": "Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên, mỗi mã tối đa 40%. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; <b>Phiên bản 3</b>: khách yêu cầu chỉ chọn mã thuộc VN30 để dùng một benchmark là VN30-Index; NT2 (không thuộc VN30) được thay bằng MSN sau khi đối chiếu 7 mã VN30 đạt bộ lọc. tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.",
  "steps": [
   [
    "Bước 1 · Khách hàng",
@@ -19,7 +19,7 @@
   ],
   [
    "Bước 4 · Đánh giá",
-   "rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen (Rf 4,55%, Rm−Rf 3,9% Damodaran), IR; mỗi mã so với chỉ số của nhóm (VN30 hoặc VN-Index)"
+   "rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen (Rf 4,55%, Rm−Rf 3,9% Damodaran), IR; khách yêu cầu chỉ mã VN30, nên danh mục và từng mã đều so với VN30-Index"
   ]
  ],
  "dates": [
@@ -165,7 +165,7 @@
       "news": "Tiêu dùng tăng (bán lẻ 8 tháng +13,3%).",
       "earn": "EPS trung vị ngành +28%.",
       "val": "P/E trung vị 9,1, bằng 0,5 lần trung bình 5 năm.",
-      "risk": "Ngành thay thế dầu khí, được chọn theo quy tắc: ngành có điểm cao nhất còn lại có mã đạt cả kiểm tra P/E trên lợi nhuận bình quân 3 năm → VNM. HAG có cờ đỏ (kiểm toán nghi ngờ khả năng hoạt động liên tục); DBC lãi theo chu kỳ giá heo."
+      "risk": "Ngành thay thế dầu khí, được chọn theo quy tắc: ngành có điểm cao nhất còn lại có mã đạt cả kiểm tra P/E trên lợi nhuận bình quân 3 năm → VNM. HAG có cờ đỏ (kiểm toán nghi ngờ khả năng hoạt động liên tục); DBC lãi theo chu kỳ giá heo. <b>Phiên bản 3</b> thêm MSN (thực phẩm, bán lẻ WinMart, Techcombank) thay NT2; SAB bị loại vì thuế tiêu thụ đặc biệt với bia tăng từ 2027 và kiểm soát nồng độ cồn làm sản lượng giảm."
      },
      "src": [],
      "recent": [
@@ -354,7 +354,7 @@
     {
      "id": "power",
      "n": "Điện",
-     "dec": "Trung lập",
+     "dec": "Theo dõi",
      "ev": [
       [
        "12 tháng",
@@ -386,7 +386,7 @@
       "pol": "<b>Yếu tố: nhu cầu điện tăng theo GDP</b>; EVN có lãi trở lại.",
       "news": "NT2 lãi 6 tháng +60%, đã vượt kế hoạch cả năm.",
       "val": "NT2: P/E 5,1, trung bình 5 năm 19,7.",
-      "risk": "Không có công suất mới; lợi nhuận tăng do hết khấu hao (một lần). Chọn NT2 làm mã phòng thủ (β 0,76). POW loại vì nhiệt điện than (ESG)."
+      "risk": "Không có công suất mới; lợi nhuận tăng do hết khấu hao (một lần). Phiên bản 2 chọn NT2 làm mã phòng thủ (β 0,76). <b>Phiên bản 3:</b> khách yêu cầu chỉ mã VN30; NT2 và POW không thuộc VN30 (GAS thuộc VN30 nhưng là dầu khí), nên ngành điện không còn mã để chọn. POW còn bị loại vì nhiệt điện than (ESG)."
      },
      "src": [],
      "recent": [
@@ -967,8 +967,8 @@
    "short": "Bước 3 · 01/10/2026",
    "t": "Bước 3 · Chọn cổ phiếu và danh mục ngày 01/10/2026",
    "info": "Giá 3 năm 10/2023–9/2026 · BCTC quý 2/2026 · tin đến 30/9/2026",
-   "stockTitle": "5 mã được chọn (mỗi ngành 1 mã có chênh lệch tăng trưởng lớn nhất)",
-   "stockNote": "3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng 2281): lợi nhuận kỳ vọng 17,1%, σ 23,3%, Sharpe 0,54. <b>Tỷ trọng:</b> VNM 6,7%, HPG 17,6%, MWG 33,6%, NT2 3,3%, CTG 38,7%. β danh mục (trước 01/10) = 1,04; lợi nhuận kỳ vọng theo CAPM = 4,55% + 1,04 × 3,9% = 8,62%. Nhóm chốt <b>mỗi mã tối đa 40%</b>: danh mục được chọn là danh mục Sharpe cao nhất trong số các danh mục ngẫu nhiên thỏa giới hạn này (nếu không giới hạn, mô hình dồn gần 80% vào CTG). CTG chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao (22,9%/năm).",
+   "stockTitle": "5 mã được chọn, đều thuộc VN30 (phiên bản 3)",
+   "stockNote": "3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng 2281): lợi nhuận kỳ vọng 17,0%, σ 23,5%, Sharpe 0,53. <b>Tỷ trọng:</b> VNM 6,7%, HPG 17,6%, MWG 33,6%, MSN 3,3%, CTG 38,7%. β danh mục (trước 01/10) = 1,05; lợi nhuận kỳ vọng theo CAPM = 4,55% + 1,05 × 3,9% = 8,63%. Nhóm chốt <b>mỗi mã tối đa 40%</b>: danh mục được chọn là danh mục Sharpe cao nhất trong số các danh mục ngẫu nhiên thỏa giới hạn này (nếu không giới hạn, mô hình dồn gần 80% vào CTG). CTG chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao (22,9%/năm). Chạy lại với 50 seed khác: MSN trung bình 3,0% (0–10,5%), CTG khoảng 38%, MWG khoảng 37%, HPG khoảng 17%, VNM khoảng 5%.",
    "stocks": [
     {
      "t": "VNM",
@@ -1153,73 +1153,85 @@
      ]
     },
     {
-     "t": "NT2",
-     "sec": "Điện · không thuộc VN30",
+     "t": "MSN",
+     "sec": "Thực phẩm, bán lẻ (thay NT2) · VN30",
      "dec": "Chọn",
      "m": {
-      "pe": 5.1,
-      "pe5": 19.7,
-      "pb": 1.27,
-      "roe": 25.9,
-      "eps": 160.3,
+      "pe": 15.0,
+      "pe5": 72.2,
+      "pb": 2.65,
+      "roe": 15.3,
+      "eps": 149.0,
       "npl": null,
-      "de": 0.33,
-      "liq": 11.0,
-      "beta": 0.76,
-      "k": 7.5,
-      "gp": 4.2,
-      "gs": 21.7,
+      "de": 1.4,
+      "liq": 293.0,
+      "beta": 1.04,
+      "k": 8.6,
+      "gp": 8.3,
+      "gs": 14.6,
       "w": 3.3
      },
      "r": {
-      "val": "P/E 5,1 so với trung bình 5 năm 19,7; cổ tức đều. k = 4,55% + β 0,76 × 3,9% = 7,5%. Với P/E 5,1 và tỷ lệ chi trả 16%, thị trường đang định giá mức tăng trưởng g ≈ 4,2%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 21,7%). P/E chỉ bằng 0,26 lần trung bình 5 năm.",
-      "qual": "ROE 26%; hợp đồng bán điện với EVN và mua khí đến 2036.",
-      "growth": "Lợi nhuận tăng do khấu hao 6 tháng giảm từ 343,5 tỷ xuống 76,5 tỷ: tăng một lần, không có công suất mới.",
-      "risk": "<b>Thận trọng:</b> g thấp; mã được chọn chủ yếu vì định giá rất thấp và β thấp (phòng thủ)."
+      "val": "P/E 15,0 so với trung bình 5 năm 72,2; tính trên lợi nhuận bình quân 3 năm là 28,2, vẫn thấp hơn trung bình 5 năm. k = 4,55% + β 1,04 × 3,9% = 8,6%. Với P/E 15,0 và tỷ lệ chi trả 5%, thị trường đang định giá mức tăng trưởng g ≈ 8,3%/năm, thấp hơn mức công ty có thể tự tài trợ (g = tỷ lệ giữ lại × ROE ≈ 14,6%). P/E chỉ bằng 0,21 lần trung bình 5 năm.",
+      "qual": "ROE 15%; D/E 1,4 (sát ngưỡng 1,5); nợ ròng/EBITDA 2,4 lần; không chia cổ tức tiền mặt. 8 giá mục tiêu CTCK tháng 6–9 từ 75.000 đến 102.000 đồng so với giá khoảng 69.000.",
+      "growth": "Khoảng 60% lợi nhuận từ tiêu dùng, bán lẻ và Techcombank: WinCommerce doanh thu quý 2 +27%, có lãi, mở 1.000–1.500 cửa hàng năm 2026, dự kiến IPO 2028–2029; Masan Consumer lãi 6 tháng +11%, biên ròng khoảng 21%.",
+      "risk": "<b>Thận trọng:</b> khoảng 38% lãi 6 tháng đến từ vonfram (MSR). Giá vonfram tăng do Trung Quốc kiểm soát xuất khẩu, nhu cầu quốc phòng và tích trữ của Mỹ; giá nội địa Trung Quốc đã giảm khoảng 60% từ đỉnh tháng 3, giá ngoài Trung Quốc đi ngang từ tháng 6 nhưng được chính sách giữ ở vùng cao đến 2027. Mô hình Markowitz chỉ cho MSN khoảng 3% vì lợi nhuận lịch sử 3 năm thấp (0,6%/năm)."
      },
      "src": [],
      "recent": [
       {
-       "date": "27/09/2026",
-       "fact": "MBS dự báo LN ròng quý 3 khoảng 270 tỷ (+26%) nhờ sản lượng +21%, có thể có doanh thu bù Qc và lãi tiền gửi.",
-       "source": "Doanh nhân – Báo Pháp luật",
-       "url": "https://doanhnhan.baophapluat.vn/nganh-dien-quy-iii-pow-nt2-but-pha-manh-ree-duy-tri-da-tang-truong.html"
+       "date": "30/09/2026",
+       "fact": "Mirae khuyến nghị MUA, giá mục tiêu 89.200 đồng; trước đó BSC MUA MẠNH 98.900 (09/09), VDSC MUA 102.200 (08/09), HSBC MUA 110.000 (18/08).",
+       "source": "24HMoney",
+       "url": "https://24hmoney.vn/bao-cao-phan-tich?k=MSN"
       },
       {
-       "date": "19/08/2026",
-       "fact": "Agriseco: mỏ Sư Tử Trắng 2B cấp khí từ cuối 6/2026 (~1,2 tỷ m3/năm từ 2027), El Niño hỗ trợ huy động; dự báo LNST nửa cuối 2026 +15–20%.",
-       "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/dai-gia-dau-khi-boc-hoi-gan-120-ty-loi-nhuan-sau-soat-xet-311424.html"
+       "date": "24/09/2026",
+       "fact": "Elmet (Mỹ) mua 4,99% MSR và ký hợp đồng cung ứng vonfram nhiều năm cho thị trường Mỹ.",
+       "source": "Business Wire",
+       "url": "https://www.businesswire.com/news/home/20260924219797/en/The-Elmet-Group-to-Acquire-4.99-Stake-in-Masan-High-Tech-Materials-and-Enter-Multi-Year-Tungsten-Supply-Partnership-for-the-U.S.-Market"
       },
       {
-       "date": "19/08/2026",
-       "fact": "Sau soát xét, LNTT 6 tháng giảm khoảng 120 tỷ (-16,4%) do điều chỉnh chi phí bảo dưỡng theo hợp đồng dài hạn với Siemens Energy.",
-       "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/dai-gia-dau-khi-boc-hoi-gan-120-ty-loi-nhuan-sau-soat-xet-311424.html"
+       "date": "04/09/2026",
+       "fact": "Giá APT Trung Quốc thấp hơn đỉnh tháng 3 khoảng 60%; giá ngoài Trung Quốc đi ngang 2.900–3.100 USD/mtu từ tháng 4.",
+       "source": "SMM",
+       "url": "https://news.metal.com/newscontent/104099018-smm-tungsten-analysis-global-tungsten-markets-quintuple-dilemma-smelting-capacity-bottleneck-at-the-core"
       },
       {
-       "date": "12/08/2026",
-       "fact": "Khấu hao 6 tháng chỉ còn 76,5 tỷ (cùng kỳ 343,5 tỷ) do tài sản đã khấu hao hết (~8.353 tỷ nguyên giá) – lợi nhuận tăng mang tính cấu trúc.",
-       "source": "Nhà Đầu Tư",
-       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+       "date": "18/08/2026",
+       "fact": "Nợ ròng/EBITDA 2,4 lần cuối quý 2/2026 (2,7 lần cuối 2025); HSBC nêu rủi ro chính là biến động giá vonfram.",
+       "source": "LSVN",
+       "url": "https://lsvn.vn/hsbc-nang-gia-muc-tieu-msn-len-110-000-dong-cp-a177716.html"
       },
       {
-       "date": "12/08/2026",
-       "fact": "Lấy ý kiến cổ đông Phụ lục 13 hợp đồng khí với PV GAS, bổ sung mỏ Hải Thạch–Mộc Tinh (8,88 tỷ Sm3 gia tăng 2026–2039, giá miệng giếng 7,38 USD/MMBTU, +2%/năm); nguồn khí cũ cạn khoảng 2030.",
-       "source": "Nhà Đầu Tư",
-       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+       "date": "29/07/2026",
+       "fact": "WinCommerce quý 2 doanh thu 11.629 tỷ (+27,4%), lãi 142 tỷ, tổng 5.141 cửa hàng; tăng trưởng cùng cửa hàng 11–14% bốn quý liền; mục tiêu mở 1.000–1.500 cửa hàng năm 2026.",
+       "source": "VCCI",
+       "url": "https://vcci.com.vn/tin-tuc/lai-quy-ii-lap-ky-luc-masan-de-xuat-nang-muc-tieu-loi-nhuan-nam-2026-them-toi-46"
       },
       {
-       "date": "12/08/2026",
-       "fact": "6 tháng sản lượng 2,141 tỷ kWh (+56,4%), Qc 1,87 tỷ kWh; doanh thu 4.996 tỷ (+42,4%), LNST 583 tỷ (+60,5%), vượt kế hoạch cả năm 430 tỷ.",
-       "source": "Nhà Đầu Tư",
-       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+       "date": "28/07/2026",
+       "fact": "Masan Consumer 6 tháng doanh thu 15.637 tỷ (+13,6%), lãi 3.284 tỷ (+10,9%), biên ròng khoảng 21%.",
+       "source": "Thời báo Tài chính VN",
+       "url": "https://thoibaotaichinhvietnam.vn/doanh-thu-quy-ii-cua-masan-consumer-dat-tren-7-100-ty-dong-loi-nhuan-tang-hon-10-201288.html"
       },
       {
-       "date": "12/08/2026",
-       "fact": "Giá bán bình quân giảm 8,9% còn ~2.334 đồng/kWh trong khi giá khí đầu vào tăng 4,4% lên ~9,98 USD/MMBTU; phụ thuộc huy động của EVN/thị trường.",
-       "source": "Nhà Đầu Tư",
-       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
+       "date": "27/07/2026",
+       "fact": "Quý 2/2026 doanh thu 28.118 tỷ (+54%), LNST khoảng 3.800 tỷ; 6 tháng LNST 5.773 tỷ (gấp 2,2 lần); nâng mục tiêu LNST 2026 lên 10.000–11.500 tỷ.",
+       "source": "Báo Pháp Luật",
+       "url": "https://doanhnhan.baophapluat.vn/masan-group-msn-bao-lai-ky-luc-3-800-ty-dong-quy-ii-2026-tu-tin-nang-chi-tieu-kinh-doanh-ca-nam.html"
+      },
+      {
+       "date": "27/07/2026",
+       "fact": "MSR đóng góp doanh thu 8.138 tỷ nhờ giá vonfram tăng mạnh (khoảng 38% lãi hợp nhất 6 tháng); chi phí bán hàng và QLDN quý 2 có giá trị dương bất thường; hoạt động tài chính lỗ ròng hơn 1.300 tỷ.",
+       "source": "24HMoney",
+       "url": "https://24hmoney.vn/news/masan-group-msn-loi-nhuan-quy-2-2026-but-pha-nho-mang-vonfram-va-ngan-hang-ban-lanh-dao-nang-manh-ke-hoach-nam-c30a2812533.html"
+      },
+      {
+       "date": "24/04/2026",
+       "fact": "ĐHĐCĐ: WinCommerce mục tiêu lãi khoảng 1.000 tỷ năm 2026, khoảng 6.000 cửa hàng cuối 2026 và 13.000 cửa hàng năm 2030; không chia cổ tức năm 2025.",
+       "source": "Báo Pháp Luật",
+       "url": "https://doanhnhan.baophapluat.vn/dhdcd-masan-msn-2026-trinh-lang-he-dieu-hanh-tieu-dung-wincommerce-tu-tin-mang-ve-1-000-ty-dong-loi-nhuan.html"
       }
      ]
     },
@@ -1325,6 +1337,26 @@
     {
      "t": "DCM, DPM",
      "why": "Lợi nhuận quý 2 tăng nhờ giá urê đỉnh tháng 5; đến tháng 8 giá urê đã giảm 45–60%."
+    },
+    {
+     "t": "NT2 (phiên bản 2 có chọn)",
+     "why": "Không thuộc VN30; khách yêu cầu mọi mã thuộc VN30 để chỉ dùng một benchmark."
+    },
+    {
+     "t": "SAB (ứng viên VN30)",
+     "why": "Không có công suất mới; thuế tiêu thụ đặc biệt với bia tăng từ 01/01/2027 (65% lên 90% năm 2031); xử phạt nồng độ cồn làm sản lượng quý 2 giảm, lợi nhuận quý 2 −3%."
+    },
+    {
+     "t": "BID, VIB, SHB (ứng viên VN30)",
+     "why": "BID: nợ nhóm 3 tăng 168%, bao phủ nợ xấu còn 76%, pha loãng lớn. VIB: nợ xấu vay mua nhà tăng, bao phủ 44%, CTCK hạ giá mục tiêu. SHB: thu nhập lãi thuần −17%, phát hành 750 triệu cổ phiếu. Thêm ngân hàng cũng làm danh mục dồn vào ngân hàng cùng CTG."
+    },
+    {
+     "t": "GVR (ứng viên VN30)",
+     "why": "36–43% lợi nhuận trước thuế từ đền bù đất và thanh lý vườn cây; Nhà nước nắm 96,77% và sẽ thoái vốn; giá tăng trần theo tin thoái vốn 07/08."
+    },
+    {
+     "t": "FPT (ứng viên VN30)",
+     "why": "Lợi nhuận lõi vẫn tăng nhưng ngành CNTT đã bị tránh (lo ngại AI thay thế gia công phần mềm); khối ngoại bán ròng mạnh, giá ở đáy 2,5 năm."
     }
    ],
    "newsTitle": "Tin 2026 trước ngày đầu tư (dự án, kết quả, cờ đỏ)"
@@ -1333,23 +1365,23 @@
    "id": "o3",
    "short": "Bước 4 · 30/11/2026",
    "t": "Bước 4 · Rà soát và đánh giá sau 2 tháng (30/11/2026)",
-   "info": "41 phiên, 60 ngày · benchmark danh mục: VN-Index · từng mã so với chỉ số nhóm",
+   "info": "41 phiên, 60 ngày · benchmark danh mục và từng mã: VN30-Index (khách yêu cầu chỉ mã VN30)",
    "macroTitle": "Kết quả và rà soát",
    "macro": [
     {
-     "x": "<b>Kết quả:</b> 200 triệu ngày 01/10 còn 198,2 triệu ngày 30/11 (HPR −0,9%; quy năm EAR −5,4%). VN-Index −5,5%, VN30-Index −6,8%."
+     "x": "<b>Kết quả:</b> 200 triệu ngày 01/10 còn 197,1 triệu ngày 30/11 (HPR −1,4%; quy năm EAR −8,4%). VN-Index −5,5%, VN30-Index −6,8%."
     },
     {
-     "x": "<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe −0,57 (VN-Index −2,01); Treynor −13,0%; Jensen's alpha = EAR − [4,55% + 1,04 × 3,9%] = −14,0%; Information ratio 1,93."
+     "x": "<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe −0,74 (VN30-Index −2,42); Treynor −13,9%; Jensen's alpha = EAR − [4,55% + 1,05 × 3,9%] = −17,1%; Information ratio 3,10."
     },
     {
-     "x": "<b>Từng mã:</b> VNM −3,7% (chỉ số nhóm −6,8%); HPG 0,0% (chỉ số nhóm −6,8%); MWG −2,7% (chỉ số nhóm −6,8%); NT2 11,7% (chỉ số nhóm −5,5%); CTG −0,3% (chỉ số nhóm −6,8%). Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."
+     "x": "<b>Từng mã:</b> VNM −3,7% (chỉ số nhóm −6,8%); HPG 0,0% (chỉ số nhóm −6,8%); MWG −2,7% (chỉ số nhóm −6,8%); MSN −4,5% (chỉ số nhóm −6,8%); CTG −0,3% (chỉ số nhóm −6,8%). Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."
     },
     {
-     "x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."
+     "x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, MSN vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."
     },
     {
-     "x": "<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục vượt VN-Index 4,6 điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. Giới hạn 40% mỗi mã giúp giảm rủi ro tập trung, nhưng 2 mã lớn nhất vẫn chiếm 72,3% danh mục, nên cần theo dõi sát. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."
+     "x": "<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục vượt VN30-Index 5,4 điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. Giới hạn 40% mỗi mã giúp giảm rủi ro tập trung, nhưng 2 mã lớn nhất vẫn chiếm 72,3% danh mục, nên cần theo dõi sát. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027), MWG (Bách Hóa Xanh), MSN (WinCommerce, giá vonfram)."
     }
    ],
    "macroRecent": [
@@ -1662,41 +1694,65 @@
      ]
     },
     {
-     "t": "NT2",
-     "sec": "so với VN-Index",
+     "t": "MSN",
+     "sec": "so với VN30-Index",
      "dec": "Giữ",
      "m": {
       "w": 3.3
      },
      "r": {
-      "val": "Mua 314 cổ phiếu giá 21.037 đ; giá 30/11: 23.500 đ.",
-      "growth": "Lợi nhuận 2 tháng 11,7% so với VN-Index −5,5%; đóng góp 0,39 điểm % vào danh mục."
+      "val": "Mua 93 cổ phiếu giá 70.900 đ; giá 30/11: 67.700 đ.",
+      "growth": "Lợi nhuận 2 tháng −4,5% so với VN30-Index −6,8%; đóng góp −0,15 điểm % vào danh mục."
      },
      "src": [],
      "recent": [
       {
-       "date": "12/11/2026",
-       "fact": "Quý 3 LNST ~419 tỷ (+95%), 9 tháng 906 tỷ, gấp 2,1 lần kế hoạch (21/10); ACBS (12/11) dự báo LNST 2027 giảm ~18% còn 1.306 tỷ do đại tu lớn, giá mục tiêu 28.100 đồng.",
-       "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
+       "date": "24/11/2026",
+       "fact": "Giá APT khoảng 2.650 USD/mtu, giảm từ kỷ lục khoảng 3.100 vào tháng 7.",
+       "source": "CafeF (dẫn Argus)",
+       "url": "https://cafef.vn/gia-vonfram-ghi-nhan-tin-hieu-moi-trien-vong-nao-cho-masan-high-tech-materials-188261118205717562.chn"
       },
       {
-       "date": "12/11/2026",
-       "fact": "ACBS khuyến nghị MUA, giá mục tiêu 28.100 đồng; dự báo LNST 2026 1.591 tỷ (+41%) nhưng 2027 giảm khoảng 18% còn 1.306 tỷ do đại tu lớn; cổ tức dự kiến 1.500 đồng/cp (lợi suất khoảng 6,2%).",
+       "date": "17/11/2026",
+       "fact": "Khối ngoại mua ròng khoảng 8 triệu cổ phiếu MSN (gần 540 tỷ đồng) từ đầu tháng 11, lũy kế năm khoảng 3.260 tỷ; giá đóng cửa 17/11 là 71.700 đồng, thấp hơn đầu năm khoảng 15%.",
        "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
+       "url": "https://nguoiquansat.vn/tien-ngoai-vao-masan-msn-328681.html"
       },
       {
-       "date": "12/11/2026",
-       "fact": "ACBS lưu ý khấu hao giảm 78% giúp biên lợi nhuận cải thiện mạnh và còn khoảng 177 tỷ đồng lãi tỷ giá chưa ghi nhận cần theo dõi.",
+       "date": "17/11/2026",
+       "fact": "Ngày 9/11 Masan ký MoU với Sojitz (Nhật Bản): Sojitz dự kiến mua 5% cổ phần MSR với giá không thấp hơn giá Elmet (Mỹ) đã đầu tư, và phân phối vonfram, florit của MSR tại Nhật.",
        "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
+       "url": "https://nguoiquansat.vn/tien-ngoai-vao-masan-msn-328681.html"
       },
       {
-       "date": "21/10/2026",
-       "fact": "Quý III/2026 doanh thu khoảng 2.807 tỷ (+46%), LNST khoảng 419 tỷ (+95%); 9 tháng doanh thu 7.803 tỷ (95% kế hoạch), LNST trên 906 tỷ, gấp 2,1 lần kế hoạch năm 430 tỷ.",
-       "source": "Báo Pháp Luật",
-       "url": "https://doanhnhan.baophapluat.vn/dien-luc-dau-khi-nhon-trach-2-nt2-bao-lai-9-thang-tang-manh-57-vuot-xa-ke-hoach-nam.html"
+       "date": "15/11/2026",
+       "fact": "Agriseco khuyến nghị tăng tỷ trọng, giá mục tiêu 84.000 đồng/cp (+18%), dựa trên mở rộng WinCommerce, giá vonfram phục hồi và kế hoạch chuyển YETSL lên HOSE năm 2027.",
+       "source": "24hmoney",
+       "url": "https://24hmoney.vn/news/lo-dien-6-co-phieu-dang-chu-y-ngay-16-11-mot-ma-ban-le-gay-chu-y-voi-muc-sinh-loi-ky-vong-64-9-c1a2858632.html"
+      },
+      {
+       "date": "28/10/2026",
+       "fact": "WinCommerce quý 3/2026 doanh thu 12.775 tỷ đồng (+21,2%), LNST 325 tỷ (+86%), biên ròng 2,5%; 9 tháng LNST 670 tỷ (gấp 2,8 lần), mở ròng 894 điểm, tổng 5.486 cửa hàng.",
+       "source": "CafeF",
+       "url": "https://cafef.vn/wincommerce-lai-670-ty-dong-sau-9-thang-mo-rong-quy-mo-cung-loi-nhuan-1882610280812025.chn"
+      },
+      {
+       "date": "27/10/2026",
+       "fact": "Masan quý 3/2026 doanh thu 36.981 tỷ đồng (+74,7%), LNST 4.552 tỷ (gấp 2,4 lần), LNST cổ đông 3.671 tỷ (gấp 3); 9 tháng LNST 10.325 tỷ, vượt kế hoạch cơ sở 10.000 tỷ.",
+       "source": "Diễn đàn Doanh nghiệp",
+       "url": "https://diendandoanhnghiep.vn/masan-ket-qua-tich-cuc-quy-iii-2026-den-tu-dau-10186639.html"
+      },
+      {
+       "date": "27/10/2026",
+       "fact": "MSR hưởng lợi giá APT tăng, mục tiêu sản lượng vonfram khoảng 6.000 tấn năm 2026 và 8.000 tấn năm 2027; Nợ/EBITDA hợp nhất 2,4 lần, dòng tiền tự do 10.794 tỷ (+16%).",
+       "source": "Diễn đàn Doanh nghiệp",
+       "url": "https://diendandoanhnghiep.vn/masan-ket-qua-tich-cuc-quy-iii-2026-den-tu-dau-10186639.html"
+      },
+      {
+       "date": "22/10/2026",
+       "fact": "Quý 3/2026 lợi nhuận Masan tăng hơn gấp đôi; WinCommerce lãi 325 tỷ (+86%), tổng 5.486 cửa hàng.",
+       "source": "VietnamNews",
+       "url": "https://vietnamnews.vn/economy/1802648/masan-s-earnings-more-than-double-in-q3.html"
       }
      ]
     },
@@ -1768,7 +1824,7 @@
    "macroTitle": "So sánh các phiên bản và bài học",
    "macro": [
     {
-     "x": "<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → 171,5 triệu (−14,3%), Sharpe −2,91, IR −1,59. <b>Phiên bản 2 (thay BSR bằng VNM, mỗi mã tối đa 40%):</b> → 198,2 triệu (−0,9%), Sharpe −0,57, IR 1,93. VN-Index −5,5%. Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."
+     "x": "<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → 171,5 triệu (−14,3%), Sharpe −2,91, IR −1,59. <b>Phiên bản 2 (thay BSR bằng VNM, mỗi mã tối đa 40%):</b> → 198,2 triệu (−0,9%), IR so với VN-Index 1,93. <b>Phiên bản 3 (chỉ mã VN30, MSN thay NT2):</b> → 197,1 triệu (−1,4%), Sharpe −0,74, IR so với VN30-Index 3,10. VN-Index −5,5%, VN30-Index −6,8%. Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."
     },
     {
      "x": "<b>Vì sao BSR giảm 24%:</b> ngày 15/10 BSR công bố lợi nhuận quý 3 sơ bộ giảm 9% so với quý 2 và định hướng biên lọc dầu 2027 thấp hơn khoảng 30%; từ 02/11 kỳ vọng đàm phán Mỹ–Iran kéo Brent giảm mạnh; cổ phiếu dầu khí đã tăng khoảng 40% từ cuối tháng 7 nên bị chốt lời; PVN phải thoái tối thiểu 2,13% BSR trước 11/3/2027 (nguồn cung cổ phiếu)."
@@ -1895,7 +1951,7 @@
     },
     {
      "t": "VNM",
-     "sec": "Phiên bản 2 · so với VN30-Index",
+     "sec": "Phiên bản 3 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
       "w": 6.8,
@@ -1912,7 +1968,7 @@
     },
     {
      "t": "HPG",
-     "sec": "Phiên bản 2 · so với VN30-Index",
+     "sec": "Phiên bản 3 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
       "w": 17.6,
@@ -1966,7 +2022,7 @@
     },
     {
      "t": "MWG",
-     "sec": "Phiên bản 2 · so với VN30-Index",
+     "sec": "Phiên bản 3 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
       "w": 33.6,
@@ -2019,62 +2075,25 @@
      ]
     },
     {
-     "t": "NT2",
-     "sec": "Phiên bản 2 · so với VN-Index",
+     "t": "MSN",
+     "sec": "Phiên bản 3 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
       "w": 3.3,
-      "beta": 0.76
+      "beta": 1.02
      },
      "r": {
-      "val": "Giá mua 01/10: 21.037 đ; giá 02/12: 22.950 đ (9.1%).",
-      "growth": "Phần do thị trường (β × chỉ số nhóm −4,5%): −3,4%; <b>phần riêng của mã: 12,5%</b> (dương = đúng như phân tích, âm = có thông tin đã bỏ sót).",
-      "news": "NT2 tăng (không giảm) khoảng 11,7%: kết quả quý III (419 tỷ, +95%) vượt xa dự báo nhờ khấu hao giảm mạnh, sản lượng Qc được giao cao và lãi tiền gửi; ACBS liên tục khuyến nghị MUA (12/11, 17/11) với lợi suất cổ tức khoảng 6,2%, làm NT2 trở thành cổ phiếu phòng thủ khi nhóm dầu khí và thị trường giảm. Đỉnh 17/11 trùng ngày ACBS nhắc lại khuyến nghị; sau đó cổ phiếu chịu chung áp lực thị trường (26/11).",
-      "risk": "<b>Có thể thấy trước 01/10:</b> Một phần: trước 30/09 đã biết khấu hao giảm mạnh, LNST 6 tháng vượt kế hoạch năm và El Niño hỗ trợ (MBS 27/09 dự báo quý III +26%), nhưng mức vượt dự báo (+95%) là bất ngờ. Nhóm đã đánh giá đúng hướng nhưng tỷ trọng 3,3% quá nhỏ để tạo khác biệt."
+      "val": "Giá mua 01/10: 70.900 đ; giá 02/12: 68.200 đ (−3.8%).",
+      "growth": "Phần do thị trường (β × chỉ số nhóm −6,2%): −6,4%; <b>phần riêng của mã: 2,5%</b> (dương = đúng như phân tích, âm = có thông tin đã bỏ sót).",
+      "news": "",
+      "risk": ""
      },
      "src": [],
-     "recent": [
-      {
-       "date": "17/11/2026",
-       "fact": "ACBS nhắc lại MUA (bài cho phiên 18/11): sản lượng quý III khoảng 1,2 tỷ kWh (+47%), khấu hao -78%, lãi tiền gửi +88%; 9 tháng sản lượng +53% nhờ Qc được giao cao hơn dự kiến; cảnh báo 2027 LNST -18% do đại tu.",
-       "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-18-11-kdh-hdg-nt2-328733.html"
-      },
-      {
-       "date": "12/11/2026",
-       "fact": "ACBS khuyến nghị MUA, giá mục tiêu 28.100 đồng; dự báo LNST 2026 1.591 tỷ (+41%), cổ tức 2026 dự kiến 1.500 đồng/cp (lợi suất khoảng 6,2%); còn khoảng 177 tỷ lãi tỷ giá chưa ghi nhận.",
-       "source": "Người Quan Sát",
-       "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-12-11-tpb-pvt-nt2-327604.html"
-      },
-      {
-       "date": "25/10/2026",
-       "fact": "El Niño mạnh đến rất mạnh (xác suất khoảng 93%); dòng chảy về hồ sông Đà dự báo thấp 10–30%, hỗ trợ nhu cầu huy động nhiệt điện, điện khí.",
-       "source": "24hMoney",
-       "url": "https://24hmoney.vn/news/el-nio-tac-dong-the-nao-den-can-bang-cung-cau-dien-c27a2849531.html?from_source=social"
-      },
-      {
-       "date": "21/10/2026",
-       "fact": "Quý III doanh thu khoảng 2.807 tỷ (+46%), LNST khoảng 419 tỷ (+95%) – vượt xa dự báo 270 tỷ của MBS; 9 tháng LNST trên 906 tỷ, gấp 2,1 lần kế hoạch năm.",
-       "source": "Báo Pháp Luật",
-       "url": "https://doanhnhan.baophapluat.vn/dien-luc-dau-khi-nhon-trach-2-nt2-bao-lai-9-thang-tang-manh-57-vuot-xa-ke-hoach-nam.html"
-      },
-      {
-       "date": "27/09/2026",
-       "fact": "MBS dự báo LN ròng quý III của NT2 khoảng 270 tỷ (+26%) nhờ sản lượng +21%, có thể có doanh thu bù Qc và lãi tiền gửi.",
-       "source": "Doanh nhân - Báo Pháp luật (MBS)",
-       "url": "https://doanhnhan.baophapluat.vn/nganh-dien-quy-iii-pow-nt2-but-pha-manh-ree-duy-tri-da-tang-truong.html"
-      },
-      {
-       "date": "12/08/2026",
-       "fact": "6 tháng sản lượng 2,141 tỷ kWh (+56,4%), LNST 583 tỷ (+60,5%), vượt kế hoạch năm 430 tỷ; khấu hao 6 tháng chỉ 76,5 tỷ (cùng kỳ 343,5 tỷ) do tài sản đã khấu hao hết.",
-       "source": "Nhà Đầu Tư",
-       "url": "https://nhadautu.vn/san-luong-va-loi-nhuan-tang-manh-nt2-tim-them-nguon-khi-moi-d106917.html"
-      }
-     ]
+     "recent": []
     },
     {
      "t": "CTG",
-     "sec": "Phiên bản 2 · so với VN30-Index",
+     "sec": "Phiên bản 3 · so với VN30-Index",
      "dec": "Giữ",
      "m": {
       "w": 38.7,

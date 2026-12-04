@@ -13,6 +13,7 @@ OUT = sys.argv[1]
 PK = json.load(open(os.path.join(R, "pick_data_oct.json"), encoding="utf-8"))
 S = json.load(open(os.path.join(A, "oct_summary.json")))
 V1 = json.load(open(os.path.join(A, "oct_summary_v1_BSR.json")))
+V2 = json.load(open(os.path.join(A, "oct_summary_v2_NT2.json")))
 KG = pd.read_csv(os.path.join(A, "pe_kg_o2026.csv"), index_col=0)
 SC = pd.read_csv(os.path.join(A, "top200_screen_o2026.csv"), index_col=0)
 PM = pd.read_csv(os.path.join(A, "postmortem_stocks.csv"), index_col=0)
@@ -119,7 +120,7 @@ table([["Hạng mục", "Nội dung"],
        ["Thông tin dùng để chọn", "Tin năm 2026 đến 30/9/2026 (ưu tiên tháng 6–9); tin 2025 chỉ dùng khi thiếu. BCTC quý 2/2026. Giá 3 năm 10/2023–9/2026."],
        ["Số mã, tỷ trọng", "Tối đa 5 mã; **mỗi mã tối đa 40%**; chọn danh mục Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên (cách file Excel Week 5)."],
        ["Thông số", "Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất tháng 8/2026); Rm − Rf = 3,9% (Damodaran, Country Risk Premium Việt Nam, 01/2026)."],
-       ["Benchmark", "Danh mục so với VN-Index; từng mã so với chỉ số nhóm của mã (VN30-Index nếu thuộc VN30, VN-Index nếu không)."],
+       ["Benchmark", "Một benchmark duy nhất: VN30-Index (khách hàng yêu cầu mọi mã thuộc VN30). Danh mục và từng mã đều so với VN30-Index; VN-Index chỉ để tham khảo."],
        ["Sản phẩm", "Báo cáo Word ≤ 10 trang (tiếng Anh, Arial 12, giãn dòng 1,15, A4) → dashboard Streamlit (có trang Cách tính giống Excel) → slide PowerPoint."]],
       [3.6, 13.4], size=9)
 
@@ -129,10 +130,10 @@ table([["Bước", "Làm gì", "Dữ liệu / công cụ", "Kết quả", "Trạ
        ["2 · Thị trường → ngành", "Chọn 3–5 yếu tố vĩ mô / thị trường tài chính; mỗi yếu tố dẫn tới ngành hưởng lợi trực tiếp; loại ngành rủi ro.", "Tin 2026 đến 30/9; quét top 200 mã theo ngành (đà giá, EPS, P/E so lịch sử, ROE)", "6 ngành chọn, các ngành tránh (bảng tin ở phần 5)", "Xong, chờ góp ý"],
        ["3a · Chọn mã", "Trong mỗi ngành: lọc chất lượng (EPS > 0, ROE ≥ 10%, thanh khoản ≥ 10 tỷ, nợ xấu ≤ 3%, D/E ≤ 1,5); P/E theo k − g; P/E trên lợi nhuận bình quân 3 năm; dự án thật; cờ đỏ.", "BCTC quý 2/2026 (VNDirect); tin từng mã; giá mục tiêu CTCK", "5 mã (bảng ở phần 4)", "Xong, chờ góp ý"],
        ["3b · Danh mục", "3.500 danh mục tỷ trọng ngẫu nhiên; chọn Sharpe cao nhất với mỗi mã ≤ 40%; tính β danh mục, lợi nhuận kỳ vọng CAPM; số cổ phiếu mua.", "File Excel BUS520_Group01_DanhMuc_01-10-2026.xlsx", "Tỷ trọng, đường biên", "Xong"],
-       ["4 · Đánh giá", "Rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen's alpha (Rf + β × 3,9%), Information ratio; từng mã so với chỉ số nhóm; khuyến nghị 22 tháng còn lại.", "Giá 01/10–30/11/2026", "Bảng chỉ số, biểu đồ so với VN-Index", "Xong"],
+       ["4 · Đánh giá", "Rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen's alpha (Rf + β × 3,9%), Information ratio; từng mã so với chỉ số nhóm; khuyến nghị 22 tháng còn lại.", "Giá 01/10–30/11/2026", "Bảng chỉ số, biểu đồ so với VN30-Index", "Xong"],
        ["4b · Hậu kiểm", "Tách lãi/lỗ từng mã: phần do thị trường và phần riêng; tìm thông tin đã bỏ sót; rút bài học.", "Giá đến 02/12/2026; tin 10–11/2026", "Bài học, phiên bản 2", "Xong"],
        ["5 · Báo cáo Word", "Viết theo sườn ở phần 3 của tài liệu này.", "Các bảng, biểu đồ đã có", "File nộp", "Chưa làm"],
-       ["6 · Dashboard", "Streamlit: tỷ trọng, 4 chỉ số, đường biên, so với VN-Index, phân tích đóng góp, kịch bản 1–2 biến, trang Cách tính.", "Python, dữ liệu trong repo", "Demo khi thuyết trình", "Chưa làm"],
+       ["6 · Dashboard", "Streamlit: tỷ trọng, 4 chỉ số, đường biên, so với VN30-Index, phân tích đóng góp, kịch bản 1–2 biến, trang Cách tính.", "Python, dữ liệu trong repo", "Demo khi thuyết trình", "Chưa làm"],
        ["7 · Slide", "PowerPoint theo mạch 4 bước; đến phần dashboard thì mở dashboard.", "", "File trình bày", "Chưa làm"]],
       [2.6, 5.6, 3.6, 2.8, 2.4], size=8.5)
 
@@ -160,8 +161,8 @@ OUTLINE = [
    "Bảng tỷ trọng, số cổ phiếu mua ngày 01/10, β danh mục, lợi nhuận kỳ vọng CAPM; biểu đồ đường biên."], "File Excel (sheet ThongKe, MoPhong_CoDinh, BieuDo, DanhMuc_0110); analysis/oct_summary.json"),
  ("5. Monitoring & performance evaluation", "~2 trang", [
    "Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3): khách không đổi mục tiêu, không có cờ đỏ mới → giữ nguyên.",
-   "Bảng HPR, EAR, Sharpe, Treynor, Jensen's alpha, Information ratio của danh mục và VN-Index; biểu đồ giá trị theo ngày so với VN-Index và VN30-Index.",
-   "Từng mã so với chỉ số nhóm (VN30-Index / VN-Index); phân tích đóng góp; tách phần do thị trường và phần riêng của mã.",
+   "Bảng HPR, EAR, Sharpe, Treynor, Jensen's alpha, Information ratio của danh mục và VN30-Index (VN-Index để tham khảo); biểu đồ giá trị theo ngày so với VN30-Index.",
+   "Từng mã so với VN30-Index; phân tích đóng góp; tách phần do thị trường và phần riêng của mã.",
    "Khuyến nghị cho 22 tháng còn lại và các mốc cần theo dõi."], "File Excel sheet TheoDoi; analysis/postmortem_stocks.csv; analysis/oct_value_curves.csv"),
  ("6. Conclusion & lessons", "~0,5 trang", [
    "Lập luận chính; bài học từ hậu kiểm (BSR ở phiên bản 1: lợi nhuận đỉnh chu kỳ, giá mục tiêu CTCK thấp hơn giá mua, cổ phiếu tăng nóng, thoái vốn Nhà nước); giới hạn của phân tích (2 tháng quá ngắn, lợi nhuận lịch sử dẫn dắt tỷ trọng)."], "research/postmortem_news.json"),
@@ -191,7 +192,7 @@ para("Cách đọc: k = Rf + β × 3,9%. “g thị trường định giá” su
 doc.add_heading("4.2 Căn cứ định tính: vì sao chọn, dự án cho tăng trưởng, rủi ro, kết quả 2 tháng", 2)
 rows = [["Mã", "Yếu tố vĩ mô → ngành", "Định giá và chất lượng", "Tăng trưởng (dự án thật)", "Rủi ro / thận trọng", "Kết quả 01/10–30/11 (so với chỉ số nhóm)"]]
 FACT = {"VNM": "Lạm phát, lãi suất, tỷ giá tăng → tiêu dùng thiết yếu (phòng thủ)", "HPG": "Đầu tư công, thuế chống bán phá giá thép cán nóng → thép",
-        "MWG": "Tiêu dùng nội địa tăng, bỏ thuế khoán → bán lẻ", "NT2": "Nhu cầu điện tăng → điện (phòng thủ)", "CTG": "Tín dụng tăng, BĐS bị giới hạn → ngân hàng chọn lọc"}
+        "MWG": "Tiêu dùng nội địa tăng, bỏ thuế khoán → bán lẻ", "MSN": "Tiêu dùng nội địa tăng → hàng tiêu dùng và bán lẻ (Masan Consumer, WinCommerce); thêm mảng vonfram (MSR)", "CTG": "Tín dụng tăng, BĐS bị giới hạn → ngân hàng chọn lọc"}
 cards = {s["t"]: s for s in D2["stocks"]}
 for t in order:
     r_ = cards[t]["r"]; val = strip(r_.get("val", "")).split(" k = ")[0]
@@ -230,11 +231,13 @@ portrait()
 doc.add_heading("6. Kết quả, hậu kiểm và điểm cần nhóm chốt", 1)
 v1p = V1["perf"]["Portfolio"]
 table([["Phương án", "01/10 → 30/11/2026", "Sharpe", "Information ratio"],
-       ["**Phiên bản 2** (VNM thay BSR, mỗi mã ≤ 40%)", f"200 → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%)", vn(P["Sharpe"], ".2f"), vn(P["Information ratio"], ".2f")],
-       ["Phiên bản 1 (có BSR 59,5%, không giới hạn)", f"200 → {vn(V1['end_value']/1e6)} triệu ({vn(v1p['HPR (%)'])}%)", vn(v1p["Sharpe"], ".2f"), vn(v1p["Information ratio"], ".2f")],
-       ["VN-Index", f"{vn(BM['VN-Index']['HPR (%)'])}%", vn(BM["VN-Index"]["Sharpe"], ".2f"), "–"],
-       ["VN30-Index", f"{vn(BM['VN30-Index']['HPR (%)'])}%", vn(BM["VN30-Index"]["Sharpe"], ".2f"), "–"]], [7.5, 4.5, 2.2, 2.8], size=9)
-para(f"Jensen's alpha phiên bản 2 = EAR − [4,55% + {vn(S['beta_p'], '.2f')} × 3,9%] = {vn(P['Jensen alpha, lecturer (%)'])}%; Treynor {vn(P['Treynor (%)'])}%.", size=9.5)
+       ["**Phiên bản 3** (chỉ mã VN30, MSN thay NT2, mỗi mã ≤ 40%; IR so với VN30-Index)", f"200 → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%)", vn(P["Sharpe"], ".2f"), vn(P["Information ratio"], ".2f")],
+       ["Phiên bản 2 (có NT2, mỗi mã ≤ 40%; IR so với VN-Index)", f"200 → {vn(V2['end_value']/1e6)} triệu ({vn(V2['perf']['Portfolio']['HPR (%)'])}%)", vn(V2['perf']['Portfolio']["Sharpe"], ".2f"), vn(V2['perf']['Portfolio']["Information ratio"], ".2f")],
+       ["Phiên bản 1 (có BSR 59,5%, không giới hạn; IR so với VN-Index)", f"200 → {vn(V1['end_value']/1e6)} triệu ({vn(v1p['HPR (%)'])}%)", vn(v1p["Sharpe"], ".2f"), vn(v1p["Information ratio"], ".2f")],
+       ["**VN30-Index** (benchmark)", f"{vn(BM['VN30-Index']['HPR (%)'])}%", vn(BM["VN30-Index"]["Sharpe"], ".2f"), "–"],
+       ["VN-Index (tham khảo)", f"{vn(BM['VN-Index']['HPR (%)'])}%", vn(BM["VN-Index"]["Sharpe"], ".2f"), "–"]], [7.5, 4.5, 2.2, 2.8], size=9)
+para(f"Jensen's alpha phiên bản 3 = EAR − [4,55% + {vn(S['beta_p'], '.2f')} × 3,9%] = {vn(P['Jensen alpha, lecturer (%)'])}% (β_p tính so với VN30-Index trước 01/10); Treynor {vn(P['Treynor (%)'])}%. Tỷ trọng đã tính lại sau khi thay MSN (3.500 danh mục, seed 520); thử 50 seed khác: MSN trung bình 3% (0–10,5%), CTG ~38%, MWG ~37%, HPG ~17%, VNM ~5%.", size=9.5)
+para("Vì sao MSN mà không phải SAB: nhóm loại SAB do thuế tiêu thụ đặc biệt với bia tăng từ 2027 và việc siết xử phạt nồng độ cồn; BID, VIB, SHB có vấn đề chất lượng tài sản hoặc pha loãng; GVR có lợi nhuận một lần và Nhà nước thoái vốn; FPT thuộc ngành CNTT đã tránh. MSN: mảng tiêu dùng–bán lẻ tăng trưởng thật (WinCommerce +27%, Masan Consumer +11%); giá vonfram ngoài Trung Quốc đi ngang ở mức cao, có cơ sở chính sách đến 2027 (chỉ đỉnh chu kỳ một phần).", size=9.5)
 doc.add_heading("Bài học từ hậu kiểm (thông tin cần kiểm tra thêm)", 2)
 for x in ["Lợi nhuận có đang ở đỉnh chu kỳ không: so lợi nhuận hiện tại với bình quân 3 năm; tính P/E trên lợi nhuận bình quân.",
           "Giá mục tiêu và dự báo lợi nhuận năm sau của các công ty chứng khoán so với giá mua.",
@@ -246,10 +249,10 @@ for x in ["Lợi nhuận có đang ở đỉnh chu kỳ không: so lợi nhuận
           "So danh mục Sharpe cao nhất với danh mục chia đều trước khi chốt tỷ trọng."]:
     bullet(x)
 doc.add_heading("Điểm cần nhóm thảo luận và chốt", 2)
-for x in ["Kết quả phỏng vấn khách hàng: lợi nhuận mục tiêu, mức rủi ro, ràng buộc (VN30? bắt buộc có ngân hàng? ESG?). Nếu khác giả định hiện tại, chạy lại danh mục.",
+for x in ["Kết quả phỏng vấn khách hàng: lợi nhuận mục tiêu, mức rủi ro, ràng buộc khác (đã có: mọi mã thuộc VN30, một benchmark VN30-Index). Nếu khác giả định hiện tại, chạy lại danh mục.",
           "Đồng ý với 6 ngành chọn và các ngành tránh ở phần 5? Có ngành nào muốn thêm hoặc bỏ?",
-          "Đồng ý với 5 mã và giới hạn 40% mỗi mã? NT2 và VNM đang có tỷ trọng nhỏ (3–7%).",
-          "Trình bày cả phiên bản 1 (BSR) như một bài học trong báo cáo, hay chỉ để ở phụ lục?",
+          "Đồng ý với 5 mã VN30 và giới hạn 40% mỗi mã? MSN và VNM đang có tỷ trọng nhỏ (3–7%); tối ưu chính xác cho MSN 0% vì lợi nhuận lịch sử của MSN thấp.",
+          "Trình bày phiên bản 1 (BSR) và 2 (NT2) như bài học trong báo cáo, hay chỉ để ở phụ lục?",
           "Biến cho module kịch bản trên dashboard: lãi suất cao/thấp, giá dầu đỉnh/hạ, mức rủi ro khách chấp nhận.",
           "Phân công: ai viết mục nào của báo cáo, ai làm dashboard, ai trình bày phần nào."]:
     bullet(x)

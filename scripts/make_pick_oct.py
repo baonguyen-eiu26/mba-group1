@@ -51,12 +51,13 @@ def kg_text(t):
 INTRO = ("Tab này đi theo đúng 4 bước thầy hướng dẫn: <b>khách có kế hoạch đầu tư 2 năm</b>; danh mục được lập ngày <b>01/10/2026</b> và <b>kết quả 2 tháng (01/10–30/11/2026) được dùng để đánh giá hiệu quả</b>, rồi quyết định giữ hay điều chỉnh cho 22 tháng còn lại. Vì thời hạn 2 năm, tăng trưởng g phải dựa trên dự án và năng lực chạy trong 2027–2028, không dựa vào lợi nhuận đỉnh chu kỳ. "
          "chỉ phân tích thị trường Việt Nam, chọn ngành từ yếu tố vĩ mô, chọn cổ phiếu <b>bị định giá thấp</b> bằng chỉ số và P/E theo công thức k − g, "
          "tỷ trọng lấy từ danh mục có Sharpe cao nhất trong 3.500 danh mục ngẫu nhiên, mỗi mã tối đa 40%. <b>Phiên bản 2</b>: sau hậu kiểm, nhóm bổ sung tiêu chí đỉnh chu kỳ (chỉ dùng thông tin trước 01/10), loại ngành dầu khí và thay BSR bằng VNM; phiên bản 1 vẫn được giữ ở phần hậu kiểm để so sánh. Tại ngày 01/10 chỉ dùng tin đăng đến 30/9/2026; "
+         "<b>Phiên bản 3</b>: khách yêu cầu chỉ chọn mã thuộc VN30 để dùng một benchmark là VN30-Index; NT2 (không thuộc VN30) được thay bằng MSN sau khi đối chiếu 7 mã VN30 đạt bộ lọc. "
          "tin tháng 10–11 chỉ dùng cho bước rà soát và đánh giá. Mỗi thẻ có ô <b>Nhóm góp ý</b>.")
 STEPS = [["Bước 1 · Khách hàng", "nhóm tự phỏng vấn, tóm tắt 1–2 đoạn: mục tiêu lợi nhuận, rủi ro, ràng buộc"],
          ["Bước 2 · Ngành", "3–5 yếu tố vĩ mô và thị trường tài chính đến 30/9/2026 → ngành hưởng lợi trực tiếp; quét top 200 mã HOSE theo ngành ICB"],
          ["Bước 3a · Cổ phiếu", "trong mỗi ngành: chỉ số kế toán + P/E; P/E = chi trả × (1+g)/(k−g); g phải có dự án thật; loại mã có cờ đỏ; tối đa 5 mã"],
          ["Bước 3b · Danh mục", "giá 3 năm đến 30/9/2026, 3.500 danh mục RAND như file Excel Week 5, chọn danh mục Sharpe cao nhất trên đường biên"],
-         ["Bước 4 · Đánh giá", "rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen (Rf 4,55%, Rm−Rf 3,9% Damodaran), IR; mỗi mã so với chỉ số của nhóm (VN30 hoặc VN-Index)"]]
+         ["Bước 4 · Đánh giá", "rà soát giữa kỳ; HPR, EAR, Sharpe, Treynor, Jensen (Rf 4,55%, Rm−Rf 3,9% Damodaran), IR; khách yêu cầu chỉ mã VN30, nên danh mục và từng mã đều so với VN30-Index"]]
 
 MAC1 = [{"x": "<b>Thông số đầu vào:</b> Rf = 4,55% (TPCP 15 năm, phiên đấu thầu thành công gần nhất, tháng 8/2026); Rm − Rf = 3,9% (Damodaran, Country Risk Premium Việt Nam, cập nhật 01/2026, theo hướng dẫn của thầy). Rổ VN30 hiệu lực từ 03/8/2026.",
          "src": [["Báo Đấu thầu 17/09/2026", "https://baodauthau.vn/huy-dong-hon-27756-ty-dong-trai-phieu-chinh-phu-qua-dau-thau-trong-thang-8-post207553.html"], ["Damodaran ctryprem", "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"]]}]
@@ -72,7 +73,7 @@ SECS = [
  {"id": "food", "n": "Thực phẩm, tiêu dùng thiết yếu", "dec": "Tăng tỷ trọng", "ev": T2("Food Producers"), "mk": "_inflation_rates",
   "f": {"pol": "<b>Yếu tố: lạm phát chạm trần, lãi suất và tỷ giá tăng, thị trường biến động</b> (khối ngoại bán ròng, dư nợ ký quỹ kỷ lục) → ưu tiên nhóm phòng thủ có dòng tiền và cổ tức ổn định.",
         "news": "Tiêu dùng tăng (bán lẻ 8 tháng +13,3%).", "earn": "EPS trung vị ngành +28%.", "val": "P/E trung vị 9,1, bằng 0,5 lần trung bình 5 năm.",
-        "risk": "Ngành thay thế dầu khí, được chọn theo quy tắc: ngành có điểm cao nhất còn lại có mã đạt cả kiểm tra P/E trên lợi nhuận bình quân 3 năm → VNM. HAG có cờ đỏ (kiểm toán nghi ngờ khả năng hoạt động liên tục); DBC lãi theo chu kỳ giá heo."}},
+        "risk": "Ngành thay thế dầu khí, được chọn theo quy tắc: ngành có điểm cao nhất còn lại có mã đạt cả kiểm tra P/E trên lợi nhuận bình quân 3 năm → VNM. HAG có cờ đỏ (kiểm toán nghi ngờ khả năng hoạt động liên tục); DBC lãi theo chu kỳ giá heo. <b>Phiên bản 3</b> thêm MSN (thực phẩm, bán lẻ WinMart, Techcombank) thay NT2; SAB bị loại vì thuế tiêu thụ đặc biệt với bia tăng từ 2027 và kiểm soát nồng độ cồn làm sản lượng giảm."}},
  {"id": "steel", "n": "Thép", "dec": "Tăng tỷ trọng", "ev": T2("Industrial Metals"), "mk": "_steel",
   "f": {"pol": "<b>Yếu tố: đầu tư công</b>: kế hoạch trung hạn 2026–2030 là 8,22 triệu tỷ (Quốc hội thông qua 24/4/2026); thuế chống bán phá giá 27,83% với thép cán nóng Trung Quốc từ 17/4/2026.",
         "news": "Hòa Phát Dung Quất 2 nâng sản lượng thép thô 6 tháng đầu năm lên khoảng 7 triệu tấn (+36%).", "trend": "Giá cổ phiếu ngành giảm 21% trong 12 tháng, chưa phản ánh lợi nhuận.",
@@ -81,9 +82,9 @@ SECS = [
   "f": {"pol": "<b>Yếu tố: tiêu dùng nội địa tăng</b>; bỏ thuế khoán hộ kinh doanh từ 2026 có lợi cho chuỗi bán lẻ chính thức; mùa mua sắm cuối năm.",
         "news": "MWG lãi 6 tháng +91%, Bách Hóa Xanh mở 632 cửa hàng trong 6 tháng; Điện Máy Xanh niêm yết HOSE 06/8/2026.", "earn": "EPS trung vị +66%, ROE trung vị 20%.",
         "val": "P/E so với trung bình 5 năm 0,5 lần.", "risk": "PNJ có cờ đỏ (vụ kim cương P-Lab, 02/7/2026); FRT có D/E 2,2."}},
- {"id": "power", "n": "Điện", "dec": "Trung lập", "ev": T2("Electricity"), "mk": "_power",
+ {"id": "power", "n": "Điện", "dec": "Theo dõi", "ev": T2("Electricity"), "mk": "_power",
   "f": {"pol": "<b>Yếu tố: nhu cầu điện tăng theo GDP</b>; EVN có lãi trở lại.", "news": "NT2 lãi 6 tháng +60%, đã vượt kế hoạch cả năm.",
-        "val": "NT2: P/E 5,1, trung bình 5 năm 19,7.", "risk": "Không có công suất mới; lợi nhuận tăng do hết khấu hao (một lần). Chọn NT2 làm mã phòng thủ (β 0,76). POW loại vì nhiệt điện than (ESG)."}},
+        "val": "NT2: P/E 5,1, trung bình 5 năm 19,7.", "risk": "Không có công suất mới; lợi nhuận tăng do hết khấu hao (một lần). Phiên bản 2 chọn NT2 làm mã phòng thủ (β 0,76). <b>Phiên bản 3:</b> khách yêu cầu chỉ mã VN30; NT2 và POW không thuộc VN30 (GAS thuộc VN30 nhưng là dầu khí), nên ngành điện không còn mã để chọn. POW còn bị loại vì nhiệt điện than (ESG)."}},
  {"id": "bank", "n": "Ngân hàng", "dec": "Trung lập", "ev": T2("Banks"), "mk": "_credit_re",
   "f": {"pol": "<b>Yếu tố: tín dụng và lãi suất</b>: tín dụng tăng nhưng tín dụng BĐS bị giới hạn; lãi suất huy động tăng.",
         "news": "CTG lãi trước thuế 6 tháng +36,7%.", "val": "P/E trung vị 7,8; ngành rẻ nhưng nợ xấu tăng.",
@@ -118,9 +119,10 @@ PICKS = [
  ("MWG", "Bán lẻ", "val", "P/E 10,8 so với trung bình 5 năm 46,2.", "qual", "ROE 29%.",
   "growth", "Bách Hóa Xanh 3.400 cửa hàng (05/8), mục tiêu mở thêm hơn 1.000 cửa hàng trong 2026; Điện Máy Xanh niêm yết với vốn hóa khoảng 101.000 tỷ.",
   "risk", "ACBS hạ giá mục tiêu do chi phí vốn tăng; β 1,2, cao nhất trong 5 mã."),
- ("NT2", "Điện", "val", "P/E 5,1 so với trung bình 5 năm 19,7; cổ tức đều.", "qual", "ROE 26%; hợp đồng bán điện với EVN và mua khí đến 2036.",
-  "growth", "Lợi nhuận tăng do khấu hao 6 tháng giảm từ 343,5 tỷ xuống 76,5 tỷ: tăng một lần, không có công suất mới.",
-  "risk", "<b>Thận trọng:</b> g thấp; mã được chọn chủ yếu vì định giá rất thấp và β thấp (phòng thủ)."),
+ ("MSN", "Thực phẩm, bán lẻ (thay NT2)", "val", "P/E 15,0 so với trung bình 5 năm 72,2; tính trên lợi nhuận bình quân 3 năm là 28,2, vẫn thấp hơn trung bình 5 năm.",
+  "qual", "ROE 15%; D/E 1,4 (sát ngưỡng 1,5); nợ ròng/EBITDA 2,4 lần; không chia cổ tức tiền mặt. 8 giá mục tiêu CTCK tháng 6–9 từ 75.000 đến 102.000 đồng so với giá khoảng 69.000.",
+  "growth", "Khoảng 60% lợi nhuận từ tiêu dùng, bán lẻ và Techcombank: WinCommerce doanh thu quý 2 +27%, có lãi, mở 1.000–1.500 cửa hàng năm 2026, dự kiến IPO 2028–2029; Masan Consumer lãi 6 tháng +11%, biên ròng khoảng 21%.",
+  "risk", "<b>Thận trọng:</b> khoảng 38% lãi 6 tháng đến từ vonfram (MSR). Giá vonfram tăng do Trung Quốc kiểm soát xuất khẩu, nhu cầu quốc phòng và tích trữ của Mỹ; giá nội địa Trung Quốc đã giảm khoảng 60% từ đỉnh tháng 3, giá ngoài Trung Quốc đi ngang từ tháng 6 nhưng được chính sách giữ ở vùng cao đến 2027. Mô hình Markowitz chỉ cho MSN khoảng 3% vì lợi nhuận lịch sử 3 năm thấp (0,6%/năm)."),
  ("CTG", "Ngân hàng", "val", "P/E 5,8 so với trung bình 5 năm 8,7.", "qual", "ROE 22%, nợ xấu 1,2%.",
   "growth", "Tín dụng tăng khoảng 11–12%/năm trong hạn mức NHNN; lợi nhuận giữ lại bổ sung vốn. ACBS giá mục tiêu 50.000.",
   "risk", "Nợ xấu tăng 14,4% lên 25.079 tỷ; nhóm 3–4 tăng mạnh."),
@@ -138,14 +140,19 @@ OUT2 = [
  {"t": "PNJ", "why": "Cờ đỏ: vụ buôn lậu kim cương tại P-Lab (02/7/2026)."},
  {"t": "VCG, PC1", "why": "Cờ đỏ pháp lý: lãnh đạo bị bắt hoặc khởi tố."},
  {"t": "POW", "why": "Nhiệt điện than chiếm khoảng 30% sản lượng (ESG); phần lớn lợi nhuận 2026 là khoản một lần."},
- {"t": "DCM, DPM", "why": "Lợi nhuận quý 2 tăng nhờ giá urê đỉnh tháng 5; đến tháng 8 giá urê đã giảm 45–60%."}]
+ {"t": "DCM, DPM", "why": "Lợi nhuận quý 2 tăng nhờ giá urê đỉnh tháng 5; đến tháng 8 giá urê đã giảm 45–60%."},
+ {"t": "NT2 (phiên bản 2 có chọn)", "why": "Không thuộc VN30; khách yêu cầu mọi mã thuộc VN30 để chỉ dùng một benchmark."},
+ {"t": "SAB (ứng viên VN30)", "why": "Không có công suất mới; thuế tiêu thụ đặc biệt với bia tăng từ 01/01/2027 (65% lên 90% năm 2031); xử phạt nồng độ cồn làm sản lượng quý 2 giảm, lợi nhuận quý 2 −3%."},
+ {"t": "BID, VIB, SHB (ứng viên VN30)", "why": "BID: nợ nhóm 3 tăng 168%, bao phủ nợ xấu còn 76%, pha loãng lớn. VIB: nợ xấu vay mua nhà tăng, bao phủ 44%, CTCK hạ giá mục tiêu. SHB: thu nhập lãi thuần −17%, phát hành 750 triệu cổ phiếu. Thêm ngân hàng cũng làm danh mục dồn vào ngân hàng cùng CTG."},
+ {"t": "GVR (ứng viên VN30)", "why": "36–43% lợi nhuận trước thuế từ đền bù đất và thanh lý vườn cây; Nhà nước nắm 96,77% và sẽ thoái vốn; giá tăng trần theo tin thoái vốn 07/08."},
+ {"t": "FPT (ứng viên VN30)", "why": "Lợi nhuận lõi vẫn tăng nhưng ngành CNTT đã bị tránh (lo ngại AI thay thế gia công phần mềm); khối ngoại bán ròng mạnh, giá ở đáy 2,5 năm."}]
 D2 = {"id": "o2", "short": "Bước 3 · 01/10/2026", "t": "Bước 3 · Chọn cổ phiếu và danh mục ngày 01/10/2026",
       "info": "Giá 3 năm 10/2023–9/2026 · BCTC quý 2/2026 · tin đến 30/9/2026",
-      "stockTitle": "5 mã được chọn (mỗi ngành 1 mã có chênh lệch tăng trưởng lớn nhất)",
+      "stockTitle": "5 mã được chọn, đều thuộc VN30 (phiên bản 3)",
       "stockNote": (f"3.500 danh mục ngẫu nhiên (RAND như file Excel Week 5). Danh mục Sharpe cao nhất (dòng {S['best_sim']['row']}): lợi nhuận kỳ vọng {vn(S['best_sim']['Return']*100)}%, "
                     f"σ {vn(S['best_sim']['Sigma']*100)}%, Sharpe {vn(S['best_sim']['Sharpe'], '.2f')}. <b>Tỷ trọng:</b> " + ", ".join(f"{t} {vn(W[t]*100)}%" for t in W) +
                     f". β danh mục (trước 01/10) = {vn(S['beta_p'], '.2f')}; lợi nhuận kỳ vọng theo CAPM = 4,55% + {vn(S['beta_p'], '.2f')} × 3,9% = {vn(S['exp_capm']*100, '.2f')}%. "
-                    f"Nhóm chốt <b>mỗi mã tối đa 40%</b>: danh mục được chọn là danh mục Sharpe cao nhất trong số các danh mục ngẫu nhiên thỏa giới hạn này (nếu không giới hạn, mô hình dồn gần 80% vào CTG). {TOPW} chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao ({vn(S['mu'][TOPW]*100)}%/năm)."),
+                    f"Nhóm chốt <b>mỗi mã tối đa 40%</b>: danh mục được chọn là danh mục Sharpe cao nhất trong số các danh mục ngẫu nhiên thỏa giới hạn này (nếu không giới hạn, mô hình dồn gần 80% vào CTG). {TOPW} chiếm tỷ trọng lớn nhất vì lợi nhuận lịch sử 3 năm cao ({vn(S['mu'][TOPW]*100)}%/năm). Chạy lại với 50 seed khác: MSN trung bình 3,0% (0–10,5%), CTG khoảng 38%, MWG khoảng 37%, HPG khoảng 17%, VNM khoảng 5%."),
       "stocks": stocks2, "out": OUT2, "newsTitle": "Tin 2026 trước ngày đầu tư (dự án, kết quả, cờ đỏ)"}
 D1 = {"id": "o1", "short": "Bước 2 · 30/09/2026", "t": "Bước 2 · Yếu tố vĩ mô → ngành (thông tin đến 30/9/2026)",
       "info": "Top 200 mã HOSE theo vốn hóa ngày 30/9/2026 · 22 ngành ICB", "macro": MAC1, "sectors": SECS,
@@ -161,21 +168,21 @@ for t in W:
                       "growth": f"Lợi nhuận 2 tháng {vn(s['HPR (%)'])}% so với {s['Benchmark']} {vn(s['Benchmark HPR (%)'])}%; đóng góp {vn(s['Contribution (pp)'], '.2f')} điểm % vào danh mục."},
                 "src": [], "recent": after(t)})
 D3 = {"id": "o3", "short": "Bước 4 · 30/11/2026", "t": "Bước 4 · Rà soát và đánh giá sau 2 tháng (30/11/2026)",
-      "info": f"{S['trading_days']} phiên, {S['days']} ngày · benchmark danh mục: VN-Index · từng mã so với chỉ số nhóm",
+      "info": f"{S['trading_days']} phiên, {S['days']} ngày · benchmark danh mục và từng mã: VN30-Index (khách yêu cầu chỉ mã VN30)",
       "macroTitle": "Kết quả và rà soát",
       "macro": [
        {"x": f"<b>Kết quả:</b> 200 triệu ngày 01/10 còn {vn(S['end_value']/1e6)} triệu ngày 30/11 (HPR {vn(P['HPR (%)'])}%; quy năm EAR {vn(P['EAR (%)'])}%). VN-Index {vn(BM['VN-Index']['HPR (%)'])}%, VN30-Index {vn(BM['VN30-Index']['HPR (%)'])}%."},
-       {"x": f"<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe {vn(P['Sharpe'], '.2f')} (VN-Index {vn(BM['VN-Index']['Sharpe'], '.2f')}); Treynor {vn(P['Treynor (%)'])}%; Jensen's alpha = EAR − [4,55% + {vn(S['beta_p'], '.2f')} × 3,9%] = {vn(P['Jensen alpha, lecturer (%)'])}%; Information ratio {vn(P['Information ratio'], '.2f')}."},
+       {"x": f"<b>Chỉ số rủi ro–lợi nhuận:</b> Sharpe {vn(P['Sharpe'], '.2f')} (VN30-Index {vn(BM['VN30-Index']['Sharpe'], '.2f')}); Treynor {vn(P['Treynor (%)'])}%; Jensen's alpha = EAR − [4,55% + {vn(S['beta_p'], '.2f')} × 3,9%] = {vn(P['Jensen alpha, lecturer (%)'])}%; Information ratio {vn(P['Information ratio'], '.2f')}."},
        {"x": "<b>Từng mã:</b> " + "; ".join(f"{t} {vn(ST[t]['HPR (%)'])}% (chỉ số nhóm {vn(ST[t]['Benchmark HPR (%)'])}%)" for t in W) + ". Thầy nhấn mạnh lỗ hay lãi trong 2 tháng chỉ để phân tích; điểm chấm là lập luận."},
-       {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, NT2 vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."},
-       {"x": f"<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục {('vượt' if P['HPR (%)'] > BM['VN-Index']['HPR (%)'] else 'thua')} VN-Index {vn(abs(P['HPR (%)'] - BM['VN-Index']['HPR (%)']))} điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. "
-             f"Giới hạn 40% mỗi mã giúp giảm rủi ro tập trung, nhưng 2 mã lớn nhất vẫn chiếm {vn(sum(sorted(W.values())[-2:])*100)}% danh mục, nên cần theo dõi sát. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027) và MWG (Bách Hóa Xanh)."}],
+       {"x": "<b>Rà soát giữa kỳ (đầu tháng 11, sau BCTC quý 3):</b> khách chưa đổi mục tiêu; lợi nhuận quý 3 của CTG, HPG, MWG, MSN vượt kỳ vọng; không có cờ đỏ mới. Nhóm đề xuất <b>giữ nguyên danh mục</b> trong kỳ đánh giá, theo hướng dẫn của thầy rằng nếu không có thay đổi đáng kể thì có thể giữ đến cuối kỳ."},
+       {"x": f"<b>Khuyến nghị cho 22 tháng còn lại (đến 10/2028):</b> sau 2 tháng, danh mục {('vượt' if P['HPR (%)'] > BM['VN30-Index']['HPR (%)'] else 'thua')} VN30-Index {vn(abs(P['HPR (%)'] - BM['VN30-Index']['HPR (%)']))} điểm %, các mã chưa có cờ đỏ mới, nên tiếp tục nắm giữ. "
+             f"Giới hạn 40% mỗi mã giúp giảm rủi ro tập trung, nhưng 2 mã lớn nhất vẫn chiếm {vn(sum(sorted(W.values())[-2:])*100)}% danh mục, nên cần theo dõi sát. Rà soát IPS mỗi quý hoặc 6 tháng theo BCTC, và theo dõi các mốc đã biết: quyết định cuối về thuế Section 301 của Mỹ (tháng 2 đến 11/3/2027), lãi suất và nợ xấu ngân hàng, tiến độ dự án của HPG (thép ray từ quý 2/2027), MWG (Bách Hóa Xanh), MSN (WinCommerce, giá vonfram)."}],
       "macroRecent": [{"t": "Tin 10–11/2026 · " + v, "items": post(REC.get(k, []))} for k, v in {"_oil_geopolitics": "Giá dầu", "_trade_us": "Thuế Mỹ", "_market": "Thị trường", "_inflation_rates": "Lãi suất"}.items() if post(REC.get(k, []))],
       "stockTitle": "Kết quả từng mã (so với chỉ số của nhóm mã)", "stocks": st3, "newsTitle": "Tin 10–11/2026"}
 
 # ---- Step 4b: post-mortem and lessons
 PMN = load("postmortem_news.json")
-V1 = json.load(open(os.path.join(A, "oct_summary_v1_BSR.json")))
+V1 = json.load(open(os.path.join(A, "oct_summary_v1_BSR.json"))); V2 = json.load(open(os.path.join(A, "oct_summary_v2_NT2.json")))
 pm2 = pd.read_csv(os.path.join(A, "postmortem_stocks.csv"), index_col=0); pm1 = pd.read_csv(os.path.join(A, "postmortem_stocks_v1_BSR.csv"), index_col=0)
 PMS = json.load(open(os.path.join(A, "postmortem_summary.json")))
 def pmcard(t, pm, ver):
@@ -187,14 +194,15 @@ def pmcard(t, pm, ver):
                   "growth": f"Phần do thị trường (β × chỉ số nhóm {vn(r['Index return (%)'])}%): {vn(r['Market part (%)'])}%; <b>phần riêng của mã: {vn(r['Stock-specific part (%)'])}%</b> (dương = đúng như phân tích, âm = có thông tin đã bỏ sót).",
                   "news": nw.get("why_down", ""), "risk": ("<b>Có thể thấy trước 01/10:</b> " + nw["foreseeable_before_0110"]) if nw.get("foreseeable_before_0110") else ""},
             "src": [], "recent": sorted(nw.get("timeline", []), key=lambda x: dkey(x.get("date", "")), reverse=True)}
-st4 = [pmcard("BSR", pm1, "Phiên bản 1")] + [pmcard(t, pm2, "Phiên bản 2") for t in pm2.index]
+st4 = [pmcard("BSR", pm1, "Phiên bản 1")] + [pmcard(t, pm2, "Phiên bản 3") for t in pm2.index]
 v1p = V1["perf"]["Portfolio"]; sc = PMS["screen_check"]
 D4 = {"id": "o4", "short": "Hậu kiểm · bài học", "t": "Bước 4b · Hậu kiểm: giá thực tế so với phân tích, và thông tin đã bỏ sót",
       "info": f"Giá mới nhất {PMS['latest_date']} · tách lãi/lỗ theo mô hình chỉ số đơn (β × chỉ số nhóm)",
       "macroTitle": "So sánh các phiên bản và bài học",
       "macro": [
        {"x": f"<b>Phiên bản 1 (có BSR 59,5%):</b> 200 triệu → {vn(V1['end_value']/1e6)} triệu ({vn(v1p['HPR (%)'])}%), Sharpe {vn(v1p['Sharpe'], '.2f')}, IR {vn(v1p['Information ratio'], '.2f')}. "
-             f"<b>Phiên bản 2 (thay BSR bằng VNM, mỗi mã tối đa 40%):</b> → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%), Sharpe {vn(P['Sharpe'], '.2f')}, IR {vn(P['Information ratio'], '.2f')}. VN-Index {vn(BM['VN-Index']['HPR (%)'])}%. "
+             f"<b>Phiên bản 2 (thay BSR bằng VNM, mỗi mã tối đa 40%):</b> → {vn(V2['end_value']/1e6)} triệu ({vn(V2['perf']['Portfolio']['HPR (%)'])}%), IR so với VN-Index {vn(V2['perf']['Portfolio']['Information ratio'], '.2f')}. "
+             f"<b>Phiên bản 3 (chỉ mã VN30, MSN thay NT2):</b> → {vn(S['end_value']/1e6)} triệu ({vn(P['HPR (%)'])}%), Sharpe {vn(P['Sharpe'], '.2f')}, IR so với VN30-Index {vn(P['Information ratio'], '.2f')}. VN-Index {vn(BM['VN-Index']['HPR (%)'])}%, VN30-Index {vn(BM['VN30-Index']['HPR (%)'])}%. "
              "Nếu chia đều 5 mã của phiên bản 1 (mỗi mã 20%) thì −3,1%, vẫn thắng VN-Index: khâu chọn mã cơ bản đúng, khâu chia tỷ trọng (Markowitz dựa trên lợi nhuận lịch sử) mới là chỗ sai."},
        {"x": "<b>Vì sao BSR giảm 24%:</b> ngày 15/10 BSR công bố lợi nhuận quý 3 sơ bộ giảm 9% so với quý 2 và định hướng biên lọc dầu 2027 thấp hơn khoảng 30%; từ 02/11 kỳ vọng đàm phán Mỹ–Iran kéo Brent giảm mạnh; cổ phiếu dầu khí đã tăng khoảng 40% từ cuối tháng 7 nên bị chốt lời; PVN phải thoái tối thiểu 2,13% BSR trước 11/3/2027 (nguồn cung cổ phiếu)."},
        {"x": "<b>Các loại thông tin đã bỏ sót và sẽ kiểm tra thêm từ nay:</b> (1) lợi nhuận có đang ở đỉnh chu kỳ không: so lợi nhuận hiện tại với bình quân 3 năm, tính P/E trên lợi nhuận bình quân; (2) giá mục tiêu và dự báo lợi nhuận năm sau của các CTCK so với giá mua; "

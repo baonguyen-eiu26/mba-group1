@@ -136,7 +136,7 @@ Nguồn đối chiếu: `Audio/Ban_chep_loi.md` (bản chép lời buổi hướ
 | Jensen's alpha | Hậu kiểm: dùng lợi nhuận thực tế của VN-Index | **Trước khi đầu tư:** Rf + β_danh mục × 3,9% (Damodaran); β tính trước 01/10 | **Đổi theo cách của thầy** |
 | Quy đổi lợi nhuận theo năm | (1 + lợi nhuận ngày trung bình)^252 − 1 | EAR từ lợi nhuận cả kỳ | Dùng EAR cho lợi nhuận thực tế; vẫn dùng 252 phiên cho σ năm |
 | Rf | 4,5219% (04/11/2026, sau ngày đầu tư) | Lấy giá trị **trước ngày đầu tư** | Lấy lợi suất TPCP 15 năm ngày 30/9 hoặc 01/10/2026 |
-| Benchmark | VN-Index | VN-Index (VN30 nếu chỉ chọn mã VN30) | Giữ |
+| Benchmark | VN-Index | VN-Index (VN30 nếu chỉ chọn mã VN30) | **VN30-Index** (khách yêu cầu mọi mã thuộc VN30, 04/12/2026) |
 | Tin tức | Đã thu thập tin 2025 và 06–11/2026 | Tin chỉ dùng để chọn ngành và mã tại ngày đầu tư | Tin đến 30/9 dùng cho việc lập danh mục; tin 10–11/2026 dùng cho rà soát ở Bước 4 |
 | Kịch bản trên dashboard | Chưa làm | 1–2 biến, nút Base/Best/Worst, đường biên tự cập nhật | Ví dụ: lãi suất cao/thấp (đổi bộ mã), thuế Mỹ 35%/20%, giá dầu cao/thấp |
 | Công cụ | Streamlit (Python) | Công cụ nào cũng được | Giữ Streamlit, thêm slide PowerPoint |
@@ -178,8 +178,8 @@ Nguồn đối chiếu: `Audio/Ban_chep_loi.md` (bản chép lời buổi hướ
    - Quyết định giữ nguyên hoặc điều chỉnh, ghi rõ lý do.
 6. **Bước 4b · Đánh giá sau 2 tháng (30/11/2026)** và khuyến nghị cho 22 tháng còn lại
    - Lợi nhuận thực tế và EAR.
-   - Sharpe, Treynor, Jensen's alpha (cách của thầy), Information ratio so với VN-Index.
-   - Biểu đồ diễn biến theo ngày so với VN-Index.
+   - Sharpe, Treynor, Jensen's alpha (cách của thầy), Information ratio so với VN30-Index.
+   - Biểu đồ diễn biến theo ngày so với VN30-Index (VN-Index để tham khảo).
 7. **Dashboard**
    - Tỉ trọng, lợi nhuận, 4 chỉ số, đường biên, biểu đồ so với chỉ số tham chiếu.
    - Phân tích đóng góp (đề bài yêu cầu).
