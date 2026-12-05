@@ -1,0 +1,10 @@
+Stocks,Sectors,Max E(r) (%),Feasible 15%,sigma at 15% (%),P(loss>15%) (%),w_BMP,w_NT2,w_DGW,w_MWG,w_HPG,w_PC1,OK
+BMP NT2 MWG HPG,3,25.252,True,21.29,7.94,0.24,0.349,,0.098,0.312,,True
+BMP NT2 DGW HPG,3,21.702,True,21.457,8.104,0.275,0.353,0.021,,0.351,,True
+BMP NT2 MWG PC1,3,25.294,True,22.983,9.589,0.184,0.4,,0.27,,0.146,True
+BMP NT2 DGW MWG,3,25.772,True,23.103,9.706,0.178,0.4,0.172,0.251,,,True
+BMP NT2 DGW PC1,3,21.744,True,23.527,10.113,0.268,0.4,0.193,,,0.14,True
+NT2 DGW MWG HPG,3,13.875,,,,,,,,,,False
+NT2 DGW MWG PC1,3,13.917,,,,,,,,,,False
+NT2 DGW HPG PC1,3,9.37,,,,,,,,,,False
+NT2 MWG HPG PC1,3,12.919,,,,,,,,,,False

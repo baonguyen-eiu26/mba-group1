@@ -1,22 +1,52 @@
 # BUS520 · Group Project · Nhóm 01
 
-Kho này chứa thông tin, dữ liệu và phân tích cho bài tập nhóm BUS520: đóng vai nhà quản lý danh mục, tư vấn đầu tư 200 triệu VND cho một khách hàng.
+Kho này chứa dữ liệu, mô hình và dashboard cho bài tập nhóm BUS520: đóng vai nhà quản lý danh mục, tư vấn đầu tư 200 triệu VND cho một cặp vợ chồng 32 tuổi trong 2 năm (01/10/2026 – 9/2028), đánh giá kết quả 01/10 – 30/11/2026.
 
-> **Trạng thái (02/12/2026):** đã chuyển sang **cách làm mới theo hướng dẫn của thầy** (khách đầu tư 2 năm từ 01/10/2026, đánh giá hiệu quả bằng kết quả 2 tháng đến 30/11/2026). Cách làm cũ (lập danh mục 12/2025) vẫn giữ lại để nhóm so sánh. Phỏng vấn khách hàng do nhóm tự làm; báo cáo Word, dashboard và slide sẽ làm sau khi nhóm chốt.
+> **Trạng thái (05/12/2026): BẢN CUỐI** – danh mục **BMP – NT2 – MWG – HPG**. Report, IPS và Excel bản cuối nằm trên Google Drive của nhóm (Report và IPS có tên, mã số sinh viên nên không đưa lên kho công khai này). Slide PowerPoint làm sau.
 
 ## Đọc gì trước
 
 | Mục đích | File |
 |---|---|
-| **File Word để nhóm trao đổi**: flow làm bài, sườn báo cáo có hướng dẫn từng mục, bảng các mã và chỉ số, bảng tin tức chọn ngành | [docs/BUS520_Group01_Flow_SuonBaoCao.docx](docs/BUS520_Group01_Flow_SuonBaoCao.docx) |
-| Flow làm bài theo hướng dẫn của thầy, so sánh với cách cũ | [docs/Flow_lam_bai_theo_huong_dan.md](docs/Flow_lam_bai_theo_huong_dan.md) |
-| **Cách làm mới**: chọn ngành, chọn mã, danh mục, đánh giá | [intake/cach_lam_moi_offline.html](intake/cach_lam_moi_offline.html): tải về rồi mở bằng trình duyệt |
-| Cách làm cũ (mốc 12/2025) để so sánh | [intake/group_intake_offline.html](intake/group_intake_offline.html), tab **4 · Chọn ngành & mã** |
-| File Excel kiểu Week 5 để thầy kiểm tra cách tính | [excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx](excel/BUS520_Group01_DanhMuc_01-10-2026.xlsx) (phiên bản 2); phiên bản 1 có BSR: `excel/*_v1_BSR.xlsx` |
+| **Hướng dẫn tóm tắt cho nhóm** (đi từ input → IPS → từng bước → kết quả; bảng chỉ số và ý nghĩa; hỏi–đáp; dashboard; xử lý biến cố) | [final/BUS520_Group01_Huong_dan_tom_tat.docx](final/BUS520_Group01_Huong_dan_tom_tat.docx) |
+| **Dashboard Streamlit**: bấm đúp `Chay_dashboard.bat` (Windows) hoặc `Chay_dashboard.command` (Mac), tự cài và tự mở ở cổng trống | [dashboard/](dashboard/) – xem [dashboard/README.md](dashboard/README.md) |
+| File Excel mô hình bản cuối (định dạng của nhóm, ô thêm mới tô vàng) | [final/BUS520_Group01_Portfolio_Model_Final.xlsx](final/BUS520_Group01_Portfolio_Model_Final.xlsx) |
+| Hình trong Report | [final/fig/](final/fig/) |
 
-Bản offline chỉ để xem; góp ý thì ghi trên trang chung của nhóm (link gửi trong nhóm).
+## Bản cuối: cách làm và kết quả
 
-## Cách làm mới (theo hướng dẫn của thầy)
+| Bước | Nội dung |
+|---|---|
+| 1 · IPS | Mục tiêu 15%/năm; σ < 25%; P(lỗ > 15% trong 1 năm) ≤ 15%; 100% cổ phiếu HOSE, 0–40%/mã, 4 mã ở 3–4 ngành; loại trừ thuốc lá, cờ bạc, than, BĐS nhà ở; Rf 4,55% (TPCP 15 năm, đấu thầu 8/2026); Rm − Rf 3,72% (Damodaran 7/2026) |
+| 2 · Ngành | 4 yếu tố vĩ mô (đầu tư công, tiêu dùng, sản xuất công nghiệp – điện, xuất khẩu – FDI) → thép & VLXD, bán lẻ, điện, cảng; bảng điểm 13 ngành |
+| 3 · Mã và danh mục | 52 mã → 12 đạt chất lượng (EPS > 0, ROE ≥ 10%, nợ/vốn ≤ 1,5, GTGD ≥ 9 tỷ/ngày) → 6 mã định giá thấp (P = E/k + PVGO) → 9 tổ hợp → chọn tổ hợp σ thấp nhất tại E(r) = 15%. E(r) = (1 + trung bình ngày)^252 − 1, 3 năm đến 30/09/2026 |
+| 4 · Review và đánh giá | 02/11: vợ mang thai sớm → chuyển về danh mục phương sai nhỏ nhất (GMV), dữ liệu đến 30/10; mô phỏng cổ phiếu nguyên, phí 0,15%, thuế bán 0,1% |
+
+| | BMP | NT2 | MWG | HPG | E(r) | σ | P(lỗ>15%) |
+|---|---|---|---|---|---|---|---|
+| Lập 01/10 | 24,0% | 34,9% | 9,8% | 31,2% | 15,0% | 21,3% | 7,9% |
+| Review 02/11 (GMV) | 21,2% | 36,3% | 9,8% | 32,7% | 20,1% | 20,6% | 4,4% |
+
+| 01/10 → 30/11/2026 | HPR | EAR | Sharpe | Treynor | Jensen α | IR | MDD |
+|---|---|---|---|---|---|---|---|
+| **Danh mục** (200 tr → 206,45 tr) | +3,23% | 21,3% | 1,05 | 29,0% | +13,7% | 3,46 | −4,0% |
+| Không review | +3,29% | 21,8% | 1,08 | 29,9% | +14,1% | 3,50 | −4,0% |
+| VN-Index / VN30 | −5,53% / −6,83% | | −2,01 / −2,42 | | | | −8,1% / −9,3% |
+
+### Chạy lại bản cuối
+
+Cần [uv](https://docs.astral.sh/uv/). Từ thư mục gốc của repo:
+
+```
+uv run --no-project --with pandas --with numpy --with scipy python scripts/v4_portfolio.py
+uv run --no-project --with python-docx --with pandas --with numpy --with scipy python scripts/build_guide.py
+```
+
+`dashboard/model.py` tính lại toàn bộ mô hình (khớp Excel từng đồng ở kịch bản gốc). Các script `build_final_report.py`, `build_final_ips.py` cần file template của nhóm (trên Drive, không có trong repo).
+
+## Lưu trữ: các phiên bản trước
+
+### Phiên bản VN30 (02–04/12/2026, không chọn)
 
 | Mục | Nội dung |
 |---|---|
@@ -50,11 +80,11 @@ Trước đó, sau hậu kiểm, nhóm bổ sung **tiêu chí đỉnh chu kỳ**
 
 **Hậu kiểm** (`analysis/postmortem_*`, `research/postmortem_news.json`): tách lãi/lỗ từng mã thành phần do thị trường (β × chỉ số nhóm) và phần riêng của mã. 4/5 mã của phiên bản 1 có phần riêng dương; BSR −20,4%. Phần lớn nguyên nhân đã có trước 01/10: giá mục tiêu của Vietcap thấp hơn giá mua, dự báo lợi nhuận 2027 giảm, biên lọc dầu thu hẹp, cổ phiếu đã tăng nóng, Nhà nước sắp thoái vốn. Danh sách loại thông tin cần kiểm tra thêm nằm trong trang cách làm mới (Bước 4b). Phiên bản 1 giữ ở các file `*_v1_BSR`, phiên bản 2 ở `*_v2_NT2`. Jensen's alpha phiên bản 3 = EAR − [4,55% + 1,05 × 3,9%] = −17,1% (β danh mục so với VN30-Index).
 
-## Cách làm cũ (giữ để so sánh)
+### Cách làm cũ, mốc 12/2025
 
 Lập danh mục 01/12/2025, rà soát 01/06/2026, tái cân bằng 30/11/2026; chọn danh mục tiếp tuyến cộng tài sản phi rủi ro theo σ mục tiêu. File: `analysis/v2_*`, `analysis/news_*`, `research/config_final.json`, `scripts/pipeline2.py`, `scripts/make_pick_data.py`, và các ghi chú `research/*.md`.
 
-## Cấu trúc thư mục
+### Cấu trúc thư mục cũ
 
 ```
 docs/       flow làm bài theo hướng dẫn của thầy; file Word flow + sườn báo cáo + bảng mã + bảng tin
@@ -69,7 +99,7 @@ scripts/    mã Python tải dữ liệu và chạy lại phân tích
 intake/     bản offline của hai trang (cách mới và cách cũ)
 ```
 
-## Chạy lại cách làm mới
+### Chạy lại phiên bản VN30
 
 Cần [uv](https://docs.astral.sh/uv/). Chạy từ thư mục gốc của repo:
 
@@ -84,7 +114,7 @@ uv run --no-project --with pandas --with python-docx python scripts/make_word_fl
 
 Đổi danh sách mã trong `research/config_oct2026.json` rồi chạy lại để xem đường biên và kết quả của danh mục khác.
 
-## Lưu ý về dữ liệu
+### Lưu ý về dữ liệu
 
 - Tin tức lấy từ báo chí tiếng Việt và báo cáo công ty chứng khoán, **chưa đối chiếu với BCTC gốc**; khi nguồn lệch nhau, ghi chú có nêu cả hai.
 - Giá VNDirect đã điều chỉnh cổ tức. Lô lẻ được phép trên HOSE nên số cổ phiếu làm tròn theo từng cổ phiếu.

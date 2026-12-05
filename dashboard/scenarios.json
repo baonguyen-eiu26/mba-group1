@@ -1,0 +1,126 @@
+[
+  {
+    "id": "base",
+    "name": "0. Bài nộp (gốc)",
+    "group": "Gốc",
+    "description": "Đúng như Report và Excel: BMP–NT2–MWG–HPG, E(r) mục tiêu 15%, σ < 25%, tối đa 40%/mã, review 02/11 về GMV.",
+    "client_event": "Không có thay đổi."
+  },
+  {
+    "id": "no_review",
+    "name": "1. Không review 02/11",
+    "group": "Cách quản lý",
+    "description": "Giữ nguyên số cổ phiếu mua ngày 01/10 đến 30/11, không giao dịch lại.",
+    "review_rule": "none",
+    "client_event": "Khách hàng yêu cầu không giao dịch thêm trong kỳ (giảm phí)."
+  },
+  {
+    "id": "review_target",
+    "name": "2. Review về E(r) 15% thay vì GMV",
+    "group": "Cách quản lý",
+    "description": "Ngày 02/11 tái tối ưu theo đúng quy tắc lúc lập danh mục (E(r) = 15%, σ nhỏ nhất) thay vì GMV. Với dữ liệu đến 30/10, GMV đã có E(r) 20,1% > 15% nên điểm hiệu quả có σ nhỏ nhất vẫn là GMV: kết quả giống bài nộp (kiểm tra tính nhất quán của quy tắc).",
+    "review_rule": "target"
+  },
+  {
+    "id": "rates_up",
+    "name": "3. Lãi suất tăng (giả định)",
+    "group": "Thị trường",
+    "description": "GIẢ ĐỊNH stress test: Rf tăng 1 điểm % (4.55% → 5.55%) và MRP 4.5%. Ảnh hưởng: k CAPM, Sharpe, Treynor, Jensen.",
+    "rf": 0.0555,
+    "mrp": 0.045,
+    "client_event": "Lãi suất trái phiếu chính phủ tăng đột ngột."
+  },
+  {
+    "id": "high_vol",
+    "name": "4. Biến động cao (giả định)",
+    "group": "Thị trường",
+    "description": "GIẢ ĐỊNH: độ lệch chuẩn mọi mã × 1.5 và tương quan tăng 30% về phía 1 (đa dạng hoá kém đi). Theo IPS: nếu không đạt 15% với σ < 25% thì lấy E(r) cao nhất trong giới hạn.",
+    "vol_mult": 1.5,
+    "corr_add": 0.3
+  },
+  {
+    "id": "bmp_down",
+    "name": "5. Kỳ vọng BMP giảm 20 điểm % (giả định)",
+    "group": "Cổ phiếu",
+    "description": "GIẢ ĐỊNH: kỳ vọng lợi nhuận năm của BMP giảm 20 điểm % (ví dụ do giá nhựa đầu vào tăng). Mô hình sẽ dồn tỷ trọng sang các mã còn lại.",
+    "mu_shift": {
+      "BMP": -0.2
+    }
+  },
+  {
+    "id": "capm",
+    "name": "6. Dùng CAPM thay cho lịch sử",
+    "group": "Phương pháp",
+    "description": "E(r) mỗi mã = Rf + β × MRP. CAPM cho E(r) chỉ khoảng 7–8% nên mục tiêu 15% không khả thi → áp dụng quy tắc dự phòng của IPS.",
+    "er_method": "capm"
+  },
+  {
+    "id": "blend",
+    "name": "7. Trung bình 50% lịch sử + 50% CAPM",
+    "group": "Phương pháp",
+    "description": "E(r) = 0.5 × lịch sử + 0.5 × CAPM: kỳ vọng thận trọng hơn.",
+    "er_method": "blend"
+  },
+  {
+    "id": "dgw",
+    "name": "8. DGW thay MWG",
+    "group": "Cổ phiếu",
+    "description": "Đổi mã bán lẻ MWG sang DGW (DGW là ứng viên bán lẻ đã chấm điểm và so sánh tổ hợp trong Report), các điều kiện khác giữ nguyên.",
+    "stocks": [
+      "BMP",
+      "NT2",
+      "DGW",
+      "HPG"
+    ]
+  },
+  {
+    "id": "nt2_shock",
+    "name": "9. NT2 giảm 15% ngày 10/11 (giả định)",
+    "group": "Sự kiện bất ngờ",
+    "description": "GIẢ ĐỊNH sự kiện: giá NT2 giảm 15% từ phiên 10/11/2026 trở đi (giá thật nhân 0.85). Không phải dữ liệu thật.",
+    "price_shock": [
+      {
+        "ticker": "NT2",
+        "date": "2026-11-10",
+        "pct": -0.15
+      }
+    ],
+    "client_event": "Tin xấu bất ngờ về NT2 (giả định)."
+  },
+  {
+    "id": "sigma20",
+    "name": "10. Khách hàng giảm σ tối đa xuống 20%",
+    "group": "Khách hàng",
+    "description": "Khách hàng chấp nhận rủi ro thấp hơn: σ < 20%. Nếu không đạt 15% thì lấy E(r) cao nhất trong giới hạn.",
+    "sigma_max": 0.2,
+    "client_event": "Khách hàng giảm khẩu vị rủi ro."
+  },
+  {
+    "id": "target20",
+    "name": "11. Khách hàng nâng mục tiêu lên 20%",
+    "group": "Khách hàng",
+    "description": "Mục tiêu E(r) 20%/năm, các giới hạn khác giữ nguyên.",
+    "target": 0.2,
+    "client_event": "Khách hàng muốn lợi nhuận cao hơn."
+  },
+  {
+    "id": "cap300_review",
+    "name": "12. TỐT HƠN: vốn tăng 200 → 300 triệu (nộp thêm 100 triệu ngày 02/11)",
+    "group": "Khách hàng",
+    "description": "GIẢ ĐỊNH: khách hàng có thêm 100 triệu và nộp vào đúng ngày review 02/11; toàn bộ 300 triệu được phân bổ theo tỷ trọng GMV mới. Lợi suất % (TWR) gần như không đổi vì cổ phiếu không có lợi thế quy mô; khác biệt nằm ở số tiền lãi (VND).",
+    "cash_flows": [
+      {
+        "date": "2026-11-02",
+        "amount": 100000000
+      }
+    ],
+    "client_event": "Có thêm nguồn vốn 100 triệu."
+  },
+  {
+    "id": "cap300_start",
+    "name": "13. TỐT HƠN: vốn 300 triệu ngay từ 01/10",
+    "group": "Khách hàng",
+    "description": "GIẢ ĐỊNH: vốn ban đầu 300 triệu thay vì 200 triệu, cùng quy trình. Dùng để so với kịch bản 12 (nộp thêm giữa kỳ).",
+    "capital": 300000000
+  }
+]

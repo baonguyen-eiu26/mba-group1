@@ -1,0 +1,63 @@
+{
+ "_note": "V4 revised 05/12/2026 (group feedback): Week 5 method only (100% stocks, no bank deposit), weights 0-40% chosen by the frontier (no minimum), PVT excluded (oil & gas transport; oil & gas avoided in the sector analysis), liquidity threshold 9 bn VND/day (set from portfolio size: max position 80 m VND is <1% of daily value). Review 02/11: client pregnancy -> move to the global minimum-variance point of the same 4 stocks re-estimated with data to 30/10.",
+ "rf": {
+  "value": 0.0455,
+  "what": "15Y Vietnamese government bond, winning yield at the last 15Y auction session before 01/10/2026 (late August 2026; no 15Y winning volume in September)",
+  "source": "Bao Dau Thau, 17/09/2026 (HNX auction results)",
+  "url": "https://baodauthau.vn/huy-dong-hon-27756-ty-dong-trai-phieu-chinh-phu-qua-dau-thau-trong-thang-8-post207553.html"
+ },
+ "mrp": {
+  "value": 0.0372,
+  "what": "Damodaran Country Risk Premium for Vietnam (Ba2), July 2026 update; Total ERP 7.92%, default spread 2.40%",
+  "source": "Damodaran, ctrypremJuly26.xlsx, sheet 'ERPs by country' (downloaded 05/12/2026). The lecturer quoted 3.9% = the January 2026 version (ctryprem.html, 'Last updated January 5, 2026'); the July version is the latest published before the investment date. Group decision 05/12/2026.",
+  "url": "https://pages.stern.nyu.edu/~adamodar/pc/datasets/ctrypremJuly26.xlsx",
+  "url_jan": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html"
+ },
+ "prices": {
+  "source": "VNDirect dchart API, daily adjusted close",
+  "url": "https://dchart-api.vndirect.com.vn/dchart/history"
+ },
+ "ratios": {
+  "source": "VNDirect finfo API v4/ratios, point-in-time: market ratios at 30/09/2026, statements at 30/06/2026 (published before 01/10)",
+  "url": "https://api-finfo.vndirect.com.vn/v4/ratios"
+ },
+ "fees": {
+  "broker_fee": 0.0015,
+  "sell_tax": 0.001,
+  "note": "Broker fee 0.15% per side = industry average brokerage fee (Saigon Times/Tuoi Tre, 19/07/2026: average fee 0.15%, common range 0.1-0.15%). Sale tax 0.1% of sale value (PIT on securities transfers).",
+  "url": "https://tuoitre.vn/saigontimes/cat-giam-chi-phi-dang-la-tam-diem-cua-cac-cong-ty-chung-khoan-1061143861.htm"
+ },
+ "constraints": {
+  "n_stocks": 4,
+  "max_weight": 0.4,
+  "sigma_max": 0.25,
+  "shortfall_loss": 0.15,
+  "shortfall_prob_max": 0.15,
+  "target": 0.15,
+  "exclusions": [
+   "tobacco",
+   "gambling",
+   "coal mining and coal-fired power",
+   "residential real-estate developers"
+  ],
+  "min_weight": 0.0,
+  "min_weight_note": "No minimum: weights come from the frontier (group decision 05/12/2026)",
+  "liquidity_bn": 9,
+  "liquidity_note": "Group decision 05/12/2026: 20-day average value traded >= 9 bn VND (judgement, not a published standard; for a 200 m VND portfolio the largest position is under 1% of daily value)",
+  "excluded_stocks": {
+   "POW": "coal-fired power ~30% of output (Vung Ang 1)",
+   "PVT": "PetroVietnam Transportation: crude/product tankers; profit driven by Hormuz tanker rates = oil & gas, a sector avoided in step 2"
+  },
+  "review_rule": "Global minimum-variance portfolio of the held stocks (weights 0-40%), data to 30/10/2026"
+ },
+ "dates": {
+  "estimation": [
+   "2023-10-01",
+   "2026-09-30"
+  ],
+  "invest": "2026-10-01",
+  "review": "2026-11-02",
+  "review_data": "2026-10-30",
+  "end": "2026-11-30"
+ }
+}
