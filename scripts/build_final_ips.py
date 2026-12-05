@@ -54,7 +54,7 @@ k.table([["Constraint", "Policy"],
          ["Legal and regulatory", "Long-only: no short selling, no margin or other borrowing. Only shares listed on HOSE."],
          ["Taxes and costs", "Personal income tax of 0.1% on the value of every sale; 5% tax on cash dividends. "
           "Brokerage fee 0.15% of trade value on each side (industry average)."],
-         ["Exclusions and unique circumstances", "Excluded: tobacco, gambling, coal mining and coal-fired power, "
+         ["ESG / ethical preferences and unique circumstances", "Negative (exclusion) ESG screen. Excluded: tobacco, gambling, coal mining and coal-fired power, "
           "residential real-estate developers. Companies are not required to publish a sustainability report."]], W2)
 k.para("", after=0)
 
@@ -116,7 +116,7 @@ k.para("", after=0)
 
 k.h("7. How the IPS Drives the Portfolio Process")
 k.table([["Step", "IPS inputs used", "Output"],
-         ["2. Market and sectors", "Vietnam only; exclusions; 3–4 sectors",
+         ["2. Market and sectors", "Vietnam only; ESG exclusion screen; 3–4 sectors",
           "Four macro factors → steel and construction materials, retail, power; ports and logistics screened but no "
           "stock passed"],
          ["3. Stocks and frontier", "Top-200 HOSE; liquidity ≥ VND 9 bn; 40% cap; E(r) = 15%, σ < 25%, P(loss) ≤ 15%",
@@ -160,7 +160,6 @@ for s in ["FTSE Russell upgrade of Vietnam, effective 21/9/2026 – Doanh nhân 
           "Prices and ratios: VNDirect dchart and finfo APIs"]:
     k.small(s)
 k.h("Group information (for the report cover page)", 2)
-# Members table removed in the public repository (names and student IDs are in the group Drive version).
 k.table([["No.", "Full name", "Student ID"]] + [[str(i), "[Full name]", "[Student ID]"] for i in range(1, 7)], [800, 5000, 3838], first_bold=False)
 
 out = os.path.join(B, "final", "BUS520_Group01_IPS_Final.docx")

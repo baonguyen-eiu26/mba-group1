@@ -128,7 +128,7 @@ def frontier(inp, p, npts=25):
     return pd.DataFrame(rows)
 
 
-def random_cloud(inp, k=5000, seed=520):
+def random_cloud(inp, k=2000, seed=520):
     n = len(inp["mu"]); U = np.random.default_rng(seed).random((k, n)); W = U / U.sum(axis=1, keepdims=True)
     return pd.DataFrame({"E(r)": W @ inp["mu"].values,
                          "sigma": np.sqrt(np.einsum("ij,jk,ik->i", W, inp["cov"].values, W)),
@@ -316,3 +316,16 @@ def event_rank(cmp):
     g["Chênh lệch tốt–xấu"] = g["Tốt nhất"] - g["Xấu nhất"]
     # client's ability to bear risk has fallen: maximise the worst case, then the average
     return g.sort_values(["Xấu nhất", "Trung bình"], ascending=False).reset_index(drop=True)
+
+
+# ---------------- stress test (lecturer: 1–2 inputs, Base/Best/Worst, frontier redrawn) ----------------
+def stress_scn(cfg: dict, case: str, vals: dict | None = None) -> dict:
+    """Scenario overrides for one stress case; vals = {variable id: value in the variable's unit} (sliders)."""
+    s = copy.deepcopy(cfg["scenarios"][case].get("overrides", {}))
+    for v in cfg["variables"]:
+        x = (vals or {}).get(v["id"], v["values"][case]) * v.get("scale", 1)
+        if v["param"].startswith("mu_shift."):
+            s["mu_shift"] = {**s.get("mu_shift", {}), v["param"].split(".", 1)[1]: x}
+        else:
+            s[v["param"]] = x
+    return s

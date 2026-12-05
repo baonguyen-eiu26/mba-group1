@@ -72,7 +72,7 @@ k.table([["Thông tin", "Nội dung", "Ý nghĩa cho bài"],
          ["Rủi ro", "Chấp nhận biến động nhưng không chấp nhận lỗ > 15% trong 1 năm",
           "Thành 2 giới hạn: σ < 25% và P(lỗ > 15%) ≤ 15%"],
          ["Ràng buộc", "Chỉ cổ phiếu HOSE, không vay ký quỹ, không bán khống; phí 0,15%/chiều; thuế 0,1% khi bán; "
-          "loại trừ thuốc lá, cờ bạc, than, BĐS nhà ở", "Giới hạn tập cổ phiếu được chọn"],
+          "sàng lọc ESG loại trừ: thuốc lá, cờ bạc, than, BĐS nhà ở", "Giới hạn tập cổ phiếu được chọn"],
          ["Sự kiện 02/11", "Người vợ mang thai sớm hơn dự kiến, chi phí sinh đến trong ~9 tháng",
           "Khả năng chịu rủi ro giảm → review về GMV"]], [1500, 5038, 3100])
 k.caption("Bảng 2. Input của khách hàng.")
@@ -116,7 +116,7 @@ k.table([["Mã", "E(r) lịch sử", "σ năm", "β", "CAPM k", "Tỷ trọng 01
 k.caption("Bảng 3. Đầu vào và tỷ trọng (Excel Stats, Optimal).")
 k.bullet("**Tổ hợp:** 15 tổ hợp 4 mã từ 6 ứng viên, 9 tổ hợp đúng luật ngành; với mỗi tổ hợp tìm tỷ trọng có E(r) = 15% "
          "và σ nhỏ nhất; 5 tổ hợp đạt mọi giới hạn IPS; chọn tổ hợp σ thấp nhất: BMP–NT2–MWG–HPG (σ 21,29%).")
-k.bullet("**Đường biên hiệu quả:** 5.000 danh mục ngẫu nhiên (RAND/SUM) vẽ vùng khả thi; Solver tìm điểm chính xác. "
+k.bullet("**Đường biên hiệu quả:** 2.000 danh mục ngẫu nhiên (RAND/SUM) vẽ vùng khả thi; Solver tìm điểm chính xác. "
          f"Kết quả σ {pct(F['sigma'])}, P(lỗ > 15%) {pct(F['P'])} → đạt IPS.")
 k.bullet("**Vì sao NT2 có E(r) thấp nhất (3%) mà tỷ trọng lớn nhất?** Vì NT2 tương quan thấp nhất với 3 mã còn lại nên "
          "giúp giảm σ danh mục nhiều nhất. Tối ưu danh mục quan tâm đến đóng góp vào rủi ro chung, không chỉ E(r) từng mã.")
@@ -208,10 +208,13 @@ k.table([["Câu hỏi", "Trả lời gợi ý"]] + [[q, a] for q, a in qa], [330
 k.caption("Bảng 6. Hỏi – đáp.")
 
 # ---------------- 7. Dashboard ----------------
-k.h("7. Dashboard Streamlit: biến cố và kịch bản")
+k.h("7. Dashboard Streamlit: stress test, biến cố và kịch bản")
 k.para("Thư mục **dashboard** chạy cùng mô hình với Report và Excel (bài nộp khớp từng đồng: 206.453.887 VND). Thanh bên có "
-       "4 chế độ, chọn chế độ nào thì mọi chỉ số, biểu đồ và kiểm tra IPS cập nhật ngay:")
+       "5 chế độ, chọn chế độ nào thì mọi chỉ số, biểu đồ và kiểm tra IPS cập nhật ngay:")
 k.bullet("**Bài nộp (gốc):** đúng số liệu Report.")
+k.bullet("**Stress test Base / Best / Worst (theo yêu cầu đề bài và lời thầy):** 2 biến đầu vào (giá nhựa PVC → E(r) BMP; "
+         "σ tối đa khách chấp nhận), 3 nút Base/Best/Worst và thanh trượt; đường biên, danh mục tối ưu và E(r) kỳ vọng vẽ lại, "
+         "kết quả thực tế của danh mục đã đầu tư giữ nguyên (mục 9).")
 k.bullet("**Biến cố – vợ sinh sớm, cần tiền trước hạn:** 2 thanh trượt cố định cho biến cố: **số tiền cần rút** và "
          "**ngày cần tiền**; dashboard so sánh 4 cách xử lý và tự chọn phương án tối ưu (mục 8).")
 k.bullet("**Tùy chỉnh:** tự kéo/nhập mọi thông số (mục tiêu E(r), σ tối đa, tỷ trọng tối đa, Rf, MRP, cách tính E(r), "
@@ -255,6 +258,30 @@ k.table(rows, [3338, 2300, 800, 800, 1000, 1400], right=(2, 4, 5), sz=16)
 k.caption("Bảng 9. Kết quả các kịch bản soạn sẵn (HPR là lợi suất theo thời gian, loại ảnh hưởng của tiền nộp/rút).")
 k.note("Kịch bản ghi \"GIẢ ĐỊNH\" là tình huống giả lập để thảo luận, không phải dữ liệu thật. Vốn 300 triệu: lợi suất % gần "
        "như không đổi (cổ phiếu không có lợi thế quy mô), chỉ số tiền lãi tăng.")
+
+# ---------------- 9. Stress test ----------------
+SCF = json.load(open(os.path.join(B, "dashboard", "stress.json"), encoding="utf-8"))
+k.h("9. Stress test Base / Best / Worst")
+k.para("**Yêu cầu.** Đề bài: nút tương tác thay đổi thông số khách hàng và/hoặc biến thị trường để thấy đường biên, danh mục tối ưu "
+       "và E(r) kỳ vọng thay đổi tức thì. Thầy: chọn 1–2 biến, có nút Base/Best/Worst, đường biên tự cập nhật, các chỉ số đã thực hiện "
+       "(HPR, Sharpe, Treynor, Jensen, IR) giữ nguyên vì giá thật trong kỳ không đổi.", jc="left")
+k.table([["Biến", "Base", "Best", "Worst", "Cơ chế tác động"]] +
+        [[v["name"] + f" ({v['unit']})"] + [f"{v['values'][c]:g}" + ("" if v["sources"][c]["status"] == "nguồn thật" else " (DEMO)")
+                                            for c in ("Base", "Best", "Worst")] + [v["transmission"]] for v in SCF["variables"]],
+        [2600, 900, 900, 900, 4338], sz=16)
+k.caption("Bảng 10. Hai biến của stress test (DEMO = Claude đề xuất, nhóm xác nhận trong file sườn BUS520_Group01_Suon_kich_ban.docx).")
+rows = [["Kịch bản", "BMP", "NT2", "MWG", "HPG", "E(r)", "σ", "P(lỗ>15%)", "Đạt IPS"]]
+for c in ("Base", "Best", "Worst"):
+    r = model.run(model.stress_scn(SCF, c), px, with_frontier=False); f = r["formation"]
+    rows.append([c] + [pct(f["w"][t]) for t in ("BMP", "NT2", "MWG", "HPG")] + [pct(f["E"]), pct(f["sigma"]), pct(f["P"]),
+                "Có" if all(x[2] for x in r["checks"]) else "Không"])
+k.table(rows, [1300, 900, 900, 900, 900, 1000, 1000, 1300, 1338], right=(1, 2, 3, 4, 5, 6, 7), sz=16)
+k.caption("Bảng 11. Danh mục tối ưu ngày 01/10 theo từng kịch bản.")
+for c in ("Best", "Worst"):
+    k.bullet(f"**{c}:** {SCF['scenarios'][c]['story']} {SCF['scenarios'][c]['action']}")
+k.bullet("**Vì sao không tính lại HPR, Sharpe… theo kịch bản:** kịch bản chỉ đổi giả định kỳ vọng tại ngày lập danh mục; giá thật "
+         "01/10–30/11 đã xảy ra nên kết quả của khách là cố định. Dashboard có ô tham khảo \"nếu đã chọn danh mục kịch bản\" để nhìn "
+         "lại, ghi rõ là giả định.")
 
 for sec in k.doc.sections:
     for t in sec.footer._element.iter(qn("w:t")):

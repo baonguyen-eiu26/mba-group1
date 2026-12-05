@@ -1,0 +1,40 @@
+﻿Level,Sector,Symbol / basket,Macro factor sector,Chosen (stock),Stocks,1Y return (%),YTD 2026 (%),"3Y ann. return, arith. (%)",3Y CAGR (%),3Y ann. sigma (%),Sharpe-like (Rf 4.55%),Start date (3Y),End date,Obs (3Y)
+HOSE sector index,VN-Index (benchmark),VNINDEX,,,,6.43,-0.89,17.53,15.27,18.56,0.7,2023-09-29,2026-09-30,746
+HOSE sector index,VN30 large caps,VN30,,,,2.34,-6.1,20.27,17.78,19.22,0.82,2023-09-29,2026-09-30,746
+HOSE sector index,Financials,VNFIN,,,,-10.52,-3.88,18.24,15.43,20.96,0.65,2023-09-29,2026-09-30,746
+HOSE sector index,Real estate,VNREAL,,,,63.05,13.93,55.69,47.7,30.69,1.67,2023-09-29,2026-09-30,746
+HOSE sector index,Information technology,VNIT,,,,-24.7,-26.57,3.38,-0.64,28.26,-0.04,2023-09-29,2026-09-30,746
+HOSE sector index,Consumer staples,VNCONS,,,,-9.75,-9.29,-0.94,-2.66,18.9,-0.29,2023-09-29,2026-09-30,746
+HOSE sector index,Health care,VNHEAL,,,,-27.03,-25.67,-1.93,-3.26,16.79,-0.39,2023-09-29,2026-09-30,746
+HOSE sector index,Energy,VNENE,,,,48.23,32.58,14.86,9.08,31.73,0.32,2023-09-29,2026-09-30,746
+HOSE sector index,Materials (incl. steel),VNMAT,Public investment -> steel & construction materials,HPG,,-22.8,-15.37,1.76,-1.01,23.51,-0.12,2023-09-29,2026-09-30,746
+HOSE sector index,"Industrials (incl. construction, ports & logistics)",VNIND,Public investment / Exports & FDI,BMP (constr. materials),,-17.18,-17.59,6.93,4.2,22.43,0.11,2023-09-29,2026-09-30,746
+HOSE sector index,Consumer discretionary (incl. retail),VNCOND,Consumption -> retail,MWG,,-13.33,-22.24,7.52,4.14,25.05,0.12,2023-09-29,2026-09-30,746
+HOSE sector index,Utilities (incl. power),VNUTI,Industrial output / power demand -> electricity,NT2,,10.14,2.47,5.62,3.35,20.62,0.05,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Automobiles & Parts,EW Automobiles & Parts,,,3 (3 with full 3Y history),11.41,8.58,40.47,33.5,30.58,1.17,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Banks,EW Banks,,,22 (22 with full 3Y history),-3.08,1.05,22.8,20.16,19.48,0.94,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Beverages,EW Beverages,,,4 (4 with full 3Y history),11.0,6.76,17.88,16.19,15.66,0.85,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Chemicals,EW Chemicals,,,11 (11 with full 3Y history),0.11,4.78,20.68,17.41,22.4,0.72,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Construction & Materials,EW Construction & Materials,Public investment -> steel & construction materials,BMP,12 (11 with full 3Y history),-15.05,-12.66,11.15,8.87,19.74,0.33,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Electricity,EW Electricity,Industrial output / power demand -> electricity,NT2,13 (13 with full 3Y history),-4.07,-1.65,8.08,7.24,11.69,0.3,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Food Producers,EW Food Producers,,,14 (13 with full 3Y history),-9.37,-13.1,11.43,9.65,17.12,0.4,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Forestry & Paper,EW Forestry & Paper,,,2 (1 with full 3Y history),10.51,24.6,11.52,6.45,30.14,0.23,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),"Gas, Water & Multiutilities","EW Gas, Water & Multiutilities",,,5 (5 with full 3Y history),3.58,2.77,6.47,5.19,15.08,0.13,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),General Financial,EW General Financial,,,19 (14 with full 3Y history),-30.54,-17.64,5.84,1.03,30.44,0.04,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),General Retailers,EW General Retailers,Consumption -> retail,MWG,9 (8 with full 3Y history),12.32,1.55,13.34,11.09,19.25,0.46,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Health care,EW Health care,,,6 (6 with full 3Y history),3.41,-4.44,9.65,8.47,13.92,0.37,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Household Goods,EW Household Goods,,,4 (4 with full 3Y history),-1.87,-5.09,6.79,5.58,14.56,0.15,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Industrial Metals,EW Industrial Metals,Public investment -> steel & construction materials,HPG,3 (3 with full 3Y history),-30.81,-20.54,-2.12,-6.11,29.15,-0.23,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Industrial Transportation,EW Industrial Transportation,Exports & FDI -> ports & logistics,,15 (15 with full 3Y history),-2.16,1.61,12.55,10.7,17.33,0.46,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Nonlife Insurance,EW Nonlife Insurance,,,5 (5 with full 3Y history),-1.07,3.76,11.77,9.35,20.29,0.36,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Oil & Gas,EW Oil & Gas,,,3 (3 with full 3Y history),46.98,33.25,22.35,15.46,33.44,0.53,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Other industrials,EW Other industrials,,,7 (7 with full 3Y history),-19.95,-22.19,17.2,13.57,24.3,0.52,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Personal Goods,EW Personal Goods,,,2 (2 with full 3Y history),-23.9,-21.69,-2.67,-5.56,24.84,-0.29,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Real Estate Investment & Services,EW Real Estate Investment & Services,,,33 (31 with full 3Y history),-31.48,-25.56,2.74,0.16,22.5,-0.08,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Technology & telecom,EW Technology & telecom,,,5 (5 with full 3Y history),-23.35,-25.46,4.03,1.04,24.04,-0.02,2023-09-29,2026-09-30,746
+Equal-weight ICB basket (top-200),Travel & Leisure,EW Travel & Leisure,,,3 (2 with full 3Y history),-4.25,-14.97,30.6,25.66,26.59,0.98,2023-09-29,2026-09-30,746
+Stock (chosen),Industrial Metals,HPG,Public investment -> steel & construction materials,HPG,1,-19.82,-14.5,8.09,4.24,26.75,0.13,2023-09-29,2026-09-30,746
+Stock (chosen),Construction & Materials,BMP,Public investment -> steel & construction materials,BMP,1,9.67,-13.55,39.61,31.13,34.43,1.02,2023-09-29,2026-09-30,746
+Stock (chosen),General Retailers,MWG,Consumption -> retail,MWG,1,-5.37,-16.83,19.15,12.63,33.08,0.44,2023-09-29,2026-09-30,746
+Stock (chosen),Electricity,NT2,Industrial output / power demand -> electricity,NT2,1,-2.41,-9.24,3.6,-0.12,27.1,-0.04,2023-09-29,2026-09-30,746
+"Stock (considered, not picked)",Industrial Transportation,GMD,Exports & FDI -> ports & logistics,,1,18.36,31.75,20.64,14.71,31.17,0.52,2023-09-29,2026-09-30,746

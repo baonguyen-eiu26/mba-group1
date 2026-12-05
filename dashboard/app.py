@@ -96,15 +96,41 @@ def manual(p0, sid):
             "withdraw_mode": wm, "reserve": res * 1_000_000, "liquidate_date": str(ldt) if liq else None}
 
 
+def stress_cfg():
+    return json.loads((HERE / "stress.json").read_text(encoding="utf-8"))
+
+
 sel = -1
-MODES = ["Bài nộp (gốc)", "Biến cố: vợ sinh sớm, cần tiền trước hạn", "Tùy chỉnh (tự kéo / nhập)", "Kịch bản khác"]
+MODES = ["Bài nộp (gốc)", "Stress test: Base / Best / Worst", "Biến cố: vợ sinh sớm, cần tiền trước hạn",
+         "Tùy chỉnh (tự kéo / nhập)", "Kịch bản khác"]
 st.sidebar.title("Chế độ")
 mode = st.sidebar.radio("Chọn chế độ", MODES, label_visibility="collapsed")
-EV = None
+EV, TS = None, None
 if mode == MODES[0]:
     scn, title = {}, "Bài nộp (gốc)"
     st.sidebar.info("Đúng như Report và Excel: BMP–NT2–MWG–HPG, E(r) mục tiêu 15%, σ < 25%, tối đa 40%/mã, review 02/11 về GMV.")
 elif mode == MODES[1]:
+    TS = stress_cfg()
+    CASES = list(TS["scenarios"])
+
+    def _preset():
+        for v_ in TS["variables"]:
+            st.session_state[f"st_{v_['id']}"] = float(v_["values"][st.session_state["st_case"]])
+
+    if "st_case" not in st.session_state:
+        st.session_state["st_case"] = CASES[0]
+        _preset()
+    st.sidebar.info("Theo hướng dẫn của thầy: 1–2 biến đầu vào, bấm Base/Best/Worst → đường biên và danh mục tối ưu vẽ lại. "
+                    "Kết quả thực tế của danh mục đã đầu tư (HPR, Sharpe, Treynor, Jensen, IR) **không đổi**.")
+    st.sidebar.radio("Kịch bản", CASES, key="st_case", on_change=_preset, horizontal=True)
+    st.sidebar.caption("Kéo thanh trượt để thay đổi liên tục (bấm lại nút kịch bản để về giá trị gốc).")
+    VALS = {}
+    for v_ in TS["variables"]:
+        lo, hi, stp = v_["slider"]
+        VALS[v_["id"]] = st.sidebar.slider(f"[{v_['kind']}] {v_['name']} ({v_['unit']})", float(lo), float(hi), step=float(stp),
+                                           key=f"st_{v_['id']}")
+    scn, title = {}, "Bài nộp (kết quả thực tế giữ nguyên) · Stress test " + st.session_state["st_case"]
+elif mode == MODES[2]:
     st.sidebar.info("Biến cố: người vợ sinh sớm, gia đình phải rút tiền trước kỳ hạn 2 năm. Nhóm biết tin ở lần review 02/11 "
                     "(IPS: mang thai sớm hơn dự kiến) nhưng chưa biết chính xác ngày cần tiền.")
     amt = st.sidebar.slider("Số tiền cần rút (triệu VND)", 5, 150, 20, 5, key="ev_amt")
@@ -119,7 +145,7 @@ elif mode == MODES[1]:
                            format_func=lambda k: model.EVENT_OPTIONS[k][0] + ("  ★ tối ưu" if k == best else ""), key="ev_opt")
     scn = model.event_scn({}, opt, amt * 1e6, dsel.date())
     title = f"Biến cố: rút {amt} triệu ngày {dsel:%d/%m} – {model.EVENT_OPTIONS[opt][0]}"
-elif mode == MODES[2]:
+elif mode == MODES[3]:
     st.sidebar.caption("Bắt đầu từ bài nộp; kéo hoặc nhập để thấy các chỉ số thay đổi liên tục.")
     scn, title = manual(model.merge({}), "free"), "Tùy chỉnh"
 else:
@@ -210,8 +236,115 @@ st.info("Lập danh mục: " + F["note"] + "  \nReview 02/11: " + V["note"])
 names = ["Tổng quan", "Đường biên & danh mục tối ưu", "Hiệu quả & đóng góp", "So sánh kịch bản", "Cách tính"]
 if EV is not None:
     tev, t1, t2, t3, t4, t5 = st.tabs(["Xử lý biến cố"] + names)
+elif TS is not None:
+    tst, t1, t2, t3, t4, t5 = st.tabs(["Stress test Base / Best / Worst"] + names)
 else:
     t1, t2, t3, t4, t5 = st.tabs(names)
+
+# ---------------- stress-test tab ----------------
+if TS is not None:
+    with tst:
+        case = st.session_state["st_case"]
+        presets = {c: model.stress_scn(TS, c) for c in CASES}
+        S = run(model.stress_scn(TS, case, VALS))
+        moved = any(abs(VALS[v_["id"]] - v_["values"][case]) > 1e-9 for v_ in TS["variables"])
+        st.subheader(f"{TS['title']} – kịch bản **{case}**" + (" (đã kéo tay)" if moved else ""))
+        st.markdown(f"**Tình huống.** {TS['scenarios'][case]['story']}")
+        rows = []
+        for v_ in TS["variables"]:
+            r_ = {"Biến": v_["name"], "Loại": v_["kind"]}
+            for c in CASES:
+                src = v_["sources"][c]
+                r_[c] = f"{v_['values'][c]:+g}" if v_["param"].startswith("mu_shift") else f"{v_['values'][c]:g}"
+                r_[c] += "" if src["status"] == "nguồn thật" else " (DEMO)"
+            r_["Đang dùng"] = f"{VALS[v_['id']]:g} {v_['unit']}"
+            rows.append(r_)
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        with st.expander("Cơ chế tác động và nguồn của từng giá trị", expanded=False):
+            for v_ in TS["variables"]:
+                st.markdown(f"**{v_['name']}** – {v_['transmission']}")
+                for c in CASES:
+                    src = v_["sources"][c]
+                    st.markdown(f"- {c} ({src['status']}): {src['text']}")
+        if "error" in S:
+            st.error(S["error"])
+        else:
+            SF = S["formation"]; i1 = SF["inputs"]
+            m = st.columns(5)
+            dd = lambda x: None if abs(x) < 0.0005 else f"{x * 100:+.1f} đ% vs Base"
+            m[0].metric("E(r) danh mục tối ưu", pct(SF["E"]), dd(SF["E"] - BF["E"]))
+            m[1].metric("σ năm", pct(SF["sigma"]), dd(SF["sigma"] - BF["sigma"]), delta_color="inverse")
+            m[2].metric("P(lỗ > 15%)", pct(SF["P"]), dd(SF["P"] - BF["P"]), delta_color="inverse")
+            m[3].metric("β / CAPM k", f"{SF['beta_p']:.2f} / {pct(SF['capm_p'])}")
+            ok_all = all(ok for *_, ok in S["checks"])
+            m[4].metric("Đạt IPS?", "✅ Đạt" if ok_all else "❌ Không")
+            st.info("**Danh mục tối ưu:** " + SF["note"] + "  \n**Hành động đề xuất (" + case + "):** " + TS["scenarios"][case]["action"])
+            c1, c2 = st.columns([1.5, 1])
+            with c1:
+                fig = go.Figure()
+                fb, fs = B["frontier"], S["frontier"]
+                fig.add_scatter(x=fb["sigma"], y=fb["E(r)"], mode="lines", name="Đường biên Base (bài nộp)",
+                                line=dict(color=GREY, dash="dash", width=2))
+                if len(fs):
+                    fig.add_scatter(x=fs["sigma"], y=fs["E(r)"], mode="lines", name=f"Đường biên {case}", line=dict(color=NAVY, width=3))
+                i0 = BF["inputs"]
+                fig.add_scatter(x=i0["sd"], y=i0["mu"], mode="markers", name="Từng mã (Base)",
+                                marker=dict(size=9, color=LIGHT, symbol="diamond"))
+                fig.add_scatter(x=i1["sd"], y=i1["mu"], mode="markers+text", text=list(i1["mu"].index), textposition="top center",
+                                name=f"Từng mã ({case})", marker=dict(size=10, color=GREY, symbol="diamond"))
+                for t in i1["mu"].index:
+                    if t in i0["mu"].index and abs(i1["mu"][t] - i0["mu"][t]) > 1e-9:
+                        fig.add_annotation(x=i1["sd"][t], y=i1["mu"][t], ax=i0["sd"][t], ay=i0["mu"][t], xref="x", yref="y",
+                                           axref="x", ayref="y", arrowhead=2, arrowcolor=RED, showarrow=True, text="")
+                fig.add_scatter(x=[BF["sigma"]], y=[BF["E"]], mode="markers", name="Danh mục Base",
+                                marker=dict(size=15, color=GREY, symbol="star"))
+                fig.add_scatter(x=[SF["sigma"]], y=[SF["E"]], mode="markers", name=f"Danh mục tối ưu {case}",
+                                marker=dict(size=19, color=RED, symbol="star"))
+                sp = S["params"]
+                fig.add_vline(x=sp["sigma_max"], line_dash="dot", line_color=RED, annotation_text=f"σ tối đa {sp['sigma_max']:.1%}")
+                fig.add_hline(y=sp["target"], line_dash="dot", line_color=GOLD, annotation_text=f"mục tiêu {sp['target']:.0%}")
+                fig.update_layout(xaxis_title="σ năm", yaxis_title="E(r) năm", xaxis_tickformat=".0%", yaxis_tickformat=".0%",
+                                  height=520, margin=dict(t=20), legend=dict(orientation="h", y=-0.18))
+                st.plotly_chart(fig, width="stretch")
+            with c2:
+                tk_ = S["tickers"]
+                tw = pd.DataFrame({"E(r) Base": [i0["mu"].get(t, np.nan) for t in tk_], f"E(r) {case}": [i1["mu"][t] for t in tk_],
+                                   "Tỷ trọng Base": [BF["w"].get(t, 0.0) for t in tk_], f"Tỷ trọng {case}": [SF["w"][t] for t in tk_]},
+                                  index=tk_)
+                tw["Thay đổi tỷ trọng"] = tw[f"Tỷ trọng {case}"] - tw["Tỷ trọng Base"]
+                st.markdown("**E(r) từng mã và tỷ trọng tối ưu**")
+                st.dataframe(tw.map(lambda x: pct(x, 1)), width="stretch")
+                st.markdown("**Kiểm tra IPS của danh mục tối ưu mới**")
+                st.dataframe(pd.DataFrame([{"Điều kiện": a, "Giá trị": b, "Đạt": "✅" if ok else "❌"} for a, b, ok in S["checks"]]),
+                             hide_index=True, width="stretch")
+            st.markdown("**So sánh nhanh 3 kịch bản (giá trị gốc của từng nút)**")
+            cmp_rows = []
+            for c in CASES:
+                Rc = run(presets[c], frontier=False)
+                if "error" in Rc:
+                    continue
+                f_ = Rc["formation"]
+                cmp_rows.append({"Kịch bản": c, "E(r)": pct(f_["E"]), "σ": pct(f_["sigma"]), "P(lỗ>15%)": pct(f_["P"]),
+                                 **{t: pct(f_["w"][t]) for t in Rc["tickers"]},
+                                 "Đạt IPS": "✅" if all(ok for *_, ok in Rc["checks"]) else "❌", "Cách chọn": f_["note"]})
+            st.dataframe(pd.DataFrame(cmp_rows), hide_index=True, width="stretch")
+        st.markdown("**Kết quả thực tế của danh mục đã đầu tư 01/10 – 30/11/2026 (không đổi theo kịch bản)**")
+        PB = B["perf"]["Danh mục"]
+        st.dataframe(pd.DataFrame([{"HPR": pct(PB["HPR"], 2), "EAR": pct(PB["EAR"]), "Sharpe": num(PB["Sharpe"]),
+                                    "Treynor": pct(PB["Treynor"]), "Jensen α": pct(PB["Jensen"]), "IR": num(PB["IR"]),
+                                    "MDD": pct(PB["MDD"])}]), hide_index=True, width="stretch")
+        if "error" not in S and st.checkbox("Tham khảo (nhìn lại): nếu ngày 01/10 đã chọn danh mục của kịch bản này thì kết quả thực tế ra sao?",
+                                            key="st_hind"):
+            PS = S["perf"]["Danh mục"]
+            st.dataframe(pd.DataFrame([{"Danh mục": n_, "HPR": pct(x["HPR"], 2), "EAR": pct(x["EAR"]), "Sharpe": num(x["Sharpe"]),
+                                        "Treynor": pct(x["Treynor"]), "Jensen α": pct(x["Jensen"]), "IR": num(x["IR"]),
+                                        "MDD": pct(x["MDD"])} for n_, x in [("Đã đầu tư (bài nộp)", PB), (f"Danh mục {case} (giả định)", PS)]]),
+                         hide_index=True, width="stretch")
+            st.caption("Chỉ để tham khảo: dùng cùng giá thật 01/10–30/11 nhưng tỷ trọng của kịch bản (vẫn review 02/11 như bài nộp). "
+                       "Đây là kết quả nhìn lại, không phải kết quả của khách hàng, nên không thay các chỉ số ở trên.")
+        st.caption("Stress test chỉ thay đầu vào kỳ vọng (E(r), giới hạn của khách) tại ngày lập danh mục 01/10/2026: đường biên, "
+                   "danh mục tối ưu và E(r) kỳ vọng thay đổi; giá thật trong kỳ đánh giá không đổi nên các chỉ số đã thực hiện giữ nguyên. "
+                   "Giá trị ghi (DEMO) là đề xuất của Claude, nhóm cần xác nhận nguồn (file sườn BUS520_Group01_Suon_kich_ban.docx).")
 
 # ---------------- event tab ----------------
 if EV is not None:
@@ -320,7 +453,7 @@ with t2:
     fig.update_layout(xaxis_title="σ năm", yaxis_title="E(r) năm", xaxis_tickformat=".0%", yaxis_tickformat=".0%", height=560,
                       margin=dict(t=20), legend=dict(orientation="h", y=-0.15))
     st.plotly_chart(fig, width="stretch")
-    st.caption("5.000 danh mục ngẫu nhiên (RAND/SUM, seed 520) như Week 5; đường biên = σ nhỏ nhất ở mỗi mức E(r), "
+    st.caption("2.000 danh mục ngẫu nhiên (RAND/SUM, seed 520) như Week 5; đường biên = σ nhỏ nhất ở mỗi mức E(r), "
                f"tỷ trọng 0–{p['max_weight']:.0%}. Danh mục chọn: E(r) {pct(F['E'])}, σ {pct(F['sigma'])}, β {num(F['beta_p'])}, "
                f"CAPM yêu cầu {pct(F['capm_p'])}.")
     st.dataframe(i0["corr"].map(num), width="stretch")
@@ -458,7 +591,7 @@ with t5:
     st.latex(r"E(r_p)=\sum w_i E(r_i) \qquad \sigma_p=\sqrt{w^\top \Sigma w},\ \Sigma = Cov_{ngày}\times 252")
     st.latex(r"P(\text{lỗ}>15\%) = \Phi\!\left(\frac{-15\% - E(r_p)}{\sigma_p}\right)")
     st.markdown("""
-- Monte Carlo: tỷ trọng ngẫu nhiên RAND()/SUM (sheet MonteCarlo có 2.000 dòng; Report và dashboard dùng 5.000, seed 520).
+- Monte Carlo: tỷ trọng ngẫu nhiên RAND()/SUM (2.000 danh mục, cùng số dòng với sheet MonteCarlo; dashboard cố định seed 520).
 - Solver/SLSQP: min σ_p với E(r_p) = mục tiêu, Σw = 1, 0 ≤ w ≤ 40%.
 - Quy tắc IPS: nếu không danh mục nào đạt mục tiêu mà vẫn thoả σ < giới hạn và P(lỗ>15%) ≤ giới hạn → lấy E(r) cao nhất thoả cả hai; nếu không danh mục nào thoả → GMV và báo ❌.
 - Review 02/11: danh mục phương sai nhỏ nhất (GMV) của cùng 4 mã, dữ liệu đến 30/10.

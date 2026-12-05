@@ -37,8 +37,8 @@ w_main = opt(lambda w: w @ cov0.values @ w, [{"type": "eq", "fun": lambda w: w @
 s_main = sig(w_main, cov0)
 w_minv = opt(lambda w: w @ cov0.values @ w, [])
 w_maxe = opt(lambda w: -(w @ mu0.values), [{"type": "ineq", "fun": lambda w: (SMAX - 1e-4) ** 2 - w @ cov0.values @ w}])
-# Week 5 style random portfolios: w = RAND / SUM(RAND), 5,000 draws
-rng = np.random.default_rng(520); U = rng.random((5000, n)); W = U / U.sum(axis=1, keepdims=True)
+# Week 5 style random portfolios: w = RAND / SUM(RAND), 2,000 draws (same count as the Excel sheet MonteCarlo)
+rng = np.random.default_rng(520); U = rng.random((2000, n)); W = U / U.sum(axis=1, keepdims=True)
 sim = pd.DataFrame(W, columns=[f"w_{t}" for t in TK]); sim["E(r)"] = W @ mu0.values
 sim["sigma"] = np.sqrt(np.einsum("ij,jk,ik->i", W, cov0.values, W)); sim["Max weight <= 40%"] = (W <= WMAX).all(axis=1)
 pick = sim[sim["Max weight <= 40%"] & (sim["E(r)"] >= TARGET)].sort_values("sigma").head(1)

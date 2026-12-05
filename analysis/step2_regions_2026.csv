@@ -1,0 +1,16 @@
+﻿Market,Index / ticker,Type,Currency,1Y return (%),1Y return in USD (%),YTD 2026 (%),"3Y ann. return, arith. (%)",3Y CAGR (%),3Y ann. sigma (%),Return/sigma (3Y),Sharpe-like (Rf 4.55%),Start date (3Y),End date,Obs (3Y),Source
+Vietnam,VNINDEX,"Index (VN-Index, HOSE)",VND,6.43,8.35,-0.89,17.53,15.27,18.56,0.94,0.7,2023-09-29,2026-09-30,746,VNDirect dchart
+Vietnam (large caps),VN30,Index (VN30),VND,2.34,4.18,-6.1,20.27,17.78,19.22,1.05,0.82,2023-09-29,2026-09-30,746,VNDirect dchart
+United States,^GSPC,Index (S&P 500),USD,14.4,14.4,11.77,22.78,21.26,15.01,1.52,1.21,2023-09-29,2026-09-30,752,Yahoo Finance
+Japan,^N225,Index (Nikkei 225),JPY,48.56,39.55,32.61,33.55,27.93,26.05,1.29,1.11,2023-09-29,2026-09-30,730,Yahoo Finance
+Hong Kong,^HSI,Index (Hang Seng),HKD,-8.35,-9.1,-3.97,14.77,11.37,23.17,0.64,0.44,2023-09-29,2026-09-30,737,Yahoo Finance
+China,000001.SS,Index (Shanghai Composite),CNY,-1.05,5.07,-3.19,9.03,7.28,16.22,0.56,0.28,2023-09-28,2026-09-30,726,Yahoo Finance
+South Korea,^KS11,Index (KOSPI),KRW,99.67,106.49,62.26,51.55,40.37,35.4,1.46,1.33,2023-09-27,2026-09-30,728,Yahoo Finance
+Taiwan,^TWII,Index (TAIEX),TWD,85.67,77.36,65.52,49.4,43.01,23.93,2.06,1.87,2023-09-28,2026-09-30,727,Yahoo Finance
+India,^BSESN,Index (BSE Sensex),INR,-9.7,-16.37,-14.95,4.27,3.26,13.33,0.32,-0.02,2023-09-29,2026-09-30,737,Yahoo Finance
+Singapore,^STI,Index (Straits Times),SGD,31.99,33.27,22.16,21.75,20.8,11.85,1.83,1.45,2023-09-29,2026-09-30,754,Yahoo Finance
+Malaysia,^KLSE,Index (FTSE Bursa Malaysia KLCI),MYR,2.44,5.59,-1.72,5.76,5.05,10.31,0.56,0.12,2023-09-29,2026-09-30,735,Yahoo Finance
+Indonesia,^JKSE,Index (Jakarta Composite),IDR,-24.69,-29.75,-29.79,-2.74,-4.36,19.72,-0.14,-0.37,2023-09-29,2026-09-30,712,Yahoo Finance
+Thailand (proxy),THD,"ETF (iShares MSCI Thailand, USD) - SET index not available",USD,19.73,19.73,18.17,6.67,4.1,22.06,0.3,0.1,2023-09-29,2026-09-30,752,Yahoo Finance
+Emerging markets (proxy),EEM,"ETF (iShares MSCI Emerging Markets, USD)",USD,25.07,25.07,22.08,23.31,20.71,20.07,1.16,0.93,2023-09-29,2026-09-30,752,Yahoo Finance
+"Vietnam (USD, foreign-investor view)",VNM,"ETF (VanEck Vietnam, USD)",USD,-4.99,-4.99,-11.16,11.46,7.77,25.79,0.44,0.27,2023-09-29,2026-09-30,752,Yahoo Finance

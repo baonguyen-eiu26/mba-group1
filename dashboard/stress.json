@@ -1,0 +1,89 @@
+{
+  "_note": "Module stress test theo hướng dẫn của thầy: 1–2 biến đầu vào, nút Base/Best/Worst, đường biên vẽ lại, chỉ số của danh mục đã đầu tư giữ nguyên. Sửa file này (hoặc điền file sườn BUS520_Group01_Suon_kich_ban.docx rồi báo Claude) để đổi biến và giá trị. status: 'nguồn thật' = đã có nguồn; 'DEMO' = Claude đề xuất, nhóm cần xác nhận hoặc thay.",
+  "title": "Giá nhựa PVC và khẩu vị rủi ro của khách sau khi vợ mang thai",
+  "variables": [
+    {
+      "id": "pvc",
+      "kind": "Thị trường",
+      "name": "Giá nhựa PVC đầu vào → E(r) của BMP",
+      "param": "mu_shift.BMP",
+      "unit": "điểm %/năm",
+      "scale": 0.01,
+      "slider": [
+        -25,
+        25,
+        0.5
+      ],
+      "values": {
+        "Base": 0,
+        "Best": 12.8,
+        "Worst": -8.9
+      },
+      "transmission": "BMP mua bột PVC làm nguyên liệu chính. Giả định giá cổ phiếu đi theo lợi nhuận khi P/E không đổi, nên mức thay đổi lợi nhuận được cộng thẳng vào E(r) lịch sử của BMP (39,3%/năm). Các mã khác giữ nguyên.",
+      "sources": {
+        "Base": {
+          "status": "nguồn thật",
+          "text": "E(r) lịch sử 3 năm đến 30/09/2026 (giá VNDirect), như bài nộp."
+        },
+        "Best": {
+          "status": "DEMO",
+          "text": "PVC hạ nhiệt, lợi nhuận BMP tăng lại như tốc độ EPS 12 tháng gần nhất +12,8% (VNDirect, chỉ số tại 30/09/2026; Report Bảng 4). Nhóm xác nhận hoặc thay bằng dự báo của công ty chứng khoán."
+        },
+        "Worst": {
+          "status": "nguồn thật",
+          "text": "Lợi nhuận quý 3/2026 của BMP −8,9% so với cùng kỳ; biên lãi gộp ~40% so với 48% do giá PVC tăng (CafeF, 18/10/2026; Report [24])."
+        }
+      }
+    },
+    {
+      "id": "risk",
+      "kind": "Khách hàng",
+      "name": "σ tối đa khách chấp nhận (sau khi vợ mang thai)",
+      "param": "sigma_max",
+      "unit": "%/năm",
+      "scale": 0.01,
+      "slider": [
+        15,
+        30,
+        0.5
+      ],
+      "values": {
+        "Base": 25,
+        "Best": 25,
+        "Worst": 20
+      },
+      "transmission": "Không làm dịch đường biên; làm dịch điểm được chọn trên đường biên. Nếu E(r) 15% cần σ cao hơn giới hạn, theo IPS lấy E(r) cao nhất trong giới hạn σ và P(lỗ > 15%) ≤ 15%.",
+      "sources": {
+        "Base": {
+          "status": "nguồn thật",
+          "text": "IPS bản cuối: σ < 25%/năm."
+        },
+        "Best": {
+          "status": "DEMO",
+          "text": "Khách giữ khẩu vị cũ vì thu nhập ổn định ~600 triệu/năm và không nợ (IPS). Nhóm xác nhận qua vai khách hàng."
+        },
+        "Worst": {
+          "status": "DEMO",
+          "text": "Khách siết rủi ro còn σ ≤ 20% (mức trong bản phỏng vấn đầu tiên của nhóm). Nhóm xác nhận qua vai khách hàng."
+        }
+      }
+    }
+  ],
+  "scenarios": {
+    "Base": {
+      "story": "Giá PVC và khẩu vị của khách như lúc lập danh mục 01/10/2026 (bài nộp).",
+      "action": "Giữ danh mục bài nộp.",
+      "overrides": {}
+    },
+    "Best": {
+      "story": "Giá PVC hạ nhiệt, BMP lấy lại đà tăng lợi nhuận; khách giữ khẩu vị rủi ro cũ.",
+      "action": "Đường biên dịch lên: ngay danh mục phương sai nhỏ nhất (GMV) đã có E(r) trên 15%, nên điểm hiệu quả có σ thấp nhất là GMV. Kỳ vọng tăng, rủi ro giảm nhẹ; tỷ trọng gần với danh mục sau review 02/11 (BMP giảm, NT2 và HPG tăng).",
+      "overrides": {}
+    },
+    "Worst": {
+      "story": "Giá PVC tiếp tục cao như quý 3/2026 và khách siết rủi ro vì sắp có con.",
+      "action": "Đường biên dịch xuống và giới hạn σ chặt hơn. Không tổ hợp tỷ trọng nào của 4 mã có σ < 20% (σ thấp nhất là của GMV, khoảng 21%), nên theo IPS dùng GMV và báo khách: hoặc chấp nhận σ khoảng 21%, hoặc thêm tài sản ít rủi ro (tiền gửi, trái phiếu) – ngoài phạm vi cách làm Week 5 100% cổ phiếu. Đây là chỗ cần đổi bộ mã hoặc loại tài sản nếu khách thật sự siết rủi ro.",
+      "overrides": {}
+    }
+  }
+}

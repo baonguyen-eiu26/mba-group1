@@ -19,6 +19,7 @@ Chạy thủ công (nếu cần): `pip install -r requirements.txt` rồi `pytho
 | Chế độ | Dùng để |
 |---|---|
 | Bài nộp (gốc) | Xem đúng số liệu Report/Excel |
+| Stress test: Base / Best / Worst | Theo đề bài và lời thầy: 2 biến đầu vào (giá nhựa PVC → E(r) BMP; σ tối đa khách chấp nhận), 3 nút Base/Best/Worst + thanh trượt; tab "Stress test" vẽ lại đường biên (so với Base), danh mục tối ưu và E(r) kỳ vọng; kết quả thực tế của danh mục đã đầu tư giữ nguyên. Biến và giá trị nằm trong `stress.json` |
 | Biến cố: vợ sinh sớm, cần tiền trước hạn | Kéo **số tiền cần rút** và **ngày cần tiền**; tab "Xử lý biến cố" so sánh 4 cách xử lý (bán hết / bán đều / bán mã vượt tỷ trọng / lập quỹ dự phòng từ 02/11) trên mọi ngày có thể cần tiền và chọn phương án tối ưu (tài sản còn lại cao nhất ở trường hợp xấu nhất) |
 | Tùy chỉnh | Tự kéo/nhập mọi thông số để thấy chỉ số thay đổi liên tục |
 | Kịch bản khác | Các tình huống soạn sẵn trong `scenarios.json` |
@@ -27,8 +28,9 @@ Chạy thủ công (nếu cần): `pip install -r requirements.txt` rồi `pytho
 
 | File | Nội dung |
 |---|---|
-| `app.py` | Giao diện (5 tab: Tổng quan, Đường biên, Hiệu quả & đóng góp, So sánh kịch bản, Cách tính) |
+| `app.py` | Giao diện (thêm tab Stress test hoặc Xử lý biến cố theo chế độ; 5 tab chung: Tổng quan, Đường biên, Hiệu quả & đóng góp, So sánh kịch bản, Cách tính) |
 | `model.py` | Mô hình: E(r), σ, β, CAPM, tối ưu đường biên, mô phỏng nắm giữ, chỉ số hiệu quả |
+| `stress.json` | Biến và giá trị Base/Best/Worst của stress test, kèm nguồn (DEMO = chờ nhóm xác nhận) |
 | `scenarios.json` | Danh sách kịch bản – **nhóm sửa/thêm ở đây** |
 | `data/prices.csv` | Giá đóng cửa điều chỉnh (nghìn đồng) 05/09/2023–30/11/2026: BMP, NT2, MWG, HPG, DGW, PC1, VNINDEX, VN30 (cùng dữ liệu với sheet Prices) |
 

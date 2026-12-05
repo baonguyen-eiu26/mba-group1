@@ -9,7 +9,8 @@ Kho này chứa dữ liệu, mô hình và dashboard cho bài tập nhóm BUS520
 | Mục đích | File |
 |---|---|
 | **Hướng dẫn tóm tắt cho nhóm** (đi từ input → IPS → từng bước → kết quả; bảng chỉ số và ý nghĩa; hỏi–đáp; dashboard; xử lý biến cố) | [final/BUS520_Group01_Huong_dan_tom_tat.docx](final/BUS520_Group01_Huong_dan_tom_tat.docx) |
-| **Dashboard Streamlit**: bấm đúp `Chay_dashboard.bat` (Windows) hoặc `Chay_dashboard.command` (Mac), tự cài và tự mở ở cổng trống | [dashboard/](dashboard/) – xem [dashboard/README.md](dashboard/README.md) |
+| **Dashboard Streamlit** (có chế độ *Stress test Base / Best / Worst*): bấm đúp `Chay_dashboard.bat` (Windows) hoặc `Chay_dashboard.command` (Mac), tự cài và tự mở ở cổng trống | [dashboard/](dashboard/) – xem [dashboard/README.md](dashboard/README.md) |
+| **File sườn kịch bản stress test** (nhóm điền giá trị Base/Best/Worst và nguồn, xác nhận các giá trị DEMO) | [final/BUS520_Group01_Suon_kich_ban.docx](final/BUS520_Group01_Suon_kich_ban.docx) |
 | File Excel mô hình bản cuối (định dạng của nhóm, ô thêm mới tô vàng) | [final/BUS520_Group01_Portfolio_Model_Final.xlsx](final/BUS520_Group01_Portfolio_Model_Final.xlsx) |
 | Hình trong Report | [final/fig/](final/fig/) |
 
@@ -32,6 +33,12 @@ Kho này chứa dữ liệu, mô hình và dashboard cho bài tập nhóm BUS520
 | **Danh mục** (200 tr → 206,45 tr) | +3,23% | 21,3% | 1,05 | 29,0% | +13,7% | 3,46 | −4,0% |
 | Không review | +3,29% | 21,8% | 1,08 | 29,9% | +14,1% | 3,50 | −4,0% |
 | VN-Index / VN30 | −5,53% / −6,83% | | −2,01 / −2,42 | | | | −8,1% / −9,3% |
+
+### Bổ sung 05/12/2026 (chiều)
+
+- **Stress test Base / Best / Worst** trong dashboard (`dashboard/stress.json`): biến thị trường *giá nhựa PVC → E(r) BMP* (Worst −8,9 điểm % theo lợi nhuận quý 3/2026 của BMP) và biến khách hàng *σ tối đa* (Worst 20%, DEMO). Đường biên và danh mục tối ưu vẽ lại; HPR, Sharpe, Treynor, Jensen, IR của danh mục đã đầu tư giữ nguyên.
+- **Bước 2:** bảng hiệu quả thị trường khu vực và ngành Việt Nam đến 30/09/2026 (`scripts/step2_market_perf.py`, `analysis/step2_*_2026.csv`, `final/fig/fig0_market_perf.png`).
+- Thống nhất **2.000 danh mục Monte Carlo** (Excel, Report, hình, dashboard); IPS/Report ghi rõ **ESG: sàng lọc loại trừ**.
 
 ### Chạy lại bản cuối
 

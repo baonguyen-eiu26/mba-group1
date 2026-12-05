@@ -53,7 +53,7 @@ k.table([["IPS element", "Policy"],
          ["Liquidity", "No withdrawals planned; each stock must trade at least VND 9 bn a day (20-day average)"],
          ["Legal and regulatory", "HOSE-listed shares only; long-only, no margin"],
          ["Taxes and costs", "0.1% personal income tax on each sale; brokerage 0.15% per side [30][31]"],
-         ["Exclusions", "Tobacco, gambling, coal mining and coal-fired power, residential real-estate developers"],
+         ["ESG / ethical preferences", "Negative (exclusion) ESG screen: no tobacco, gambling, coal mining or coal-fired power, residential real-estate developers"],
          ["Allocation", "100% shares; 4 stocks in 3–4 sectors, at most 2 per sector; 0–40% per stock; weights = "
           "frontier point with E(r) = 15% and minimum σ"],
          ["Benchmarks and inputs", "VN-Index (primary), VN30 (secondary); Rf = 4.55% (15-year government bond, August "
@@ -95,6 +95,41 @@ k.para("**Sectors avoided.** Banks, securities and real estate: average lending 
 k.para("The group's 13-sector scorecard (valuation against history, ROE, earnings growth and macro tailwind; Appendix A) "
        "points the same way: steel, retail and power rank highest among investable sectors, while construction ranks "
        "first but has no stock large enough to invest in.")
+k.h("2.3 Market performance across regions and sectors", 2)
+k.para("Table 2a compares markets over the year to 30 September 2026, the last close before our investment date. The "
+       "VN-Index rose 6.4% in VND (8.4% in USD): ahead of China, Hong Kong, India and Indonesia, but well behind Korea, "
+       "Taiwan and the S&P 500. Over three years it returned 17.5% a year with 18.6% volatility (Sharpe 0.70). Table 2b "
+       "shows that our sectors mostly lagged: retail was the only one above the index (+12.3%), while electricity (−4.1%), "
+       "construction materials (−15.0%) and steel (−30.8%) fell. Our choice therefore rests on the forward-looking drivers "
+       "in Table 2, not on past momentum; steel and construction are contrarian positions after a weak year [32][33].")
+k.table([["Market (index)", "1Y, local", "1Y, USD", "3Y return p.a.", "3Y σ", "Sharpe"],
+         ["Vietnam (VN-Index)", "6.4%", "8.4%", "17.5%", "18.6%", "0.70"],
+         ["Vietnam (VN30)", "2.3%", "4.2%", "20.3%", "19.2%", "0.82"],
+         ["United States (S&P 500)", "14.4%", "14.4%", "22.8%", "15.0%", "1.21"],
+         ["Japan (Nikkei 225)", "48.6%", "39.6%", "33.6%", "26.1%", "1.11"],
+         ["South Korea (KOSPI)", "99.7%", "106.5%", "51.6%", "35.4%", "1.33"],
+         ["Taiwan (TAIEX)", "85.7%", "77.4%", "49.4%", "23.9%", "1.87"],
+         ["Singapore (STI)", "32.0%", "33.3%", "21.8%", "11.9%", "1.45"],
+         ["China (Shanghai Composite)", "−1.0%", "5.1%", "9.0%", "16.2%", "0.28"],
+         ["Hong Kong (Hang Seng)", "−8.3%", "−9.1%", "14.8%", "23.2%", "0.44"],
+         ["India (BSE Sensex)", "−9.7%", "−16.4%", "4.3%", "13.3%", "−0.02"],
+         ["Indonesia (Jakarta Composite)", "−24.7%", "−29.8%", "−2.7%", "19.7%", "−0.37"],
+         ["Emerging markets (EEM ETF, USD)", "25.1%", "25.1%", "23.3%", "20.1%", "0.93"]],
+        [3226, 1100, 1100, 1300, 1100, 1200], right=(1, 2, 3, 4, 5), bold_rows=(1,), fill_rows={1: "deeaf6"})
+k.caption("Table 2a. Equity markets, 30/09/2025–30/09/2026 (price indices; 3-year statistics from daily returns, "
+          "(1 + mean)^252 − 1; Sharpe uses Rf 4.55% and is indicative outside Vietnam).")
+k.table([["Vietnam sector (equal-weight, top-200 HOSE)", "Macro factor", "Stock", "1Y", "3Y return p.a.", "3Y σ"],
+         ["General retailers (9 stocks)", "Consumption", "MWG", "12.3%", "13.3%", "19.3%"],
+         ["Electricity (13 stocks)", "Power demand", "NT2", "−4.1%", "8.1%", "11.7%"],
+         ["Construction and materials (12 stocks)", "Public investment", "BMP", "−15.0%", "11.2%", "19.7%"],
+         ["Industrial metals – steel (3 stocks)", "Public investment", "HPG", "−30.8%", "−2.1%", "29.2%"],
+         ["Ports and logistics (15 stocks)", "Exports and FDI", "–", "−2.2%", "12.6%", "17.3%"],
+         ["VN-Index", "", "", "6.4%", "17.5%", "18.6%"]],
+        [3426, 1800, 800, 900, 1200, 900], right=(3, 4, 5), bold_rows=(6,))
+k.caption("Table 2b. Performance of the macro-factor sectors to 30/09/2026 (full list of 22 sectors in "
+          "analysis/step2_sectors_2026.csv).")
+k.picture(os.path.join(FIG, "fig0_market_perf.png"), 16)
+k.caption("Figure 1. One-year return of regional equity markets and Vietnamese sectors to 30/09/2026.")
 
 # ---------------- 3. Stocks and portfolio ----------------
 k.h("3. Stock Selection and Portfolio Construction")
@@ -157,10 +192,10 @@ k.table([["Combination", "σ at E(r) = 15%", "P(loss > 15%)", "Max E(r) with σ 
         bold_rows=(1,), fill_rows={1: "deeaf6"})
 k.caption("Table 5. Combinations that meet every IPS limit (Excel sheet Combos).")
 k.picture(os.path.join(FIG, "fig2_frontier.png"), 13.5)
-k.caption("Figure 1. Random portfolios, efficient frontier and the client portfolio (Excel sheets MonteCarlo and Optimal).")
-k.para("Following the Week 5 workbook, 5,000 random weight vectors (RAND()/SUM) map the feasible region; Solver then "
+k.caption("Figure 2. Random portfolios, efficient frontier and the client portfolio (Excel sheets MonteCarlo and Optimal).")
+k.para("Following the Week 5 workbook, 2,000 random weight vectors (RAND()/SUM) map the feasible region; Solver then "
        "finds the exact point with E(r) = 15% and minimum σ. The random cloud gives almost the same weights "
-       "(25/35/8/32%, E 15.2%, σ 21.3%).")
+       "(25/35/12/29%, E 15.4%, σ 21.3%).")
 capm_f = S["params"]["rf"] + F["beta_p"] * S["params"]["mrp"]
 k.para(f"The portfolio meets all IPS limits: σ {pct(F['sigma'])} (limit 25%) and a {pct(F['P(loss>15%)'])} "
        "probability of losing more than 15% in a year (limit 15%). NT2 has the largest weight despite the lowest "
@@ -204,7 +239,7 @@ k.para(f"The new weights are close to the old ones, so the reduction in risk is 
 # ---------------- 5. Performance ----------------
 k.h("5. Performance Evaluation (1 October – 30 November 2026)")
 k.picture(os.path.join(FIG, "fig3_cumulative.png"), 13.5)
-k.caption("Figure 2. Cumulative return of the portfolio versus VN-Index and VN30 (Excel sheet Holding).")
+k.caption("Figure 3. Cumulative return of the portfolio versus VN-Index and VN30 (Excel sheet Holding).")
 f2 = lambda d, key, fmt: "–" if d.get(key) is None else fmt(d[key])
 pp = lambda v: f"{v:+.2f}%"; p1 = lambda v: f"{v:.1f}%"; r2 = lambda v: f"{v:.2f}"
 rows = [["Measure", "Portfolio", "Without review", "VN-Index", "VN30"],
@@ -222,7 +257,7 @@ rows = [["Measure", "Portfolio", "Without review", "VN-Index", "VN30"],
 k.table(rows, [3626, 1350, 1350, 1350, 1350], right=range(1, 5))
 k.caption("Table 8. Risk-adjusted performance after all fees and taxes (Excel sheet Performance).")
 k.para(f"The portfolio gained {sp(PF['HPR (%)'] / 100, 2)} while the VN-Index lost {abs(VI['HPR (%)']):.2f}%, an "
-       f"excess return of {PF['HPR (%)'] - VI['HPR (%)']:.2f} percentage points (Figure 2). It beat them on Sharpe, Treynor and the information ratio, and its "
+       f"excess return of {PF['HPR (%)'] - VI['HPR (%)']:.2f} percentage points (Figure 3). It beat them on Sharpe, Treynor and the information ratio, and its "
        f"maximum drawdown ({pct(PF['Max drawdown (%)'] / 100)}) was half that of the VN-Index. Jensen's alpha uses the "
        "lecturer's formula with the ex-ante β_p = Σwβ = 0.83 and Rm − Rf = 3.72%. Annualising a 60-day result "
        "magnifies EAR and alpha, so the period return should be read alongside them.")
@@ -314,7 +349,8 @@ refs = [
     "Tuổi Trẻ / Saigon Times (19/07/2026), Brokerage fees, tuoitre.vn/saigontimes/cat-giam-chi-phi-dang-la-tam-diem-"
     "cua-cac-cong-ty-chung-khoan-1061143861.htm",
     "Thư viện Pháp luật, Personal income tax of 0.1% on securities transfers",
-    "VNDirect dchart and finfo APIs: daily adjusted prices, indices and point-in-time ratios (accessed December 2026)"]
+    "VNDirect dchart and finfo APIs: daily adjusted prices, indices and point-in-time ratios (accessed December 2026)",
+    "Yahoo Finance chart API: daily closes of foreign equity indices, ETFs and exchange rates (accessed December 2026)"]
 for i, r in enumerate(refs, 1):
     k.note(f"[{i}] {r}", after=0)
 
@@ -353,7 +389,7 @@ k.table([["Item", "VND"],
 k.caption("Table C1. Costs over the evaluation period on VND 200 million.")
 k.h("Appendix D. Excel Model and Dashboard")
 k.para("The workbook BUS520_Group01_Portfolio_Model_Final.xlsx contains every calculation in this report: inputs, "
-       "prices, returns and statistics, 5,000 random portfolios (MonteCarlo), the target-return frontier point and "
+       "prices, returns and statistics, 2,000 random portfolios (MonteCarlo), the target-return frontier point and "
        "Solver weights (Optimal), the combinations (Combos), the daily holding simulation with whole shares, fees and "
        "taxes (Holding), performance ratios and both screens. On the Dashboard users can change the target return, "
        "the volatility limit, Rf, the risk premium and the stocks included; the frontier point and weights update "

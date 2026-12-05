@@ -22,7 +22,7 @@ fr = pd.read_csv(os.path.join(A, "v4_frontier.csv"))
 f = S["formation"]
 ok = (sim["E(r)"] >= 0.15) & (sim["sigma"] < 0.25)
 fig, ax = plt.subplots(figsize=(7.2, 4.3), dpi=200)
-ax.scatter(sim.loc[~ok, "sigma"], sim.loc[~ok, "E(r)"], s=3, color=LGREY, label="Random portfolios (5,000, RAND()/SUM)")
+ax.scatter(sim.loc[~ok, "sigma"], sim.loc[~ok, "E(r)"], s=3, color=LGREY, label="Random portfolios (2,000, RAND()/SUM)")
 ax.scatter(sim.loc[ok, "sigma"], sim.loc[ok, "E(r)"], s=3, color=LBLUE, label="Random portfolios meeting E(r) ≥ 15% and σ < 25%")
 ax.plot(fr["sigma"], fr["E(r)"], color=BLUE, lw=2.4, label="Efficient frontier (Solver, weights 0–40%)")
 ax.axhline(0.15, color=ORANGE, lw=1.4, ls="--", label="Target return 15%")
