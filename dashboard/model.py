@@ -190,7 +190,8 @@ def perf(v, vni, rf, days, base=None, beta_ex=None, mrp=None):
     hpr = v.iloc[-1] / (base if base else v.iloc[0]) - 1
     v = v / v.iloc[0]; d = v.pct_change().dropna(); m = vni.pct_change().dropna()
     s = d.std() * np.sqrt(252); b = d.cov(m) / m.var(); ear = ear_f(hpr); te = (d - m).std() * np.sqrt(252)
-    return {"HPR": hpr, "EAR": ear, "Vol": s, "Beta": b, "Sharpe": (ear - rf) / s, "Treynor": (ear - rf) / b,
+    return {"HPR": hpr, "EAR": ear, "Vol": s, "Beta": b, "Sharpe": (ear - rf) / s,
+            "Treynor": (ear - rf) / (b if beta_ex is None else beta_ex),     # portfolio: ex-ante beta (as Jensen); indices: regression beta
             "Jensen": None if beta_ex is None else ear - (rf + beta_ex * mrp),
             "IR": (ear - ear_f(vni.iloc[-1] - 1)) / te if te > 1e-12 else None,
             "MDD": float(((v / v.cummax()) - 1).min())}

@@ -491,7 +491,7 @@ with t3:
 
     rows = {"HPR": pct, "EAR": pct, "Vol": pct, "Beta": num, "Sharpe": num, "Treynor": pct, "Jensen": pct, "IR": num, "MDD": pct}
     names = {"HPR": "Tổng lợi nhuận kỳ (HPR)", "EAR": "Năm hoá EAR", "Vol": "σ năm hoá", "Beta": "β thực tế trong kỳ",
-             "Sharpe": "Sharpe", "Treynor": "Treynor (β thực tế)", "Jensen": "Jensen α (β ex-ante)", "IR": "Information Ratio vs VN-Index",
+             "Sharpe": "Sharpe", "Treynor": "Treynor (β ex-ante)", "Jensen": "Jensen α (β ex-ante)", "IR": "Information Ratio vs VN-Index",
              "MDD": "Sụt giảm tối đa"}
     cols = [c for c in R["perf"] if not (c == "Không review" and p["review_rule"] == "none")]
     tbl = pd.DataFrame({c: [rows[m](R["perf"][c][m]) for m in rows] for c in cols}, index=[names[m] for m in rows])
@@ -500,7 +500,7 @@ with t3:
         st.subheader("Chỉ số hiệu quả")
         st.dataframe(tbl, width="stretch")
         st.caption(f"Kỳ {R['days']} ngày lịch; EAR = (1+HPR)^(365/{R['days']}) − 1, chỉ để tham khảo. Sharpe/Treynor/Jensen dùng Rf {pct(p['rf'], 2)}, "
-                   f"Jensen dùng β ex-ante Σwβ = {num(F['beta_p'])} và MRP {pct(p['mrp'], 2)}.")
+                   f"Treynor và Jensen của danh mục dùng β ex-ante Σwβ = {num(F['beta_p'])} (VN-Index, VN30: β hồi quy); Jensen dùng MRP {pct(p['mrp'], 2)}.")
     with c2:
         st.subheader("Đóng góp lời/lỗ theo mã")
         ct = A["contrib"]
@@ -605,7 +605,7 @@ with t5:
 **5. Đánh giá hiệu quả (sheet Performance)**
 """)
     st.latex(r"HPR=\frac{V_{30/11}}{200tr}-1 \qquad EAR=(1+HPR)^{365/60}-1")
-    st.latex(r"Sharpe=\frac{EAR-R_f}{\sigma_p} \quad Treynor=\frac{EAR-R_f}{\beta_{thực}} \quad \alpha_J = EAR-[R_f+\beta_{ex}(R_m-R_f)]")
+    st.latex(r"Sharpe=\frac{EAR-R_f}{\sigma_p} \quad Treynor=\frac{EAR-R_f}{\beta_{ex}} \quad \alpha_J = EAR-[R_f+\beta_{ex}(R_m-R_f)]")
     st.latex(r"IR=\frac{EAR_p-EAR_{VNI}}{TE},\ TE = sd(r_p-r_{VNI})\sqrt{252} \qquad MDD=\min\left(\frac{V_t}{\max_{s\le t}V_s}-1\right)")
     st.markdown("""
 **6. Tiền nộp/rút giữa kỳ (chỉ có trong dashboard, dùng cho kịch bản khách hàng)**
@@ -614,4 +614,4 @@ with t5:
 - Khi có nộp/rút, HPR là lợi suất theo thời gian (TWR) để loại ảnh hưởng của số tiền khách đưa vào/rút ra:
 """)
     st.latex(r"r_t=\frac{V_t-F_t}{V_{t-1}}-1,\quad HPR_{TWR}=\prod(1+r_t)-1,\quad \text{Lãi ròng}=V_{cuối}-\text{Vốn}-\sum F_t")
-    st.caption("β_ex = Σ w·β ước lượng trước ngày đầu tư (dùng cho Jensen theo hướng dẫn); β_thực = hồi quy lợi suất ngày của danh mục theo VN-Index trong kỳ.")
+    st.caption("β_ex = Σ w·β ước lượng trước ngày đầu tư (dùng cho Treynor và Jensen theo hướng dẫn); β_thực = hồi quy lợi suất ngày của danh mục theo VN-Index trong kỳ, chỉ để tham khảo và tách phần thị trường/phần riêng. Treynor của VN-Index và VN30 dùng β hồi quy.")

@@ -171,7 +171,7 @@ k.table([["Chỉ số", "Công thức", "Ý nghĩa – đọc thế nào", "Số
          ["HPR", "V cuối / V đầu − 1", "Lãi thực tế cả kỳ, sau phí thuế", sp(PF["HPR"])],
          ["EAR", "(1 + HPR)^(365/60) − 1", "Năm hoá để so với Rf; phóng đại vì kỳ chỉ 60 ngày", pct(PF["EAR"])],
          ["Sharpe", "(EAR − Rf) / σ", "Lợi nhuận vượt Rf trên mỗi đơn vị rủi ro tổng", n2(PF["Sharpe"])],
-         ["Treynor", "(EAR − Rf) / β thực tế", "Lợi nhuận vượt Rf trên mỗi đơn vị rủi ro thị trường", pct(PF["Treynor"])],
+         ["Treynor", "(EAR − Rf) / β_ex", "Lợi nhuận vượt Rf trên mỗi đơn vị rủi ro thị trường", pct(PF["Treynor"])],
          ["Jensen α", "EAR − [Rf + β_ex(Rm − Rf)]", "Vượt mức CAPM đòi hỏi; > 0 là tạo giá trị (β_ex = Σwβ theo thầy)",
           sp(PF["Jensen"], 1)],
          ["Tracking error", "sd(r_DM − r_VNI) × √252", "Độ lệch so với benchmark", "–"],
@@ -195,8 +195,8 @@ qa = [
     ("Review về GMV mà σ chỉ giảm chút ít, có ý nghĩa không?", "Tỷ trọng cũ đã gần GMV; với 100% cổ phiếu không giảm σ "
      "được nhiều hơn. Muốn giảm mạnh phải thêm tiền mặt/trái phiếu – nêu ở phần bài học."),
     ("EAR 21% có đáng tin?", "Năm hoá từ 60 ngày nên phóng đại; đọc kèm HPR +3,23%."),
-    ("Jensen dùng β nào, Treynor dùng β nào?", f"Jensen dùng β ex-ante Σwβ = {n2(F['beta_p'])} theo hướng dẫn của thầy; "
-     f"Treynor dùng β thực tế trong kỳ {n2(PF['Beta'])}."),
+    ("Jensen dùng β nào, Treynor dùng β nào?", f"Cả hai dùng β ex-ante Σwβ = {n2(F['beta_p'])} theo hướng dẫn của thầy; "
+     f"β thực tế trong kỳ {n2(PF['Beta'])} chỉ để tham khảo."),
     ("Danh mục thắng nhờ may mắn hay kỹ năng?", "Một phần nhờ β thấp trong thị trường giảm, phần lớn nhờ NT2 (luận điểm "
      "khấu hao giảm, lợi nhuận quý 3 +95% đã được xác nhận). 2 tháng dữ liệu chỉ mang tính tham khảo."),
     ("Nếu vợ sinh sớm và cần tiền trước hạn, nhóm xử lý thế nào?", "Không bán hết: chỉ bán đủ số tiền cần, ưu tiên bán mã "
